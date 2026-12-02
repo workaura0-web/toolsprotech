@@ -36,9 +36,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const categoryToolLinks: Record<string, Array<{ name: string; slug: string }>> = {
   SEO: [
+    { name: "Domain Authority Checker", slug: "domain-authority-checker" },
+    { name: "Page Authority Checker", slug: "page-authority-checker" },
     { name: "Robots.txt Generator", slug: "robots-generator" },
     { name: "XML Sitemap Generator", slug: "sitemap-generator" },
     { name: "Domain Age Checker", slug: "domain-age-checker" },
+    { name: "Keyword Density Checker", slug: "keyword-density-checker" },
     { name: "Meta Tag Generator", slug: "meta-tag-generator" },
   ],
   Adsense: [
@@ -54,10 +57,10 @@ const categoryToolLinks: Record<string, Array<{ name: string; slug: string }>> =
     { name: "QR Code Generator", slug: "qr-generator" },
   ],
   Productivity: [
-    { name: "Article Rewriter", slug: "article-rewriter" },
     { name: "Word Counter", slug: "word-counter" },
     { name: "Text Diff Checker", slug: "text-diff-checker" },
-    { name: "JSON Formatter", slug: "json-formatter" },
+    { name: "GPA Converter & Calculator", slug: "gpa-converter" },
+    { name: "PDF Merger", slug: "pdf-merger" },
   ],
 };
 
@@ -83,7 +86,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               headline: post.title,
               description: post.description,
               datePublished: post.publishedAt,
-              author: { "@type": "Person", name: SITE_NAME },
+              author: { "@type": "Person", name: post.author },
               publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
               mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
             }),
@@ -102,8 +105,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.title}
           </h1>
 
-          <div className='mt-4 flex items-center gap-4 text-sm text-slate-500'>
-            <span>{post.publishedAt}</span>
+          <div className='mt-4 flex flex-wrap items-center gap-3 text-sm text-slate-500'>
+            <span>By {post.author}</span>
+            <span>•</span>
+            <span>Published {post.publishedAt}</span>
             <span>•</span>
             <span>{post.readTime}</span>
           </div>
@@ -123,12 +128,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             ))}
           </div>
 
-          {/* Internal Tool Recommendations for SEO & Visitors */}
           <div className='mt-10 border-t border-slate-200 pt-8'>
             <div className='flex items-center gap-2 mb-4'>
               <Wrench className='h-4 w-4 text-blue-600' />
               <h3 className='text-lg font-bold text-slate-900'>
-                Recommended Free Tools for this Topic
+                Tools Referenced in This Guide
               </h3>
             </div>
             <div className='grid sm:grid-cols-2 gap-3'>

@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
 			});
 		}
 
-		const ipApiKey = process.env.IPAPI_KEY || "2119b2e037fe5f867dbeef865e4830fb";
+		const ipApiKey = process.env.IPAPI_KEY || "PASTE_YOUR_KEY_HERE";
 
 		interface MyIpGeoRecord {
 			country: string;
@@ -84,10 +84,14 @@ export async function GET(request: NextRequest) {
 				url: `https://ipapi.co/${clientIP}/json/`,
 				type: "ipapi.co",
 			},
-			{
-				url: `https://api.ipapi.com/${clientIP}?access_key=${ipApiKey}`,
-				type: "ipapi.com",
-			},
+			...(ipApiKey && ipApiKey !== "PASTE_YOUR_KEY_HERE"
+				? [
+						{
+							url: `https://api.ipapi.com/${clientIP}?access_key=${ipApiKey}`,
+							type: "ipapi.com",
+						},
+				  ]
+				: []),
 			{
 				url: `https://ipwho.is/${clientIP}`,
 				type: "ipwhois",
@@ -105,13 +109,17 @@ export async function GET(request: NextRequest) {
 				if (res.ok) {
 					const data = await res.json();
 					if (data && (data.country_name || data.country)) {
+						const tzValue =
+							typeof data.timezone === "string"
+								? data.timezone
+								: data.timezone?.id || data.time_zone || "UTC";
 						geoData = {
 							country: String(data.country_name || data.country || "Unknown"),
 							region: String(data.region_name || data.region || "Unknown"),
 							city: String(data.city || "Unknown"),
 							latitude: Number(data.latitude || data.lat || 0),
 							longitude: Number(data.longitude || data.lon || 0),
-							timezone: String(data.timezone || data.time_zone || "UTC"),
+							timezone: String(tzValue),
 							isp: String(data.org || data.isp || data.connection?.isp || "Standard ISP"),
 							organization: String(data.org || data.organization || "Internet Provider"),
 							asn: String(data.asn || data.connection?.asn || "Unknown"),

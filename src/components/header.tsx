@@ -5,11 +5,11 @@ import Link from "next/link";
 import React, { useState } from "react";
 
 const navLinks = [
-	{ href: "/about", label: "About" },
+	{ href: "/tools", label: "All Tools" },
 	{ href: "/blog", label: "Blog" },
+	{ href: "/about", label: "About" },
 	{ href: "/contact", label: "Contact" },
-	{ href: "/disclaimer", label: "Disclaimer" },
-	{ href: "/privacy", label: "Privacy Policy" },
+	{ href: "/privacy", label: "Privacy" },
 	{ href: "/terms", label: "Terms" },
 ];
 

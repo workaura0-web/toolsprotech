@@ -170,7 +170,7 @@ export async function GET(request: NextRequest) {
 			lastUpdated: exchangeData.lastUpdated,
 			provider: exchangeData.provider,
 		});
-	} catch (error) {
+	} catch {
 		return NextResponse.json(
 			{ error: "Currency conversion server error. Please try again." },
 			{ status: 500 }

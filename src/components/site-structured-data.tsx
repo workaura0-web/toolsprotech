@@ -1,4 +1,10 @@
-import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_PHONE, SITE_URL } from "@/lib/constant";
+import {
+	SITE_DESCRIPTION,
+	SITE_EMAIL,
+	SITE_NAME,
+	SITE_OWNER,
+	SITE_URL,
+} from "@/lib/constant";
 
 export default function SiteStructuredData() {
 	const graph = [
@@ -14,21 +20,14 @@ export default function SiteStructuredData() {
 			},
 			founder: {
 				"@type": "Person",
-				name: SITE_AUTHOR,
-				url: "https://abmcodespace.vercel.app/",
+				name: SITE_OWNER,
 			},
 			contactPoint: [
 				{
 					"@type": "ContactPoint",
 					email: SITE_EMAIL,
-					telephone: SITE_PHONE,
-					contactType: "customer service",
-					availableLanguage: ["English", "Urdu"],
+					contactType: "customer support",
 				},
-			],
-			sameAs: [
-				"https://abmcodespace.vercel.app/",
-				"https://wa.me/923253229649",
 			],
 		},
 		{

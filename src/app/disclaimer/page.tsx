@@ -1,10 +1,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertTriangle, Info, Shield, FileText } from "lucide-react";
-import { SITE_EMAIL, SITE_NAME } from "@/lib/constant";
+import {
+	SITE_ADDRESS,
+	SITE_EMAIL,
+	SITE_LAST_UPDATED,
+	SITE_NAME,
+	SITE_OWNER,
+} from "@/lib/constant";
 
 export const metadata = {
 	title: `Disclaimer - ${SITE_NAME}`,
-	description: `Important information about the use of our tools and services on ${SITE_NAME}.`,
+	description: `Important information about the use of tools and reference guides on ${SITE_NAME}.`,
 };
 
 export default function DisclaimerPage() {
@@ -19,8 +25,8 @@ export default function DisclaimerPage() {
 						Disclaimer
 					</h1>
 					<p className='text-xl text-gray-600'>
-						Important information about the use of our tools and
-						services.
+						Important limitations and guidance for using the tools on{" "}
+						{SITE_NAME}.
 					</p>
 				</div>
 
@@ -34,25 +40,21 @@ export default function DisclaimerPage() {
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								The information and tools provided by {SITE_NAME}{" "}
-								are for general informational and utility
-								purposes only. While we strive to provide
-								accurate and up-to-date tools, we make no
-								representations or warranties of any kind,
-								express or implied, about the completeness,
-								accuracy, reliability, suitability, or
-								availability of the tools or information
-								contained on the website.
+								The utilities and informational guides on{" "}
+								{SITE_NAME} are provided for general utility and
+								educational purposes only. While we work to keep
+								formulas and lookups accurate, {SITE_OWNER}{" "}
+								makes no representations or warranties of any
+								kind, express or implied, regarding
+								completeness, accuracy, reliability, or
+								availability.
 							</p>
 							<p className='text-gray-600'>
-								Any reliance you place on such information or
-								tools is therefore strictly at your own risk. In
-								no event will we be liable for any loss or
-								damage including without limitation, indirect or
-								consequential loss or damage, or any loss or
-								damage whatsoever arising from loss of data or
-								profits arising out of, or in connection with,
-								the use of this website or its tools.
+								Any reliance you place on tool outputs or guides
+								is at your own risk. Neither {SITE_NAME} nor{" "}
+								{SITE_OWNER} will be liable for any loss or
+								damage arising out of or in connection with the
+								use of this website.
 							</p>
 						</CardContent>
 					</Card>
@@ -61,39 +63,36 @@ export default function DisclaimerPage() {
 						<CardHeader>
 							<CardTitle className='flex items-center gap-2'>
 								<FileText className='w-5 h-5 text-blue-600' />
-								Tool Accuracy and Results
+								Tool Accuracy and Outputs
 							</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								While our tools are designed to provide accurate
-								results, we cannot guarantee:
+								Users should verify critical results
+								independently before relying on them:
 							</p>
 							<ul className='text-gray-600 space-y-2'>
 								<li>
-									• The absolute accuracy of calculations or
-									conversions
-								</li>
-								<li>• The completeness of generated content</li>
-								<li>
-									• The suitability of results for specific
-									use cases
+									• Financial, AdSense, BMI, and GPA outputs
+									are mathematical estimates and not official
+									statements
 								</li>
 								<li>
-									• The compliance of generated content with
-									specific regulations or standards
+									• Generated Privacy Policy and Terms drafts
+									are starter templates only and are not
+									legal advice
 								</li>
 								<li>
-									• The security or uniqueness of generated
-									passwords or codes
+									• Currency and domain lookups depend on
+									external data providers whose feeds may lag
+									or be unavailable
+								</li>
+								<li>
+									• Lexical and two-document text checks run
+									locally and do not query live search-engine
+									web indexes
 								</li>
 							</ul>
-							<p className='text-gray-600 mt-4'>
-								Users should verify critical results
-								independently and use professional judgment when
-								applying tool outputs to important decisions or
-								projects.
-							</p>
 						</CardContent>
 					</Card>
 
@@ -102,33 +101,26 @@ export default function DisclaimerPage() {
 							<CardHeader>
 								<CardTitle className='flex items-center gap-2'>
 									<Shield className='w-5 h-5 text-green-600' />
-									Security Considerations
+									Security Reminders
 								</CardTitle>
 							</CardHeader>
 							<CardContent>
-								<p className='text-gray-600 mb-3'>
-									Important security reminders:
-								</p>
 								<ul className='text-gray-600 space-y-2 text-sm'>
 									<li>
-										• Generated passwords should be tested
-										for strength
+										• Store generated passwords in a trusted
+										password manager
 									</li>
 									<li>
-										• QR codes should be verified before
-										distribution
+										• Scan generated QR codes before
+										printing or publishing
 									</li>
 									<li>
-										• Sensitive data should not be processed
-										online
+										• Avoid submitting confidential secrets
+										into online lookup tools
 									</li>
 									<li>
-										• Always use HTTPS for sensitive
-										operations
-									</li>
-									<li>
-										• Verify tool outputs for
-										security-critical applications
+										• Verify formatted JSON, Base64, or
+										meta tags before production deployment
 									</li>
 								</ul>
 							</CardContent>
@@ -138,23 +130,19 @@ export default function DisclaimerPage() {
 							<CardHeader>
 								<CardTitle className='flex items-center gap-2'>
 									<Info className='w-5 h-5 text-purple-600' />
-									Professional Advice
+									No Professional Advice
 								</CardTitle>
 							</CardHeader>
 							<CardContent>
-								<p className='text-gray-600 mb-3'>
-									Our tools are not substitutes for:
+								<p className='text-gray-600 mb-3 text-sm'>
+									Our tools do not replace qualified
+									professionals, including:
 								</p>
 								<ul className='text-gray-600 space-y-2 text-sm'>
-									<li>• Professional financial advice</li>
-									<li>• Medical or health consultations</li>
-									<li>• Legal counsel or advice</li>
-									<li>
-										• Technical or engineering expertise
-									</li>
-									<li>
-										• Professional SEO or marketing services
-									</li>
+									<li>• Financial or tax advisors</li>
+									<li>• Medical or healthcare providers</li>
+									<li>• Licensed legal counsel</li>
+									<li>• Academic registrars</li>
 								</ul>
 							</CardContent>
 						</Card>
@@ -162,94 +150,45 @@ export default function DisclaimerPage() {
 
 					<Card className='shadow-xl border-0'>
 						<CardHeader>
-							<CardTitle>
-								Third-Party Links and Services
-							</CardTitle>
+							<CardTitle>Third-Party Data Sources</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
-							<p className='text-gray-600 mb-4'>
-								Our website may contain links to third-party
-								websites or services that are not owned or
-								controlled by {SITE_NAME}. We have no control
-								over, and assume no responsibility for:
+							<p className='text-gray-600'>
+								Several tools query public or API-based third
+								parties (including RDAP/WHOIS registries,
+								OpenPageRank, IP lookup providers, and public
+								currency reference feeds). {SITE_NAME} does not
+								control external providers and is not
+								responsible for their uptime, accuracy, or
+								policies.
 							</p>
-							<ul className='text-gray-600 space-y-2'>
-								<li>
-									• The content, privacy policies, or
-									practices of any third-party websites or
-									services
-								</li>
-								<li>
-									• The accuracy or reliability of information
-									provided by external sources
-								</li>
-								<li>
-									• The security of data transmitted to
-									third-party services
-								</li>
-								<li>
-									• The availability or functionality of
-									external tools or services
-								</li>
-							</ul>
-							<p className='text-gray-600 mt-4'>
-								You acknowledge and agree that {SITE_NAME} shall
-								not be responsible or liable for any damage or
-								loss caused by your use of any third-party
-								content, goods, or services.
-							</p>
-						</CardContent>
-					</Card>
-
-					<Card className='shadow-xl border-0'>
-						<CardHeader>
-							<CardTitle>Limitation of Liability</CardTitle>
-						</CardHeader>
-						<CardContent className='prose prose-gray max-w-none'>
-							<p className='text-gray-600 mb-4'>
-								To the fullest extent permitted by applicable
-								law, {SITE_NAME} shall not be liable for any
-								indirect, incidental, special, consequential, or
-								punitive damages, including without limitation:
-							</p>
-							<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-								<ul className='text-gray-600 space-y-1 text-sm'>
-									<li>• Loss of profits or revenue</li>
-									<li>• Loss of data or information</li>
-									<li>• Business interruption</li>
-									<li>• Loss of business opportunities</li>
-								</ul>
-								<ul className='text-gray-600 space-y-1 text-sm'>
-									<li>• Damage to reputation</li>
-									<li>• Cost of substitute services</li>
-									<li>• Personal injury</li>
-									<li>• Property damage</li>
-								</ul>
-							</div>
 						</CardContent>
 					</Card>
 
 					<Card className='shadow-xl border-0 bg-gradient-to-br from-blue-50 to-purple-50'>
 						<CardHeader>
-							<CardTitle>Updates to This Disclaimer</CardTitle>
+							<CardTitle>Updates &amp; Contact</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<p className='text-gray-600 mb-4'>
-								We reserve the right to update or modify this
-								disclaimer at any time without prior notice.
-								Changes will be effective immediately upon
-								posting on this page.
+								We may update this Disclaimer at any time by
+								updating the calendar date below.
 							</p>
-							<div className='text-gray-600'>
+							<div className='space-y-1.5 text-sm text-gray-700'>
 								<p>
-									<strong>Last Updated:</strong> Jan 19, 2026
+									<strong>Operator / Owner:</strong>{" "}
+									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Effective Date:</strong> Jan 19,
-									2026
+									<strong>Contact Email:</strong> {SITE_EMAIL}
 								</p>
 								<p>
-									<strong>Contact:</strong> {SITE_EMAIL}
+									<strong>Contact Address:</strong>{" "}
+									{SITE_ADDRESS}
+								</p>
+								<p>
+									<strong>Last Updated:</strong>{" "}
+									{SITE_LAST_UPDATED}
 								</p>
 							</div>
 						</CardContent>

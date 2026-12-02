@@ -1,10 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SITE_EMAIL, SITE_NAME } from "@/lib/constant";
+import {
+	SITE_ADDRESS,
+	SITE_EMAIL,
+	SITE_GOVERNING_LAW,
+	SITE_LAST_UPDATED,
+	SITE_NAME,
+	SITE_OWNER,
+} from "@/lib/constant";
 import { FileText, Scale, AlertTriangle, Users } from "lucide-react";
 
 export const metadata = {
 	title: `Terms of Service - ${SITE_NAME}`,
-	description: "Please read these terms carefully before using our services.",
+	description: "Terms of Service governing your use of ToolsProTech.",
 };
 
 export default function TermsPage() {
@@ -19,7 +26,7 @@ export default function TermsPage() {
 						Terms of Service
 					</h1>
 					<p className='text-xl text-gray-600'>
-						Please read these terms carefully before using our services on {SITE_NAME}.
+						Please read these terms carefully before using {SITE_NAME}.
 					</p>
 				</div>
 
@@ -36,16 +43,15 @@ export default function TermsPage() {
 								By accessing and using {SITE_NAME} (&quot;the
 								Service&quot;), you accept and agree to be bound
 								by the terms and provisions of this agreement.
-								If you do not agree to abide by the above,
-								please do not use this service.
+								If you do not agree to these Terms, please do
+								not use this website.
 							</p>
 							<p className='text-gray-600'>
 								These Terms of Service (&quot;Terms&quot;)
-								govern your use of our website and tools. We
-								reserve the right to update these terms at any
-								time without prior notice. Your continued use of
-								the service constitutes acceptance of any
-								changes.
+								govern your access to our 50 web utilities and
+								written guides. We reserve the right to update
+								these Terms when needed; updated versions carry
+								a new Last Updated calendar date below.
 							</p>
 						</CardContent>
 					</Card>
@@ -54,29 +60,37 @@ export default function TermsPage() {
 						<CardHeader>
 							<CardTitle className='flex items-center gap-2'>
 								<Users className='w-5 h-5 text-green-600' />
-								Use License
+								Permitted Use &amp; Commercial Policy
 							</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								Permission is granted to temporarily use {SITE_NAME}
-								for personal and commercial purposes. This
-								is the grant of a license, not a transfer of
-								title, and under this license you may not:
+								You may use the interactive tools on {SITE_NAME}{" "}
+								without registration for personal, educational,
+								and internal workflow tasks. Commercial
+								redistribution or automated commercial usage is
+								governed by the operator policy below:
+							</p>
+							<p className='rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 mb-4'>
+								Commercial Use Policy:{" "}
+								[COMMERCIAL USE: ALLOWED / NOT ALLOWED — OWNER TO CONFIRM]
+							</p>
+							<p className='text-gray-600 mb-3'>
+								Under this license, you may not:
 							</p>
 							<ul className='text-gray-600 space-y-2'>
-								<li>• Modify or copy the materials</li>
 								<li>
-									• Use the materials for any commercial
-									purpose or for any public display
+									• Copy, mirror, or redistribute the website
+									source code, layout, or written guides as a
+									competing directory
 								</li>
 								<li>
-									• Attempt to reverse engineer any software
-									contained on the website
+									• Attempt to reverse engineer, overload, or
+									bypass protections on server API endpoints
 								</li>
 								<li>
-									• Remove any copyright or other proprietary
-									notations from the materials
+									• Remove copyright or ownership notices from
+									site materials
 								</li>
 								<li>
 									• Use the service to violate any applicable
@@ -84,9 +98,8 @@ export default function TermsPage() {
 								</li>
 							</ul>
 							<p className='text-gray-600 mt-4'>
-								This license shall automatically terminate if
-								you violate any of these restrictions and may be
-								terminated by us at any time.
+								Access may be restricted or terminated if you
+								violate these restrictions.
 							</p>
 						</CardContent>
 					</Card>
@@ -100,23 +113,20 @@ export default function TermsPage() {
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								The materials on {SITE_NAME} are provided on an
-								&apos;as is&apos; basis. {SITE_NAME} makes no
-								warranties, expressed or implied, and hereby
-								disclaims and negates all other warranties
-								including without limitation, implied warranties
-								or conditions of merchantability, fitness for a
-								particular purpose, or non-infringement of
-								intellectual property or other violation of
-								rights.
+								The tools and guides on {SITE_NAME} are provided
+								on an &apos;as is&apos; and &apos;as
+								available&apos; basis. {SITE_OWNER} makes no
+								warranties, expressed or implied, including
+								implied warranties of merchantability, fitness
+								for a particular purpose, or non-infringement.
 							</p>
 							<p className='text-gray-600'>
-								Further, {SITE_NAME} does not warrant or make any
-								representations concerning the accuracy, likely
-								results, or reliability of the use of the
-								materials on its website or otherwise relating
-								to such materials or on any sites linked to this
-								site.
+								Outputs from financial calculators, health
+								formulas, lexical checks, domain lookups, and
+								legal document templates are informational aids
+								only and should be verified independently before
+								making legal, financial, medical, or production
+								decisions.
 							</p>
 						</CardContent>
 					</Card>
@@ -124,38 +134,46 @@ export default function TermsPage() {
 					<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 						<Card className='shadow-xl border-0'>
 							<CardHeader>
-								<CardTitle>Limitations</CardTitle>
+								<CardTitle>Limitations of Liability</CardTitle>
 							</CardHeader>
-							<CardContent>	
+							<CardContent>
 								<p className='text-gray-600 mb-3'>
-									In no event shall {SITE_NAME} or its
-									suppliers be liable for any damages
-									including:
+									To the extent permitted by applicable law,{" "}
+									{SITE_NAME} and its operator ({SITE_OWNER})
+									shall not be liable for indirect or
+									consequential damages including:
 								</p>
 								<ul className='text-gray-600 space-y-1 text-sm'>
 									<li>• Loss of data or profit</li>
 									<li>• Business interruption</li>
-									<li>• Personal injury</li>
-									<li>• Privacy loss</li>
+									<li>• Reliance on estimated calculations</li>
+									<li>• Third-party API unavailability</li>
 								</ul>
 							</CardContent>
 						</Card>
 
 						<Card className='shadow-xl border-0'>
 							<CardHeader>
-								<CardTitle>Accuracy of Materials</CardTitle>
+								<CardTitle>Accuracy &amp; Changes</CardTitle>
 							</CardHeader>
 							<CardContent>
 								<p className='text-gray-600 mb-3'>
-									The materials on {SITE_NAME} may include
-									technical, typographical, or photographic
-									errors:
+									While we aim to keep tool formulas and
+									reference feeds accurate:
 								</p>
 								<ul className='text-gray-600 space-y-1 text-sm'>
-									<li>• We do not warrant accuracy</li>
-									<li>• Materials may be outdated</li>
-									<li>• We may make changes anytime</li>
-									<li>• No commitment to update materials</li>
+									<li>
+										• Third-party lookups depend on upstream
+										providers
+									</li>
+									<li>
+										• Tools and guides may be updated or
+										discontinued without notice
+									</li>
+									<li>
+										• Users are responsible for verifying
+										critical results
+									</li>
 								</ul>
 							</CardContent>
 						</Card>
@@ -175,55 +193,59 @@ export default function TermsPage() {
 									others to perform unlawful acts
 								</li>
 								<li>
-									• To violate any international, federal,
-									provincial, or state regulations, rules,
-									laws, or local ordinances
+									• To violate any applicable local, national,
+									or international regulations
 								</li>
 								<li>
-									• To infringe upon or violate our
-									intellectual property rights or the
-									intellectual property rights of others
+									• To infringe upon intellectual property or
+									privacy rights of others
 								</li>
 								<li>
-									• To harass, abuse, insult, harm, defame,
-									slander, disparage, intimidate, or
-									discriminate
+									• To probe, scan, or test vulnerabilities on
+									third-party domains without authorization
 								</li>
 								<li>
-									• To submit false or misleading information
+									• To upload or transmit malicious payloads
+									or automated abusive traffic
 								</li>
 								<li>
-									• To upload or transmit viruses or any other
-									type of malicious code
+									• To scrape or abuse server lookup routes in
+									violation of rate limits
 								</li>
-								<li>
-									• To spam, phish, pharm, pretext, spider,
-									crawl, or scrape
-								</li>
-								<li>• For any obscene or immoral purpose</li>
 							</ul>
 						</CardContent>
 					</Card>
 
 					<Card className='shadow-xl border-0 bg-gradient-to-br from-blue-50 to-purple-50'>
 						<CardHeader>
-							<CardTitle>Contact Information</CardTitle>
+							<CardTitle>
+								Operator, Governing Law &amp; Contact
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<p className='text-gray-600 mb-4'>
-								If you have any questions about these Terms of
-								Service, please contact us:
+								Questions about these Terms of Service may be
+								directed to the site operator:
 							</p>
-							<div className='text-gray-600'>
+							<div className='space-y-1.5 text-sm text-gray-700'>
 								<p>
-									<strong>Email:</strong> {SITE_EMAIL}
+									<strong>Operator / Owner:</strong>{" "}
+									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Last Updated:</strong> Jan 2026
+									<strong>Contact Email:</strong> {SITE_EMAIL}
 								</p>
 								<p>
-									<strong>Effective Date:</strong> Jan 1,
-									2025
+									<strong>Contact Address:</strong>{" "}
+									{SITE_ADDRESS}
+								</p>
+								<p>
+									<strong>Governing Law:</strong>{" "}
+									{SITE_GOVERNING_LAW}
+								</p>
+								<p>
+									<strong>Last Updated:</strong>{" "}
+									{SITE_LAST_UPDATED}
 								</p>
 							</div>
 						</CardContent>

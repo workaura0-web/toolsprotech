@@ -1,5 +1,5 @@
 import type React from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -15,8 +15,15 @@ import {
 } from "@/lib/constant";
 import SiteStructuredData from "@/components/site-structured-data";
 import CookieConsent from "@/components/cookie-consent";
+import NavigationLoader from "@/components/navigation-loader";
 
 const inter = Inter({ subsets: ["latin"] });
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	maximumScale: 5,
+};
 
 export const metadata: Metadata = {
 	title: SITE_TITLE,
@@ -45,7 +52,7 @@ export const metadata: Metadata = {
 		title: SITE_TITLE,
 		description:
 			"Boost your productivity with our collection of powerful, free online tools.",
-		creator: `@${SITE_AUTHOR}`,
+		creator: SITE_AUTHOR,
 	},
 };
 
@@ -56,12 +63,6 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang='en' suppressHydrationWarning>
-			<head suppressHydrationWarning>
-				<meta
-					name='viewport'
-					content='width=device-width, initial-scale=1, maximum-scale=5'
-				/>
-			</head>
 			<body className={inter.className} suppressHydrationWarning>
 				<Script
 					async
@@ -70,9 +71,10 @@ export default function RootLayout({
 					strategy='afterInteractive'
 				/>
 				<SiteStructuredData />
+				<NavigationLoader />
 				<Header />
 				{children}
-				<Toaster />
+				<Toaster position='bottom-center' visibleToasts={1} duration={2500} />
 				<Footer />
 				<CookieConsent />
 			</body>

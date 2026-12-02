@@ -1,10 +1,18 @@
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Shield, Eye, Lock, Database } from "lucide-react";
-import { SITE_EMAIL, SITE_NAME } from "@/lib/constant";
+import {
+	SITE_ADDRESS,
+	SITE_EMAIL,
+	SITE_GOVERNING_LAW,
+	SITE_LAST_UPDATED,
+	SITE_NAME,
+	SITE_OWNER,
+} from "@/lib/constant";
 
 export const metadata = {
 	title: `Privacy Policy - ${SITE_NAME}`,
-	description: `Your privacy is our priority. Learn how we protect your data on ${SITE_NAME}.`,
+	description: `Learn how ${SITE_NAME} handles browser-side inputs, server lookup requests, and cookie notice preferences.`,
 };
 
 export default function PrivacyPage() {
@@ -19,8 +27,8 @@ export default function PrivacyPage() {
 						Privacy Policy
 					</h1>
 					<p className='text-xl text-gray-600'>
-						Your privacy is our priority. Learn how we protect your
-						data.
+						How {SITE_NAME} handles tool inputs, server lookups, and
+						browser storage preferences.
 					</p>
 				</div>
 
@@ -29,59 +37,75 @@ export default function PrivacyPage() {
 						<CardHeader>
 							<CardTitle className='flex items-center gap-2'>
 								<Eye className='w-5 h-5 text-blue-600' />
-								Information We Collect
+								Information Handled by Our Tools
 							</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								Information handled depends on the tool you use. Many
-								text, image, PDF, and calculator tools process input in
-								your browser. Domain, IP, WordPress, and currency
-								lookups send the submitted domain, URL, IP address, or
-								currency details to a ToolsProTech server route so it
-								can return a result.
+								How your input is processed depends on the tool
+								you open. Many calculators, text counters,
+								password generators, QR code generators, image
+								tools, and PDF utilities execute inside your
+								browser. Server-dependent utilities—including
+								Domain Age Checker, Domain IP Lookup, Domain
+								Authority Checker, Page Authority Checker,
+								WordPress Detector, My IP Address, Currency
+								Converter, and Article Rewriter—send the
+								submitted query to a {SITE_NAME} API route so it
+								can fetch or return a result.
 							</p>
 							<ul className='text-gray-600 space-y-2'>
 								<li>
-									<strong>Lookup requests:</strong> The requested
-									domain, URL, IP address, currency pair, and amount
-									may be included in a request to our server. The
-									server may query third-party data providers to
-									complete domain, network, or exchange-rate lookups.
+									<strong>Server lookup inputs:</strong>{" "}
+									Submitted domains, URLs, IP addresses,
+									currency pairs/amounts, or rewrite text are
+									sent to the corresponding API route and,
+									where applicable, forwarded to third-party
+									lookup providers (such as RDAP/WHOIS,
+									OpenPageRank, IP/ASN APIs, or reference
+									exchange-rate feeds).
 								</li>
 								<li>
-									<strong>Contact Information:</strong> When
-									you contact us, we collect the information
-									you provide in your message.
+									<strong>Contact inquiries:</strong> If you
+									email us directly at {SITE_EMAIL}, we
+									process only the details you send so we can
+									reply to your message.
 								</li>
 							</ul>
 							<p className='text-gray-600 mt-4'>
-								Do not submit passwords, private keys, or other
-								confidential information. Lookup providers and our
-								hosting infrastructure may process request data under
-								their own terms and retention practices.
+								Do not submit passwords, private keys, financial
+								account numbers, or sensitive personal data into
+								server lookup tools. Hosting infrastructure and
+								external lookup providers process network
+								requests under their own policies.
 							</p>
 						</CardContent>
 					</Card>
 
 					<Card className='shadow-xl border-0'>
 						<CardHeader>
-							<CardTitle>Advertising and Google AdSense</CardTitle>
+							<CardTitle>Advertising Status</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								We may display advertisements through Google AdSense. Google and
-								its partners may use cookies or similar technologies to show and
-								measure relevant ads, subject to your choices and applicable law.
+								<strong>
+									Advertisements are not currently displayed
+									on {SITE_NAME}.
+								</strong>{" "}
+								We do not presently serve ad units on our tool
+								or blog pages.
 							</p>
 							<p className='text-gray-600'>
-								Google&apos;s advertising script is loaded on the site.
-								When Google services are used, Google and its partners
-								may process device, browser, IP, cookie, and ad interaction
-								information under Google&apos;s policies and your settings.
-								The site does not currently provide its own cookie
-								preference control. Use Google&apos;s available ad and
-								privacy settings to manage personalization.
+								If advertising (such as Google AdSense) is
+								enabled in the future, we will update this
+								Privacy Policy and our{" "}
+								<Link
+									href='/cookies'
+									className='font-medium text-blue-600 underline'>
+									Cookie Policy
+								</Link>{" "}
+								with accurate disclosures and partner links
+								before ads begin serving.
 							</p>
 						</CardContent>
 					</Card>
@@ -90,27 +114,25 @@ export default function PrivacyPage() {
 						<CardHeader>
 							<CardTitle className='flex items-center gap-2'>
 								<Database className='w-5 h-5 text-green-600' />
-								How We Use Your Information
+								How We Use Information
 							</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								Information described above is used to:
+								Request data is used strictly to:
 							</p>
 							<ul className='text-gray-600 space-y-2'>
-								<li>Improving our tools and user experience</li>
-								<li>Return results for requested lookups</li>
-								<li>Operate and protect the website</li>
+								<li>Return requested tool results</li>
 								<li>
-									Responding to your inquiries and support
-									requests
+									Maintain security and enforce rate limits on
+									API routes
 								</li>
-								<li>Complying with legal obligations</li>
+								<li>Respond to direct support inquiries</li>
+								<li>Comply with applicable legal obligations</li>
 							</ul>
 							<p className='text-gray-600 mt-4'>
-								We never sell, rent, or share your personal
-								information with third parties for marketing
-								purposes.
+								We do not sell personal information to third
+								parties.
 							</p>
 						</CardContent>
 					</Card>
@@ -124,65 +146,72 @@ export default function PrivacyPage() {
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								Use HTTPS when accessing the site. Browser-based
-								processing and server-based lookups work differently:
-								lookups require sending the requested details to our
-								server and may involve an external provider.
+								Always access {SITE_NAME} over HTTPS so requests
+								between your browser and our server are
+								encrypted in transit. No internet service can
+								guarantee absolute security, so avoid pasting
+								confidential records into any online utility.
 							</p>
-							<ul className='text-gray-600 space-y-2'>
-								<li>
-									<strong>Connection:</strong> Site requests use
-									HTTPS when served over the secure site address.
-								</li>
-								<li>
-									<strong>Tool inputs:</strong> Many tools run in
-									your browser; lookup tools send required values
-									to server routes.
-								</li>
-								<li>
-									<strong>Third parties:</strong> Lookup providers
-									may receive query data needed to return results.
-								</li>
-							</ul>
 						</CardContent>
 					</Card>
 
 					<div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 						<Card className='shadow-xl border-0'>
 							<CardHeader>
-								<CardTitle>Cookies and Tracking</CardTitle>
+								<CardTitle>
+									Cookies &amp; Preference Control
+								</CardTitle>
 							</CardHeader>
 							<CardContent>
-								<p className='text-gray-600 mb-3'>
-									The site loads Google&apos;s advertising script. Google
-									may use cookies or similar technologies when its
-									services are active. We do not currently operate a
-									separate analytics product or first-party preference
-									cookie system.
+								<p className='text-gray-600 mb-3 text-sm'>
+									We store your cookie notice choice locally in
+									browser storage under{" "}
+									<code>toolsprotech-cookie-consent</code>{" "}
+									(&quot;accepted&quot; or &quot;declined&quot;)
+									so the notice stays dismissed across page
+									loads. We do not currently operate a
+									first-party analytics tracking suite.
 								</p>
-								<ul className='text-gray-600 space-y-1 text-sm'>
-									<li>• Google advertising cookies and similar technologies</li>
-									<li>
-										• You can disable cookies in your
-										browser
-									</li>
-								</ul>
+								<p className='text-gray-600 text-sm'>
+									You can view, change, or reset your
+									preference anytime on our{" "}
+									<Link
+										href='/cookies'
+										className='font-medium text-blue-600 underline'>
+										Cookie Policy page
+									</Link>
+									, or clear site data in your browser
+									settings.
+								</p>
 							</CardContent>
 						</Card>
 
 						<Card className='shadow-xl border-0'>
 							<CardHeader>
-								<CardTitle>Your Rights</CardTitle>
+								<CardTitle>Your Privacy Choices</CardTitle>
 							</CardHeader>
 							<CardContent>
-								<p className='text-gray-600 mb-3'>
-									You have the right to:
+								<p className='text-gray-600 mb-3 text-sm'>
+									You may:
 								</p>
 								<ul className='text-gray-600 space-y-1 text-sm'>
-									<li>• Access your personal information</li>
-									<li>• Request deletion of your data</li>
-									<li>• Manage ad personalization in Google&apos;s settings</li>
-									<li>• Contact us about privacy concerns</li>
+									<li>
+										• Accept, decline, or reset the cookie
+										notice preference on{" "}
+										<Link
+											href='/cookies'
+											className='underline text-blue-600'>
+											/cookies
+										</Link>
+									</li>
+									<li>
+										• Block or delete cookies and local
+										storage in your browser settings
+									</li>
+									<li>
+										• Contact {SITE_EMAIL} with privacy or
+										data deletion questions
+									</li>
 								</ul>
 							</CardContent>
 						</Card>
@@ -190,19 +219,34 @@ export default function PrivacyPage() {
 
 					<Card className='shadow-xl border-0 bg-gradient-to-br from-blue-50 to-purple-50'>
 						<CardHeader>
-							<CardTitle>Contact Us About Privacy</CardTitle>
+							<CardTitle>
+								Operator &amp; Privacy Contact
+							</CardTitle>
 						</CardHeader>
 						<CardContent>
 							<p className='text-gray-600 mb-4'>
-								If you have any questions about this Privacy
-								Policy or our data practices, please contact us:
+								If you have questions about this Privacy Policy,
+								contact the site operator:
 							</p>
-							<div className='text-gray-600'>
+							<div className='space-y-1.5 text-sm text-gray-700'>
 								<p>
-									<strong>Email:</strong> {SITE_EMAIL}
+									<strong>Operator / Owner:</strong>{" "}
+									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Last Updated:</strong> October 2026
+									<strong>Contact Email:</strong> {SITE_EMAIL}
+								</p>
+								<p>
+									<strong>Contact Address:</strong>{" "}
+									{SITE_ADDRESS}
+								</p>
+								<p>
+									<strong>Governing Law:</strong>{" "}
+									{SITE_GOVERNING_LAW}
+								</p>
+								<p>
+									<strong>Last Updated:</strong>{" "}
+									{SITE_LAST_UPDATED}
 								</p>
 							</div>
 						</CardContent>

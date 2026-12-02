@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isValidDomain } from "@/lib/security";
 
 const OPENPAGERANK_API_KEY =
-	process.env.OPENPAGERANK_API_KEY || "wk0c8000oo08o0c0ggcwo80oow0sgcgg8s8gc8gc";
+	process.env.OPENPAGERANK_API_KEY || "PASTE_YOUR_KEY_HERE";
 
 export async function GET(request: NextRequest) {
 	const { searchParams } = new URL(request.url);
@@ -28,6 +28,17 @@ export async function GET(request: NextRequest) {
 		);
 	}
 
+	if (!OPENPAGERANK_API_KEY || OPENPAGERANK_API_KEY === "PASTE_YOUR_KEY_HERE") {
+		return NextResponse.json(
+			{
+				error: "Score unavailable: OPENPAGERANK_API_KEY is not configured. Please add a valid OpenPageRank API key in your environment settings.",
+				code: "API_KEY_MISSING",
+				docs: "https://openpagerank.keywordseverywhere.com/dashboard",
+			},
+			{ status: 503 }
+		);
+	}
+
 	try {
 		const response = await fetch(
 			`https://openpagerank.com/api/v1.0/getPageRank?domains%5B0%5D=${encodeURIComponent(
@@ -47,19 +58,20 @@ export async function GET(request: NextRequest) {
 				if (response.status === 401) {
 					return NextResponse.json(
 						{
-							error: "OpenPageRank API key requires renewal. Please configure a free OPENPAGERANK_API_KEY from openpagerank.keywordseverywhere.com in your environment settings.",
+							error: "Score unavailable: OpenPageRank API key requires renewal. Please configure a valid OPENPAGERANK_API_KEY from openpagerank.keywordseverywhere.com in your environment settings.",
+							code: "API_KEY_INVALID",
 							docs: "https://openpagerank.keywordseverywhere.com/dashboard",
 						},
 						{ status: 401 }
 					);
 				}
 				return NextResponse.json(
-					{ error: errJson.message || "OpenPageRank query failed" },
+					{ error: errJson.message || "Score unavailable: OpenPageRank query failed" },
 					{ status: response.status }
 				);
 			} catch {
 				return NextResponse.json(
-					{ error: "OpenPageRank query error" },
+					{ error: "Score unavailable: OpenPageRank query error" },
 					{ status: response.status }
 				);
 			}
@@ -89,7 +101,7 @@ export async function GET(request: NextRequest) {
 			provider: "OpenPageRank (Independent Global Index)",
 			updated_at: new Date().toISOString(),
 		});
-	} catch (error) {
+	} catch {
 		return NextResponse.json(
 			{ error: "Failed to connect to PageRank provider. Please verify network or try again." },
 			{ status: 502 }

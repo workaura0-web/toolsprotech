@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
 	output: "standalone",
 	compress: true,
@@ -15,11 +17,23 @@ const nextConfig: NextConfig = {
 			},
 			{
 				source: "/_next/static/:path*",
-				headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+				headers: [
+					{
+						key: "Cache-Control",
+						value: isProd
+							? "public, max-age=31536000, immutable"
+							: "no-store, must-revalidate",
+					},
+				],
 			},
 			{
 				source: "/feed.xml",
-				headers: [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }],
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, s-maxage=3600, stale-while-revalidate=86400",
+					},
+				],
 			},
 		];
 	},

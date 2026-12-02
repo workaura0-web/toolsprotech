@@ -130,36 +130,38 @@ export async function GET(request: NextRequest) {
 		}
 	}
 
-	const whoisKey = process.env.WHOISXMLAPI_KEY || "at_GUsi1Ucp8xCOjcW1ZGLVMf5l8X2oF";
+	const whoisKey = process.env.WHOISXMLAPI_KEY || "PASTE_YOUR_KEY_HERE";
 
-	// 2. Try WHOISXMLAPI fallback
-	try {
-		const xmlApiRes = await fetch(
-			`https://whois.whoisxmlapi.com/api/v1?apiKey=${encodeURIComponent(whoisKey)}&domainName=${encodeURIComponent(domain)}`,
-			{ signal: AbortSignal.timeout(4000) }
-		);
-		if (xmlApiRes.ok) {
-			const data = await xmlApiRes.json();
-			if (data.creationDate || data.registrar) {
-				const regDate = data.creationDate || new Date().toISOString();
-				return NextResponse.json({
-					domain,
-					registrationDate: String(regDate).split("T")[0],
-					expirationDate: data.expiresDate ? String(data.expiresDate).split("T")[0] : null,
-					registrar: data.registrar?.name || "Standard Registrar",
-					status: data.status || "Active",
-					nameServers: data.nameServers?.hostNames || [`ns1.${domain}`, `ns2.${domain}`],
-					lastUpdated: data.updatedDate ? String(data.updatedDate).split("T")[0] : null,
-					whoisServer: data.whoisServer || "whoisxmlapi",
-					domainStatus: [data.status || "active"],
-					registrantOrganization: data.registrant?.organization || "Redacted",
-					registrantCountry: data.registrant?.country || "Standard",
-					protocol: "WHOIS Registry",
-				});
+	// 2. Try WHOISXMLAPI fallback when configured
+	if (whoisKey && whoisKey !== "PASTE_YOUR_KEY_HERE") {
+		try {
+			const xmlApiRes = await fetch(
+				`https://whois.whoisxmlapi.com/api/v1?apiKey=${encodeURIComponent(whoisKey)}&domainName=${encodeURIComponent(domain)}`,
+				{ signal: AbortSignal.timeout(4000) }
+			);
+			if (xmlApiRes.ok) {
+				const data = await xmlApiRes.json();
+				if (data.creationDate || data.registrar) {
+					const regDate = data.creationDate || new Date().toISOString();
+					return NextResponse.json({
+						domain,
+						registrationDate: String(regDate).split("T")[0],
+						expirationDate: data.expiresDate ? String(data.expiresDate).split("T")[0] : null,
+						registrar: data.registrar?.name || "Standard Registrar",
+						status: data.status || "Active",
+						nameServers: data.nameServers?.hostNames || [`ns1.${domain}`, `ns2.${domain}`],
+						lastUpdated: data.updatedDate ? String(data.updatedDate).split("T")[0] : null,
+						whoisServer: data.whoisServer || "whoisxmlapi",
+						domainStatus: [data.status || "active"],
+						registrantOrganization: data.registrant?.organization || "Redacted",
+						registrantCountry: data.registrant?.country || "Standard",
+						protocol: "WHOIS Registry",
+					});
+				}
 			}
+		} catch {
+			// Fall through to domainsdb
 		}
-	} catch {
-		// Fall through to domainsdb
 	}
 
 	// 3. Try DomainsDB.info fallback

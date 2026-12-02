@@ -30,6 +30,7 @@ import {
 	MapIcon as Sitemap,
 	ArrowUpDown,
 	ImageIcon,
+	Eye,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -252,12 +253,12 @@ const allTools = [
 		category: "Text",
 		href: "/tools/article-rewriter",
 	},
-	// {
-	// 	name: "Plagiarism Checker",
-	// 	icon: Eye,
-	// 	category: "Text",
-	// 	href: "/tools/plagiarism-checker",
-	// },
+	{
+		name: "Plagiarism Checker",
+		icon: Eye,
+		category: "Text",
+		href: "/tools/plagiarism-checker",
+	},
 	{
 		name: "Case Converter",
 		icon: Type,
@@ -418,7 +419,7 @@ export default function HomePage() {
 						Free Online Tools
 					</h1>
 					<p className='text-xl text-blue-100 mb-10 max-w-3xl mx-auto'>
-						50+ powerful tools to boost your productivity. All free,
+						50 powerful tools to boost your productivity. All free,
 						no registration required.
 					</p>
 
@@ -492,7 +493,7 @@ export default function HomePage() {
 						<div className='grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4'>
 							{[
 								{ label: 'Free to use', value: '100%' },
-								{ label: 'Tool categories', value: '7+' },
+								{ label: 'Tool categories', value: '7' },
 								{ label: 'Works on all devices', value: 'Mobile' },
 							].map((item) => (
 								<div key={item.label} className='rounded-2xl border border-blue-100 bg-blue-50 p-5 text-center shadow-sm'>
@@ -551,7 +552,7 @@ export default function HomePage() {
 								/* Category Sections */
 								Object.entries(groupedTools).map(
 									([category, categoryTools]) => (
-										<div key={category} className='mb-12'>
+										<div key={category} className='mb-12 tool-section-optimize'>
 											<div className='flex items-center gap-3 mb-6'>
 												<div className='w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center'>
 													{category === "SEO" && (
@@ -590,18 +591,18 @@ export default function HomePage() {
 
 											<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4'>
 												{categoryTools.map(
-													(tool, index) => {
+													(tool) => {
 														const IconComponent =
 															tool.icon;
 														return (
 															<Link
-																key={index}
+																key={tool.href}
 																href={
 																	tool.href
 																}>
-																<div className='group bg-white rounded-xl p-5 hover:shadow-xl transition-all duration-300 border border-gray-200 hover:border-blue-300 transform hover:-translate-y-1'>
+																<div className='group bg-white rounded-xl p-5 hover:shadow-md transition-[transform,box-shadow,border-color] duration-200 border border-gray-200 hover:border-blue-300 hover:-translate-y-0.5'>
 																	<div className='flex flex-col items-center text-center space-y-4'>
-																		<div className='w-14 h-14 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-md'>
+																		<div className='w-14 h-14 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-sm'>
 																			<IconComponent className='w-7 h-7 text-blue-600' />
 																		</div>
 																		<div>
@@ -631,10 +632,10 @@ export default function HomePage() {
 									<CardHeader>
 										<CardTitle className='flex items-center gap-2 text-orange-800'>
 											<span className='text-lg'>🔥</span>
-											Trending Tools
+											Featured Tools
 										</CardTitle>
 										<CardDescription>
-											Most popular tools this week
+											Quick links to commonly used tools
 										</CardDescription>
 									</CardHeader>
 									<CardContent className='space-y-3'>
@@ -716,7 +717,7 @@ export default function HomePage() {
 													Total Tools
 												</span>
 												<span className='font-bold text-blue-600'>
-																50+
+													50
 												</span>
 											</div>
 											<div className='flex justify-between'>

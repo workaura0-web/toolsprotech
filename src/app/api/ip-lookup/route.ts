@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
 		);
 	}
 
-	const ipApiKey = process.env.IPAPI_KEY || "2119b2e037fe5f867dbeef865e4830fb";
+	const ipApiKey = process.env.IPAPI_KEY || "PASTE_YOUR_KEY_HERE";
 
 	interface GeoRecord {
 		country: string;
@@ -115,13 +115,16 @@ export async function GET(request: NextRequest) {
 		hosting: string;
 	}
 
-	// Geolocation lookups
-	let geoData: GeoRecord | null = null;
-	const providers = [
-		`https://ipapi.co/${resolvedIp}/json/`,
-		`https://api.ipapi.com/${resolvedIp}?access_key=${ipApiKey}`,
+	const providers: string[] = [
 		`https://ipwho.is/${resolvedIp}`,
+		`https://ipapi.co/${resolvedIp}/json/`,
 	];
+
+	if (ipApiKey && ipApiKey !== "PASTE_YOUR_KEY_HERE") {
+		providers.push(`https://api.ipapi.com/${resolvedIp}?access_key=${encodeURIComponent(ipApiKey)}`);
+	}
+
+	let geoData: GeoRecord | null = null;
 
 	for (const url of providers) {
 		try {
@@ -129,25 +132,41 @@ export async function GET(request: NextRequest) {
 				headers: { Accept: "application/json" },
 				signal: AbortSignal.timeout(4000),
 			});
-			if (res.ok) {
-				const d = await res.json();
-				if (d && (d.country_name || d.country)) {
-					geoData = {
-						country: String(d.country_name || d.country || "Unknown"),
-						region: String(d.region_name || d.region || "Unknown"),
-						city: String(d.city || "Unknown"),
-						latitude: Number(d.latitude || d.lat || 0),
-						longitude: Number(d.longitude || d.lon || 0),
-						isp: String(d.org || d.isp || d.connection?.isp || "Standard ISP"),
-						asn: String(d.asn || d.connection?.asn || "N/A"),
-						timezone: String(d.timezone || d.time_zone || "UTC"),
-						hosting: String(d.org || d.isp || "Web Host"),
-					};
-					break;
-				}
-			}
+			if (!res.ok) continue;
+			const d = await res.json();
+			if (!d || d.success === false || d.error) continue;
+
+			const country = d.country_name || d.country;
+			if (!country) continue;
+
+			const rawTimezone =
+				typeof d.timezone === "object" && d.timezone !== null
+					? d.timezone.id || d.timezone.abbr || "UTC"
+					: d.timezone || d.time_zone?.id || d.time_zone || "UTC";
+
+			const rawIsp = d.connection?.isp || d.connection?.org || d.org || d.isp || "";
+			const rawOrg = d.connection?.org || d.org || d.connection?.isp || d.isp || "";
+			const rawAsnValue = d.connection?.asn || d.asn || "";
+			const formattedAsn = rawAsnValue
+				? String(rawAsnValue).toUpperCase().startsWith("AS")
+					? String(rawAsnValue)
+					: `AS${rawAsnValue}`
+				: "Unavailable";
+
+			geoData = {
+				country: String(country || "Unknown"),
+				region: String(d.region_name || d.region || "Unknown"),
+				city: String(d.city || "Unknown"),
+				latitude: Number(d.latitude ?? d.lat ?? 0),
+				longitude: Number(d.longitude ?? d.lon ?? 0),
+				isp: String(rawIsp || "Unavailable"),
+				asn: formattedAsn,
+				timezone: String(rawTimezone || "UTC"),
+				hosting: String(rawOrg || rawIsp || "Unavailable"),
+			};
+			break;
 		} catch {
-			// Continue
+			// Continue to next provider
 		}
 	}
 
@@ -157,11 +176,28 @@ export async function GET(request: NextRequest) {
 		city: "Unknown",
 		latitude: 0,
 		longitude: 0,
-		isp: "Standard ISP",
-		asn: "N/A",
+		isp: "Unavailable",
+		asn: "Unavailable",
 		timezone: "UTC",
-		hosting: "Unknown Host",
+		hosting: "Unavailable",
 	};
+
+	const networkText = `${finalGeo.isp} ${finalGeo.hosting} ${finalGeo.asn}`.toLowerCase();
+	const cdnSignatures: Array<{ keyword: string; name: string }> = [
+		{ keyword: "cloudflare", name: "Cloudflare" },
+		{ keyword: "akamai", name: "Akamai" },
+		{ keyword: "fastly", name: "Fastly" },
+		{ keyword: "cloudfront", name: "Amazon CloudFront" },
+		{ keyword: "sucuri", name: "Sucuri" },
+		{ keyword: "imperva", name: "Imperva" },
+		{ keyword: "incapsula", name: "Imperva Incapsula" },
+		{ keyword: "stackpath", name: "StackPath" },
+		{ keyword: "bunny", name: "BunnyCDN" },
+		{ keyword: "vercel", name: "Vercel Edge Network" },
+		{ keyword: "netlify", name: "Netlify Edge" },
+	];
+
+	const matchedCdn = cdnSignatures.find((c) => networkText.includes(c.keyword));
 
 	return NextResponse.json({
 		domain: isDomain ? target : undefined,
@@ -179,7 +215,8 @@ export async function GET(request: NextRequest) {
 		asn: finalGeo.asn,
 		timezone: finalGeo.timezone,
 		hostingProvider: finalGeo.hosting,
-		serverType: "Web Server",
+		isCdnProxy: Boolean(matchedCdn),
+		cdnProvider: matchedCdn?.name ?? null,
 		dnsRecords: dnsRecords.length > 0 ? dnsRecords : [{ type: 1, data: resolvedIp, ttl: 300 }],
 	});
 }

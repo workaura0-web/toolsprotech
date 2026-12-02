@@ -1,23 +1,31 @@
 "use client";
 
 import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+	Card,
+	CardContent,
+	CardHeader,
+	CardTitle,
+	CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import {
 	Mail,
-	Clock,
 	MapPin,
-	MessageCircle,
 	Send,
-	CheckCircle2,
-	HelpCircle,
-	AlertTriangle,
+	Info,
 	ShieldCheck,
+	User,
 } from "lucide-react";
-import { SITE_EMAIL, SITE_NAME, SITE_PHONE } from "@/lib/constant";
+import {
+	SITE_ADDRESS,
+	SITE_EMAIL,
+	SITE_LAST_UPDATED,
+	SITE_OWNER,
+} from "@/lib/constant";
 import { toast } from "sonner";
 
 export default function ContactPage() {
@@ -28,8 +36,7 @@ export default function ContactPage() {
 		subject: "",
 		message: "",
 	});
-	const [submitted, setSubmitted] = useState(false);
-	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [previewSaved, setPreviewSaved] = useState(false);
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
@@ -37,14 +44,10 @@ export default function ContactPage() {
 			toast.error("Please fill in all required fields.");
 			return;
 		}
-
-		setIsSubmitting(true);
-		// Simulate client feedback
-		setTimeout(() => {
-			setIsSubmitting(false);
-			setSubmitted(true);
-			toast.success("Message received! Our team will respond within 24 hours.");
-		}, 600);
+		setPreviewSaved(true);
+		toast.info(
+			"Form preview only — server email delivery is not configured on this site yet."
+		);
 	};
 
 	return (
@@ -52,13 +55,14 @@ export default function ContactPage() {
 			<div className='container mx-auto max-w-5xl space-y-12'>
 				<div className='text-center space-y-3 max-w-2xl mx-auto'>
 					<div className='inline-flex items-center gap-2 rounded-full bg-blue-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-800'>
-						<Mail className='w-3.5 h-3.5' /> Customer Support & Engineering
+						<Mail className='w-3.5 h-3.5' /> Contact
 					</div>
 					<h1 className='text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 bg-clip-text text-transparent'>
-						Contact Our Team
+						Contact ToolsProTech
 					</h1>
 					<p className='text-slate-600 text-base md:text-lg'>
-						Have a question about a tool, want to report a technical bug, or request a new utility? We are here to help.
+						Report a broken tool, flag a calculation issue, or ask
+						about site policies using the details below.
 					</p>
 				</div>
 
@@ -67,27 +71,39 @@ export default function ContactPage() {
 					<div className='lg:col-span-7'>
 						<Card className='shadow-xl border border-slate-200/80 bg-white'>
 							<CardHeader>
-								<CardTitle className='text-2xl text-slate-900'>Send Us a Message</CardTitle>
+								<CardTitle className='text-2xl text-slate-900'>
+									Message Draft Form
+								</CardTitle>
 								<CardDescription>
-									Fill out the form below. We typically reply within 24 hours.
+									This form currently operates as a local
+									message composer (no backend email relay is
+									wired yet). Please verify contact email
+									configuration before relying on form delivery.
 								</CardDescription>
 							</CardHeader>
 							<CardContent>
-								{submitted ? (
-									<div className='rounded-2xl bg-emerald-50 border border-emerald-200 p-8 text-center space-y-4'>
-										<div className='w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto'>
-											<CheckCircle2 className='w-8 h-8' />
+								{previewSaved ? (
+									<div className='rounded-2xl bg-blue-50 border border-blue-200 p-6 space-y-4'>
+										<div className='flex items-center gap-2 text-blue-900 font-bold text-lg'>
+											<Info className='w-5 h-5' />
+											<span>
+												Draft Prepared (Not Sent via Server)
+											</span>
 										</div>
-										<h3 className='text-xl font-bold text-emerald-950'>
-											Thank You, {formData.name}!
-										</h3>
-										<p className='text-sm text-emerald-800 max-w-md mx-auto'>
-											Your message regarding &quot;{formData.subject || formData.category}&quot; has been recorded. Our engineering team will review it and reply to <strong>{formData.email}</strong> shortly.
+										<p className='text-sm text-blue-900'>
+											No automated email was sent because a
+											mail backend is not wired yet. Please
+											send your inquiry directly to{" "}
+											<strong className='break-all'>
+												{SITE_EMAIL}
+											</strong>{" "}
+											once the site owner configures the
+											contact address.
 										</p>
 										<Button
 											variant='outline'
 											onClick={() => {
-												setSubmitted(false);
+												setPreviewSaved(false);
 												setFormData({
 													name: "",
 													email: "",
@@ -95,28 +111,36 @@ export default function ContactPage() {
 													subject: "",
 													message: "",
 												});
-											}}
-											className='mt-2'>
-											Send Another Message
+											}}>
+											Reset Form
 										</Button>
 									</div>
 								) : (
-									<form onSubmit={handleSubmit} className='space-y-4'>
+									<form
+										onSubmit={handleSubmit}
+										className='space-y-4'>
 										<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 											<div className='space-y-2'>
-												<Label htmlFor='name'>Your Name *</Label>
+												<Label htmlFor='name'>
+													Your Name *
+												</Label>
 												<Input
 													id='name'
 													required
 													placeholder='e.g., Alex Johnson'
 													value={formData.name}
 													onChange={(e) =>
-														setFormData({ ...formData, name: e.target.value })
+														setFormData({
+															...formData,
+															name: e.target.value,
+														})
 													}
 												/>
 											</div>
 											<div className='space-y-2'>
-												<Label htmlFor='email'>Email Address *</Label>
+												<Label htmlFor='email'>
+													Email Address *
+												</Label>
 												<Input
 													id='email'
 													type='email'
@@ -124,7 +148,11 @@ export default function ContactPage() {
 													placeholder='you@example.com'
 													value={formData.email}
 													onChange={(e) =>
-														setFormData({ ...formData, email: e.target.value })
+														setFormData({
+															...formData,
+															email: e.target
+																.value,
+														})
 													}
 												/>
 											</div>
@@ -132,60 +160,80 @@ export default function ContactPage() {
 
 										<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 											<div className='space-y-2'>
-												<Label htmlFor='category'>Reason for Contact</Label>
+												<Label htmlFor='category'>
+													Reason for Contact
+												</Label>
 												<select
 													id='category'
 													className='w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
 													value={formData.category}
 													onChange={(e) =>
-														setFormData({ ...formData, category: e.target.value })
-													}
-												>
-													<option value='Feedback'>General Feedback</option>
-													<option value='Bug Report'>Report a Bug / Issue</option>
-													<option value='Tool Suggestion'>Suggest a New Tool</option>
-													<option value='Partnership'>Partnership / Advertising</option>
-													<option value='Other'>Other Question</option>
+														setFormData({
+															...formData,
+															category:
+																e.target.value,
+														})
+													}>
+													<option value='Feedback'>
+														General Feedback
+													</option>
+													<option value='Bug Report'>
+														Report a Bug / Issue
+													</option>
+													<option value='Tool Suggestion'>
+														Suggest a Tool Fix
+													</option>
+													<option value='Policy'>
+														Privacy / Terms Question
+													</option>
+													<option value='Other'>
+														Other Question
+													</option>
 												</select>
 											</div>
 											<div className='space-y-2'>
-												<Label htmlFor='subject'>Subject</Label>
+												<Label htmlFor='subject'>
+													Subject
+												</Label>
 												<Input
 													id='subject'
 													placeholder='e.g., Question about Robots Generator'
 													value={formData.subject}
 													onChange={(e) =>
-														setFormData({ ...formData, subject: e.target.value })
+														setFormData({
+															...formData,
+															subject:
+																e.target.value,
+														})
 													}
 												/>
 											</div>
 										</div>
 
 										<div className='space-y-2'>
-											<Label htmlFor='message'>Message *</Label>
+											<Label htmlFor='message'>
+												Message *
+											</Label>
 											<Textarea
 												id='message'
 												required
 												rows={5}
-												placeholder='Describe your feedback, question, or issue in detail...'
+												placeholder='Describe your feedback, question, or reproducible bug steps...'
 												value={formData.message}
 												onChange={(e) =>
-													setFormData({ ...formData, message: e.target.value })
+													setFormData({
+														...formData,
+														message: e.target.value,
+													})
 												}
 											/>
 										</div>
 
 										<Button
 											type='submit'
-											disabled={isSubmitting}
 											className='w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-2.5 shadow-md'>
-											{isSubmitting ? (
-												"Sending..."
-											) : (
-												<>
-													<Send className='w-4 h-4 mr-2' /> Send Message
-												</>
-											)}
+											<Send className='w-4 h-4 mr-2' />{" "}
+											Prepare Message
 										</Button>
 									</form>
 								)}
@@ -193,13 +241,29 @@ export default function ContactPage() {
 						</Card>
 					</div>
 
-					{/* Contact Details & Direct Support */}
+					{/* Contact Details */}
 					<div className='lg:col-span-5 space-y-6'>
 						<Card className='shadow-lg border border-slate-200/80 bg-white'>
 							<CardHeader>
-								<CardTitle className='text-xl text-slate-900'>Contact Information</CardTitle>
+								<CardTitle className='text-xl text-slate-900'>
+									Operator &amp; Contact Information
+								</CardTitle>
 							</CardHeader>
 							<CardContent className='space-y-5'>
+								<div className='flex items-start gap-3.5'>
+									<div className='p-2.5 bg-indigo-100 text-indigo-700 rounded-xl shrink-0'>
+										<User className='w-5 h-5' />
+									</div>
+									<div>
+										<p className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
+											Site Operator
+										</p>
+										<p className='font-medium text-slate-900'>
+											{SITE_OWNER}
+										</p>
+									</div>
+								</div>
+
 								<div className='flex items-start gap-3.5'>
 									<div className='p-2.5 bg-blue-100 text-blue-700 rounded-xl shrink-0'>
 										<Mail className='w-5 h-5' />
@@ -208,26 +272,9 @@ export default function ContactPage() {
 										<p className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
 											Direct Email
 										</p>
-										<a
-											href={`mailto:${SITE_EMAIL}`}
-											className='font-medium text-slate-900 hover:text-blue-600 transition-colors break-all'>
+										<p className='font-medium text-slate-900 break-all'>
 											{SITE_EMAIL}
-										</a>
-									</div>
-								</div>
-
-								<div className='flex items-start gap-3.5'>
-									<div className='p-2.5 bg-emerald-100 text-emerald-700 rounded-xl shrink-0'>
-										<Clock className='w-5 h-5' />
-									</div>
-									<div>
-										<p className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
-											Support Availability
 										</p>
-										<p className='font-medium text-slate-900'>
-											Monday &ndash; Saturday: 9:00 AM &ndash; 7:00 PM (PKT)
-										</p>
-										<p className='text-xs text-slate-500 mt-0.5'>Average reply time: under 24 hours</p>
 									</div>
 								</div>
 
@@ -237,40 +284,45 @@ export default function ContactPage() {
 									</div>
 									<div>
 										<p className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
-											Headquarters & Lab
+											Contact Address
 										</p>
-										<p className='font-medium text-slate-900'>Lahore, Pakistan</p>
-										<p className='text-xs text-slate-500 mt-0.5'>Global digital engineering team</p>
+										<p className='font-medium text-slate-900 break-words'>
+											{SITE_ADDRESS}
+										</p>
+										<p className='text-xs text-slate-500 mt-1'>
+											Last updated: {SITE_LAST_UPDATED}
+										</p>
 									</div>
 								</div>
 							</CardContent>
 						</Card>
 
-						{/* Trust & FAQ Preview */}
 						<Card className='shadow-lg border border-blue-100 bg-gradient-to-br from-blue-50/60 to-purple-50/40'>
 							<CardHeader>
 								<CardTitle className='text-lg flex items-center gap-2 text-slate-900'>
 									<ShieldCheck className='w-5 h-5 text-blue-600' />
-									Support FAQs
+									Quick Notes
 								</CardTitle>
 							</CardHeader>
 							<CardContent className='space-y-3.5 text-sm'>
 								<div>
-									<p className='font-bold text-slate-900'>Do I need an account to use the tools?</p>
+									<p className='font-bold text-slate-900'>
+										Do I need an account to use the tools?
+									</p>
 									<p className='text-slate-600 text-xs mt-0.5'>
-										No. All 50+ utilities are free, unrestricted, and require no account registration.
+										No. All 50 utilities are free to use and
+										require no account registration.
 									</p>
 								</div>
 								<div>
-									<p className='font-bold text-slate-900'>Can I suggest a new tool?</p>
-									<p className='text-slate-600 text-xs mt-0.5'>
-										Yes! Use the form on this page with category &quot;Suggest a New Tool&quot;. We prioritize community requests.
+									<p className='font-bold text-slate-900'>
+										How are tool inputs handled?
 									</p>
-								</div>
-								<div>
-									<p className='font-bold text-slate-900'>Are calculations private?</p>
 									<p className='text-slate-600 text-xs mt-0.5'>
-										Yes, calculations execute inside your local browser memory and are never saved.
+										Browser-based tools run locally on your
+										device, while domain, IP, currency,
+										WordPress, and rewrite tools send
+										submitted queries to a server API route.
 									</p>
 								</div>
 							</CardContent>
@@ -278,17 +330,6 @@ export default function ContactPage() {
 					</div>
 				</div>
 			</div>
-
-			{/* Floating WhatsApp Quick Contact Button */}
-			<a
-				href='https://wa.me/923253229649?text=Hello%20ToolsProTech%2C%20I%20have%20a%20question%20about%20your%20tools.'
-				target='_blank'
-				rel='noreferrer'
-				className='fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xl shadow-green-600/30 transition-transform duration-200 hover:scale-105 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-green-200'
-				aria-label='Chat on WhatsApp'>
-				<MessageCircle className='h-4 w-4' />
-				<span>WhatsApp Support</span>
-			</a>
 		</div>
 	);
 }

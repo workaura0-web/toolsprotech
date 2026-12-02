@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const STORAGE_KEY = "toolsprotech-cookie-consent";
+export const COOKIE_CONSENT_STORAGE_KEY = "toolsprotech-cookie-consent";
 
 export default function CookieConsent() {
 	const [visible, setVisible] = useState(false);
@@ -11,14 +13,29 @@ export default function CookieConsent() {
 
 	useEffect(() => {
 		setMounted(true);
-		const consent = localStorage.getItem(STORAGE_KEY);
-		if (!consent) {
-			setVisible(true);
-		}
+		const syncVisibility = () => {
+			try {
+				const consent = window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+				setVisible(!consent);
+			} catch {
+				setVisible(true);
+			}
+		};
+
+		syncVisibility();
+		window.addEventListener("toolsprotech-consent-updated", syncVisibility);
+		return () => {
+			window.removeEventListener("toolsprotech-consent-updated", syncVisibility);
+		};
 	}, []);
 
 	const saveConsent = (value: "accepted" | "declined") => {
-		localStorage.setItem(STORAGE_KEY, value);
+		try {
+			window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, value);
+			window.dispatchEvent(new Event("toolsprotech-consent-updated"));
+		} catch {
+			// Ignore storage failures in restricted contexts
+		}
 		setVisible(false);
 	};
 
@@ -27,36 +44,49 @@ export default function CookieConsent() {
 	}
 
 	return (
-		<div className='fixed inset-x-0 bottom-0 z-50 px-4 pb-4'>
-			<div className='mx-auto max-w-6xl rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-2xl backdrop-blur-md'>
-				<div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
-					<div className='max-w-3xl'>
-						<p className='text-sm font-semibold text-slate-900'>Cookie Notice</p>
-						<p className='mt-1 text-sm text-slate-600'>
-							This site may use cookies or similar technologies for ad
-							measurement and general site functionality. You can accept or
-							decline cookies. You can also change this preference later in
-							the privacy policy and cookie policy pages.
-						</p>
-					</div>
-					<div className='flex flex-wrap items-center gap-2'>
-						<Button
-							variant='outline'
-							size='sm'
-							onClick={() => saveConsent("declined")}
-							className='border-slate-300 text-slate-700 hover:bg-slate-100'
-						>
-							Decline
-						</Button>
-						<Button
-							size='sm'
-							onClick={() => saveConsent("accepted")}
-							className='bg-blue-600 text-white hover:bg-blue-700'
-						>
-							Accept
-						</Button>
-					</div>
-				</div>
+		<div
+			role='dialog'
+			aria-label='Cookie Notice'
+			className='fixed bottom-4 right-4 z-40 w-[calc(100%-2rem)] max-w-sm rounded-xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur-md'>
+			<div className='flex items-start justify-between gap-2'>
+				<p className='text-sm font-semibold text-slate-900'>Cookie Notice</p>
+				<button
+					type='button'
+					aria-label='Dismiss cookie notice'
+					onClick={() => saveConsent("declined")}
+					className='rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600'>
+					<X className='h-4 w-4' />
+				</button>
+			</div>
+			<p className='mt-1.5 text-xs leading-relaxed text-slate-600'>
+				We save your cookie preference locally in your browser so this
+				notice stays dismissed. Advertisements are not currently displayed on
+				this site. Review or reset your choice anytime on our{" "}
+				<Link href='/cookies' className='font-medium text-blue-600 underline hover:text-blue-700'>
+					Cookie Policy
+				</Link>{" "}
+				or{" "}
+				<Link href='/privacy' className='font-medium text-blue-600 underline hover:text-blue-700'>
+					Privacy Policy
+				</Link>{" "}
+				pages.
+			</p>
+			<div className='mt-3 flex items-center justify-end gap-2'>
+				<Button
+					type='button'
+					variant='outline'
+					size='sm'
+					onClick={() => saveConsent("declined")}
+					className='border-slate-300 text-slate-700 hover:bg-slate-100'>
+					Decline
+				</Button>
+				<Button
+					type='button'
+					size='sm'
+					onClick={() => saveConsent("accepted")}
+					className='bg-blue-600 text-white hover:bg-blue-700'>
+					Accept
+				</Button>
 			</div>
 		</div>
 	);

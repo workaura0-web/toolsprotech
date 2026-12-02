@@ -15,7 +15,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import {
-	Phone,
 	Mail,
 	MapPin,
 	Clock,
@@ -27,6 +26,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
+import { SITE_ADDRESS, SITE_EMAIL } from "@/lib/constant";
 
 interface FormData {
 	name: string;
@@ -282,8 +282,7 @@ export default function HiringPage() {
 								Apply for Telecaller Position
 							</CardTitle>
 							<CardDescription className='text-center'>
-								Fill out the form below and we&apos;ll get back
-								to you within 24 hours
+								Fill out the form below to submit your application
 							</CardDescription>
 						</CardHeader>
 						<CardContent>
@@ -397,26 +396,26 @@ export default function HiringPage() {
 						<CardContent>
 							<div className='grid grid-cols-1 md:grid-cols-3 gap-6 text-center'>
 								<div className='flex flex-col items-center gap-2'>
-									<Phone className='w-6 h-6 text-blue-600' />
-									<h4 className='font-semibold'>Phone</h4>
+									<MapPin className='w-6 h-6 text-blue-600' />
+									<h4 className='font-semibold'>Address</h4>
 									<p className='text-sm text-gray-600'>
-										+91 7755089819
+										{SITE_ADDRESS}
 									</p>
 								</div>
 								<div className='flex flex-col items-center gap-2'>
 									<Mail className='w-6 h-6 text-blue-600' />
 									<h4 className='font-semibold'>Email</h4>
-									<p className='text-sm text-gray-600'>
-										drexpress90@gmail.com
+									<p className='text-sm text-gray-600 break-all'>
+										{SITE_EMAIL}
 									</p>
 								</div>
 								<div className='flex flex-col items-center gap-2'>
 									<Clock className='w-6 h-6 text-blue-600' />
 									<h4 className='font-semibold'>
-										Response Time
+										Review Process
 									</h4>
 									<p className='text-sm text-gray-600'>
-										Within 24 hours
+										Reviewed upon receipt
 									</p>
 								</div>
 							</div>
