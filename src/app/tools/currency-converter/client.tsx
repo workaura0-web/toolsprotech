@@ -411,7 +411,7 @@ export default function CurrencyConverter() {
 									onClick={() => {
 										setFromCurrency(pair.from);
 										setToCurrency(pair.to);
-										setAmount("1");
+										setAmount((prev) => (prev.trim() ? prev : "1"));
 									}}
 									className='w-full text-left flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors'>
 									<div className='flex items-center gap-3'>

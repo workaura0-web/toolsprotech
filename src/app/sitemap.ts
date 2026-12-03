@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog-posts";
 import { SITE_URL } from "@/lib/constant";
 
+export const dynamic = "force-dynamic";
+
 const highPriorityTools = new Set([
 	"robots-generator",
 	"adsense-calculator",
@@ -40,6 +42,10 @@ function buildDistinctDate(baseIso: string, dayOffset: number): Date {
 }
 
 function parseBlogPublishedDate(publishedAt: string, fallbackIso: string): Date {
+	const utcParsed = Date.parse(`${publishedAt} UTC`);
+	if (!Number.isNaN(utcParsed)) {
+		return new Date(utcParsed);
+	}
 	const parsed = Date.parse(publishedAt);
 	if (!Number.isNaN(parsed)) {
 		return new Date(parsed);

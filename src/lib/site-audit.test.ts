@@ -8,6 +8,10 @@ import { buildRobotsTxt } from "./robots-txt";
 import { generateSlug } from "./slug-generator";
 import { transformUrlText } from "./url-encoder";
 import { detectCdnProvider, getIpRoleLabel } from "./dns-lookup";
+import { analyzeKeywordDensityText } from "./keyword-density";
+import { calculateDomainAge } from "./domain-age";
+import { generateCreativeUsernames } from "./username-generator";
+import { buildDisclaimerText } from "./disclaimer-generator";
 import {
 	SITE_AUTHOR,
 	SITE_EMAIL,
@@ -83,6 +87,37 @@ test("all 6 blog posts exceed 1,000 words, purge legacy blog titles/slugs, and m
 	const entries = sitemap();
 	const blogEntries = entries.filter((item) => item.url.includes("/blog/"));
 	assert.equal(blogEntries.length, 6);
+
+	for (const deadBlog of [
+		"best-free-online-calculators",
+		"how-to-audit-domain-quality-dns-and-hosting",
+		"how-to-use-keyword-density-checker",
+		"top-free-website-tools-every-student-should-know",
+	]) {
+		assert.equal(
+			blogEntries.some((item) => item.url.includes(deadBlog)),
+			false,
+			`Dead blog URL leaked into sitemap: ${deadBlog}`
+		);
+	}
+
+	const expectedDatesBySlug: Record<string, string> = {
+		"best-free-seo-tools-for-bloggers": "2026-02-18",
+		"how-to-audit-domain-quality-and-dns": "2026-04-06",
+		"how-to-use-a-keyword-density-checker": "2026-05-22",
+		"image-optimization-tips-for-websites": "2026-07-14",
+		"top-free-website-tools-for-students": "2026-09-09",
+		"how-to-prepare-a-site-for-adsense-approval": "2026-11-18",
+	};
+	for (const [slug, expectedDate] of Object.entries(expectedDatesBySlug)) {
+		const entry = blogEntries.find((item) => item.url.endsWith(`/blog/${slug}`));
+		assert.ok(entry, `Missing sitemap blog entry for ${slug}`);
+		const isoDate =
+			entry.lastModified instanceof Date
+				? entry.lastModified.toISOString().slice(0, 10)
+				: String(entry.lastModified).slice(0, 10);
+		assert.equal(isoDate, expectedDate, `Sitemap lastmod mismatch for ${slug}`);
+	}
 
 	const publishedDates = new Set<string>();
 	for (const post of blogPosts) {
@@ -165,4 +200,62 @@ test("buildRobotsTxt emits Crawl-delay and Sitemap cleanly", () => {
 	assert.match(output, /^Disallow: \/admin\//m);
 	assert.match(output, /^Crawl-delay: 10/m);
 	assert.match(output, /^Sitemap: https:\/\/example\.com\/sitemap\.xml/m);
+});
+
+test("analyzeKeywordDensityText exposes accurate wordShareCount and totalWords denominator", () => {
+	const sample =
+		"coffee is warm coffee is rich coffee is fresh coffee is great morning brew today";
+	const report = analyzeKeywordDensityText(sample, "coffee is", true);
+	assert.ok(report);
+	assert.equal(report.totalWords, 15);
+	const coffeeIs = report.twoWordPhrases.find((p) => p.word === "coffee is");
+	assert.ok(coffeeIs);
+	assert.equal(coffeeIs.count, 4);
+	assert.equal(coffeeIs.wordShareCount, 8);
+	assert.equal(coffeeIs.density, "53.33");
+});
+
+test("calculateDomainAge counts completed UTC months only without rounding up", () => {
+	const age = calculateDomainAge("1995-08-14T04:00:00Z", new Date("2026-12-03T10:00:00Z"));
+	assert.equal(age, "31 years, 3 months");
+	const exactBoundary = calculateDomainAge("1995-08-14T00:00:00Z", new Date("2026-12-14T00:00:00Z"));
+	assert.equal(exactBoundary, "31 years, 4 months");
+});
+
+test("generateCreativeUsernames adds creative prefix/suffix variations around baseName", () => {
+	const list = generateCreativeUsernames({
+		baseName: "nova",
+		style: "mixed",
+		includeNumbers: true,
+		includeSymbols: false,
+		count: 12,
+	});
+	assert.equal(list.length, 12);
+	assert.ok(list.every((u) => /nova/i.test(u)));
+	assert.ok(list.some((u) => /^[A-Z][a-z]+Nova|Nova[A-Z][a-z]+/.test(u)));
+});
+
+test("buildDisclaimerText excludes External Links section when hasExternalLinks is false", () => {
+	const text = buildDisclaimerText(
+		{
+			companyName: "Cedar Notes",
+			websiteUrl: "cedarnotes.example",
+			contactEmail: "",
+			disclaimerType: "general",
+			hasAffiliate: false,
+			hasMedical: false,
+			hasFinancial: false,
+			hasLegal: false,
+			hasEducational: false,
+			hasPersonalOpinions: false,
+			hasExternalLinks: false,
+			hasAccuracy: true,
+			hasAvailability: true,
+		},
+		"December 3, 2026"
+	);
+	assert.match(text, /ACCURACY OF INFORMATION/);
+	assert.match(text, /WEBSITE AVAILABILITY/);
+	assert.doesNotMatch(text, /EXTERNAL LINKS/);
+	assert.doesNotMatch(text, /link to other websites/i);
 });

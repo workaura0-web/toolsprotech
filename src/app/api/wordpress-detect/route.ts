@@ -114,7 +114,7 @@ export async function GET(request: NextRequest) {
 		return NextResponse.json({
 			url: safeUrl,
 			isWordPress,
-			version: version || (isWordPress ? "Detected (Hidden for security)" : "N/A"),
+			version,
 			theme,
 			plugins,
 			server,

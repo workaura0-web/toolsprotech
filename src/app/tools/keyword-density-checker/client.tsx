@@ -14,187 +14,27 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TrendingUp, Search, BarChart3 } from "lucide-react";
-
-const STOP_WORDS = new Set([
-	"a", "about", "above", "after", "again", "against", "all", "am", "an", "and",
-	"any", "are", "as", "at", "be", "because", "been", "before", "being", "below",
-	"between", "both", "but", "by", "can", "could", "did", "do", "does", "doing",
-	"down", "during", "each", "few", "for", "from", "further", "had", "has", "have",
-	"having", "he", "her", "here", "hers", "herself", "him", "himself", "his", "how",
-	"i", "if", "in", "into", "is", "it", "its", "itself", "just", "me", "more",
-	"most", "my", "myself", "no", "nor", "not", "now", "of", "off", "on", "once",
-	"only", "or", "other", "our", "ours", "ourselves", "out", "over", "own", "same",
-	"she", "should", "so", "some", "such", "than", "that", "the", "their", "theirs",
-	"them", "themselves", "then", "there", "these", "they", "this", "those", "through",
-	"to", "too", "under", "until", "up", "very", "was", "we", "were", "what",
-	"when", "where", "which", "while", "who", "whom", "why", "will", "with", "would",
-	"you", "your", "yours", "yourself", "yourselves",
-]);
-
-type KeywordDensity = {
-	word: string;
-	count: number;
-	density: string;
-};
-
-type TargetAnalysis = {
-	keyword: string;
-	count: number;
-	density: string;
-	recommendation: { text: string; color: string };
-};
-
-type Analysis = {
-	totalWords: number;
-	uniqueWords: number;
-	keywordDensities: KeywordDensity[];
-	twoWordPhrases: KeywordDensity[];
-	threeWordPhrases: KeywordDensity[];
-	targetAnalysis: TargetAnalysis | null;
-	readingTimeLabel: string;
-} | null;
+import {
+	analyzeKeywordDensityText,
+	type KeywordDensityItem,
+	type KeywordDensityReport,
+} from "@/lib/keyword-density";
 
 export default function KeywordDensityChecker() {
 	const [text, setText] = useState("");
 	const [targetKeyword, setTargetKeyword] = useState("");
 	const [excludeStopWords, setExcludeStopWords] = useState(true);
-	const [analysis, setAnalysis] = useState<Analysis>(null);
+	const [analysis, setAnalysis] = useState<KeywordDensityReport | null>(null);
 
 	const runAnalysis = (sourceText: string, target: string, filterStopWords: boolean) => {
-		if (!sourceText.trim()) return;
-
-		const allWords = sourceText.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
-		const totalWords = allWords.length;
-		if (totalWords === 0) return;
-
-		const filteredWords = filterStopWords
-			? allWords.filter((w) => !STOP_WORDS.has(w) && w.length > 1)
-			: allWords;
-
-		// Single word frequency
-		const wordCount: Record<string, number> = {};
-		filteredWords.forEach((word) => {
-			wordCount[word] = (wordCount[word] || 0) + 1;
-		});
-
-		const keywordDensities = Object.entries(wordCount)
-			.sort(([, a], [, b]) => b - a)
-			.slice(0, 20)
-			.map(([word, count]) => ({
-				word,
-				count,
-				density: ((count / totalWords) * 100).toFixed(2),
-			}));
-
-		// 2-word and 3-word phrase frequency across full word stream (skipping pure stop-word phrases when filtering)
-		const twoWordMap: Record<string, number> = {};
-		for (let i = 0; i < allWords.length - 1; i++) {
-			const w1 = allWords[i];
-			const w2 = allWords[i + 1];
-			if (filterStopWords && STOP_WORDS.has(w1) && STOP_WORDS.has(w2)) continue;
-			const phrase = `${w1} ${w2}`;
-			twoWordMap[phrase] = (twoWordMap[phrase] || 0) + 1;
+		const nextAnalysis = analyzeKeywordDensityText(sourceText, target, filterStopWords);
+		if (nextAnalysis) {
+			setAnalysis(nextAnalysis);
 		}
-		const twoWordPhrases = Object.entries(twoWordMap)
-			.filter(([, count]) => count > 1)
-			.sort(([, a], [, b]) => b - a)
-			.slice(0, 10)
-			.map(([word, count]) => ({
-				word,
-				count,
-				density: (((count * 2) / totalWords) * 100).toFixed(2),
-			}));
-
-		const threeWordMap: Record<string, number> = {};
-		for (let i = 0; i < allWords.length - 2; i++) {
-			const w1 = allWords[i];
-			const w2 = allWords[i + 1];
-			const w3 = allWords[i + 2];
-			if (
-				filterStopWords &&
-				STOP_WORDS.has(w1) &&
-				STOP_WORDS.has(w2) &&
-				STOP_WORDS.has(w3)
-			) {
-				continue;
-			}
-			const phrase = `${w1} ${w2} ${w3}`;
-			threeWordMap[phrase] = (threeWordMap[phrase] || 0) + 1;
-		}
-		const threeWordPhrases = Object.entries(threeWordMap)
-			.filter(([, count]) => count > 1)
-			.sort(([, a], [, b]) => b - a)
-			.slice(0, 10)
-			.map(([word, count]) => ({
-				word,
-				count,
-				density: (((count * 3) / totalWords) * 100).toFixed(2),
-			}));
-
-		// Target keyword / phrase analysis on the full word stream
-		let targetAnalysis: TargetAnalysis | null = null;
-		if (target.trim()) {
-			const targetWords = target.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
-			let targetCount = 0;
-			if (targetWords.length === 1) {
-				targetCount = allWords.filter((w) => w === targetWords[0]).length;
-			} else if (targetWords.length > 1) {
-				for (let i = 0; i <= allWords.length - targetWords.length; i++) {
-					const matches = targetWords.every((tw, offset) => allWords[i + offset] === tw);
-					if (matches) targetCount++;
-				}
-			}
-
-			const weightedWords = targetCount * Math.max(1, targetWords.length);
-			const targetDensity = ((weightedWords / totalWords) * 100).toFixed(2);
-
-			targetAnalysis = {
-				keyword: target.trim(),
-				count: targetCount,
-				density: targetDensity,
-				recommendation: getRecommendation(Number.parseFloat(targetDensity)),
-			};
-		}
-
-		const readingTimeLabel =
-			totalWords < 200
-				? `< 1 min (~${Math.max(1, Math.round((totalWords / 200) * 60))} sec)`
-				: `${Math.ceil(totalWords / 200)}m`;
-
-		setAnalysis({
-			totalWords,
-			uniqueWords: new Set(allWords).size,
-			keywordDensities,
-			twoWordPhrases,
-			threeWordPhrases,
-			targetAnalysis,
-			readingTimeLabel,
-		});
 	};
 
 	const analyzeKeywordDensity = () => {
 		runAnalysis(text, targetKeyword, excludeStopWords);
-	};
-
-	const getRecommendation = (density: number) => {
-		if (density === 0)
-			return { text: "Keyword not found", color: "text-red-600" };
-		if (density < 1)
-			return {
-				text: "Too low - consider adding more",
-				color: "text-yellow-600",
-			};
-		if (density <= 3)
-			return { text: "Good density range", color: "text-green-600" };
-		if (density <= 5)
-			return {
-				text: "Slightly high - consider reducing",
-				color: "text-yellow-600",
-			};
-		return {
-			text: "Too high - reduce keyword usage",
-			color: "text-red-600",
-		};
 	};
 
 	return (
@@ -362,15 +202,13 @@ export default function KeywordDensityChecker() {
 												</div>
 												<div>
 													<p className='text-sm text-yellow-600'>
-														Density
+														Word-Share Density
 													</p>
 													<p className='text-lg font-bold text-yellow-800'>
-														{
-															analysis
-																.targetAnalysis
-																.density
-														}
-														%
+														{analysis.targetAnalysis.density}%{" "}
+														<span className='text-xs font-normal text-yellow-700'>
+															({analysis.targetAnalysis.wordShareCount}/{analysis.totalWords} words)
+														</span>
 													</p>
 												</div>
 											</div>
@@ -392,7 +230,7 @@ export default function KeywordDensityChecker() {
 										<div className='space-y-2 max-h-56 overflow-y-auto'>
 											{analysis.keywordDensities.map(
 												(
-													item: KeywordDensity,
+													item: KeywordDensityItem,
 													index: number
 												) => (
 													<div
@@ -411,8 +249,7 @@ export default function KeywordDensityChecker() {
 																{item.density}%
 															</p>
 															<p className='text-xs text-gray-500'>
-																{item.count}{" "}
-																times
+																{item.count}/{analysis.totalWords} words
 															</p>
 														</div>
 													</div>
@@ -425,9 +262,12 @@ export default function KeywordDensityChecker() {
 										<div className='grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t'>
 											{analysis.twoWordPhrases.length > 0 && (
 												<div>
-													<h4 className='text-sm font-semibold text-gray-800 mb-2'>
+													<h4 className='text-sm font-semibold text-gray-800'>
 														2-Word Phrases
 													</h4>
+													<p className='text-[11px] text-gray-500 mb-2'>
+														Word share: (count × 2) ÷ {analysis.totalWords} total words
+													</p>
 													<div className='space-y-1.5 max-h-40 overflow-y-auto'>
 														{analysis.twoWordPhrases.map((p, idx) => (
 															<div
@@ -435,7 +275,7 @@ export default function KeywordDensityChecker() {
 																className='flex items-center justify-between text-xs p-2 bg-gray-50 rounded'>
 																<span className='font-medium text-gray-700 truncate mr-2'>{p.word}</span>
 																<span className='text-blue-600 font-semibold whitespace-nowrap'>
-																	{p.count}x ({p.density}%)
+																	{p.count}x ({p.wordShareCount}/{analysis.totalWords} words = {p.density}%)
 																</span>
 															</div>
 														))}
@@ -444,9 +284,12 @@ export default function KeywordDensityChecker() {
 											)}
 											{analysis.threeWordPhrases.length > 0 && (
 												<div>
-													<h4 className='text-sm font-semibold text-gray-800 mb-2'>
+													<h4 className='text-sm font-semibold text-gray-800'>
 														3-Word Phrases
 													</h4>
+													<p className='text-[11px] text-gray-500 mb-2'>
+														Word share: (count × 3) ÷ {analysis.totalWords} total words
+													</p>
 													<div className='space-y-1.5 max-h-40 overflow-y-auto'>
 														{analysis.threeWordPhrases.map((p, idx) => (
 															<div
@@ -454,7 +297,7 @@ export default function KeywordDensityChecker() {
 																className='flex items-center justify-between text-xs p-2 bg-gray-50 rounded'>
 																<span className='font-medium text-gray-700 truncate mr-2'>{p.word}</span>
 																<span className='text-blue-600 font-semibold whitespace-nowrap'>
-																	{p.count}x ({p.density}%)
+																	{p.count}x ({p.wordShareCount}/{analysis.totalWords} words = {p.density}%)
 																</span>
 															</div>
 														))}

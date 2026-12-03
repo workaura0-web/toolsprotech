@@ -22,6 +22,7 @@ import {
 	Shield,
 } from "lucide-react";
 import { toast } from "sonner";
+import { calculateDomainAge } from "@/lib/domain-age";
 
 interface DomainInfo {
 	domain: string;
@@ -61,26 +62,7 @@ export default function DomainAgeChecker() {
 	};
 
 	const calculateAge = (registrationDate: string): string => {
-		const regDate = new Date(registrationDate);
-		const now = new Date();
-		const diffTime = Math.abs(now.getTime() - regDate.getTime());
-		const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-		const years = Math.floor(diffDays / 365);
-		const months = Math.floor((diffDays % 365) / 30);
-		const days = diffDays % 30;
-
-		if (years > 0) {
-			return `${years} year${years > 1 ? "s" : ""}, ${months} month${
-				months > 1 ? "s" : ""
-			}`;
-		} else if (months > 0) {
-			return `${months} month${months > 1 ? "s" : ""}, ${days} day${
-				days > 1 ? "s" : ""
-			}`;
-		} else {
-			return `${days} day${days > 1 ? "s" : ""}`;
-		}
+		return calculateDomainAge(registrationDate);
 	};
 
 	const fetchDomainInfo = async (domain: string): Promise<DomainInfo> => {
@@ -183,6 +165,7 @@ export default function DomainAgeChecker() {
 		if (!dateString) return "Not available";
 
 		return new Date(dateString).toLocaleDateString("en-US", {
+			timeZone: "UTC",
 			year: "numeric",
 			month: "long",
 			day: "numeric",

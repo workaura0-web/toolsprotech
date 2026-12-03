@@ -198,7 +198,11 @@ export default function WordPressDetector() {
 										}
 										className='text-lg px-4 py-2'>
 										{wpInfo.isWordPress
-											? `v${wpInfo.version}`
+											? wpInfo.version &&
+											  wpInfo.version !== "N/A" &&
+											  wpInfo.version !== "Detected (Hidden for security)"
+												? `v${wpInfo.version}`
+												: "WordPress"
 											: "Not WP"}
 									</Badge>
 								</div>
@@ -242,37 +246,38 @@ export default function WordPressDetector() {
 											<div className='flex items-start justify-between'>
 												<div className='flex-1'>
 													<h3 className='text-xl font-semibold'>
-														{wpInfo.theme.name}
+														{wpInfo.theme.name || "Theme slug not exposed in HTML"}
 													</h3>
-													<p className='text-gray-600 mb-2'>
-														{
-															wpInfo.theme
-																.description
-														}
-													</p>
-													<div className='flex items-center gap-4 text-sm text-gray-500'>
-														<span>
-															by{" "}
-															{
-																wpInfo.theme
-																	.author
-															}
-														</span>
-														<span>
-															v
-															{
-																wpInfo.theme
-																	.version
-															}
-														</span>
-													</div>
+													{wpInfo.theme.description && (
+														<p className='text-gray-600 mb-2'>
+															{wpInfo.theme.description}
+														</p>
+													)}
+													{(wpInfo.theme.author || wpInfo.theme.version) && (
+														<div className='flex items-center gap-4 text-sm text-gray-500'>
+															{wpInfo.theme.author && (
+																<span>by {wpInfo.theme.author}</span>
+															)}
+															{wpInfo.theme.version && (
+																<span>v{wpInfo.theme.version}</span>
+															)}
+														</div>
+													)}
 												</div>
-												<Button
-													variant='outline'
-													size='sm'>
-													<ExternalLink className='w-4 h-4 mr-2' />
-													View Theme
-												</Button>
+												{wpInfo.theme.url && (
+													<Button
+														asChild
+														variant='outline'
+														size='sm'>
+														<a
+															href={wpInfo.theme.url}
+															target='_blank'
+															rel='noopener noreferrer'>
+															<ExternalLink className='w-4 h-4 mr-2' />
+															View Theme
+														</a>
+													</Button>
+												)}
 											</div>
 										</div>
 									</CardContent>
@@ -309,12 +314,11 @@ export default function WordPressDetector() {
 																		? "Active"
 																		: "Inactive"}
 																</Badge>
-																<Badge variant='outline'>
-																	v
-																	{
-																		plugin.version
-																	}
-																</Badge>
+																{plugin.version && (
+																	<Badge variant='outline'>
+																		v{plugin.version}
+																	</Badge>
+																)}
 															</div>
 														</div>
 														<p className='text-sm text-gray-600'>

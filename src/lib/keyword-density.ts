@@ -1,0 +1,172 @@
+const STOP_WORDS = new Set([
+	"a", "about", "above", "after", "again", "against", "all", "am", "an", "and",
+	"any", "are", "as", "at", "be", "because", "been", "before", "being", "below",
+	"between", "both", "but", "by", "can", "could", "did", "do", "does", "doing",
+	"down", "during", "each", "few", "for", "from", "further", "had", "has", "have",
+	"having", "he", "her", "here", "hers", "herself", "him", "himself", "his", "how",
+	"i", "if", "in", "into", "is", "it", "its", "itself", "just", "me", "more",
+	"most", "my", "myself", "no", "nor", "not", "now", "of", "off", "on", "once",
+	"only", "or", "other", "our", "ours", "ourselves", "out", "over", "own", "same",
+	"she", "should", "so", "some", "such", "than", "that", "the", "their", "theirs",
+	"them", "themselves", "then", "there", "these", "they", "this", "those", "through",
+	"to", "too", "under", "until", "up", "very", "was", "we", "were", "what",
+	"when", "where", "which", "while", "who", "whom", "why", "will", "with", "would",
+	"you", "your", "yours", "yourselves",
+]);
+
+export type KeywordDensityItem = {
+	word: string;
+	count: number;
+	wordShareCount: number;
+	density: string;
+};
+
+export type TargetKeywordAnalysis = {
+	keyword: string;
+	count: number;
+	wordShareCount: number;
+	density: string;
+	recommendation: { text: string; color: string };
+};
+
+export type KeywordDensityReport = {
+	totalWords: number;
+	uniqueWords: number;
+	keywordDensities: KeywordDensityItem[];
+	twoWordPhrases: KeywordDensityItem[];
+	threeWordPhrases: KeywordDensityItem[];
+	targetAnalysis: TargetKeywordAnalysis | null;
+	readingTimeLabel: string;
+};
+
+export function getKeywordRecommendation(density: number): { text: string; color: string } {
+	if (density === 0) return { text: "Keyword not found", color: "text-red-600" };
+	if (density < 1) return { text: "Too low - consider adding more", color: "text-yellow-600" };
+	if (density <= 3) return { text: "Good density range", color: "text-green-600" };
+	if (density <= 5) return { text: "Slightly high - consider reducing", color: "text-yellow-600" };
+	return { text: "Too high - reduce keyword usage", color: "text-red-600" };
+}
+
+export function analyzeKeywordDensityText(
+	sourceText: string,
+	target: string,
+	filterStopWords: boolean
+): KeywordDensityReport | null {
+	if (!sourceText.trim()) return null;
+
+	const allWords = sourceText.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
+	const totalWords = allWords.length;
+	if (totalWords === 0) return null;
+
+	const filteredWords = filterStopWords
+		? allWords.filter((w) => !STOP_WORDS.has(w) && w.length > 1)
+		: allWords;
+
+	const wordCount: Record<string, number> = {};
+	for (const word of filteredWords) {
+		wordCount[word] = (wordCount[word] || 0) + 1;
+	}
+
+	const keywordDensities: KeywordDensityItem[] = Object.entries(wordCount)
+		.sort(([, a], [, b]) => b - a)
+		.slice(0, 20)
+		.map(([word, count]) => ({
+			word,
+			count,
+			wordShareCount: count,
+			density: ((count / totalWords) * 100).toFixed(2),
+		}));
+
+	const twoWordMap: Record<string, number> = {};
+	for (let i = 0; i < allWords.length - 1; i++) {
+		const w1 = allWords[i];
+		const w2 = allWords[i + 1];
+		if (filterStopWords && STOP_WORDS.has(w1) && STOP_WORDS.has(w2)) continue;
+		const phrase = `${w1} ${w2}`;
+		twoWordMap[phrase] = (twoWordMap[phrase] || 0) + 1;
+	}
+	const twoWordPhrases: KeywordDensityItem[] = Object.entries(twoWordMap)
+		.filter(([, count]) => count > 1)
+		.sort(([, a], [, b]) => b - a)
+		.slice(0, 10)
+		.map(([word, count]) => {
+			const wordShareCount = Math.min(totalWords, count * 2);
+			return {
+				word,
+				count,
+				wordShareCount,
+				density: ((wordShareCount / totalWords) * 100).toFixed(2),
+			};
+		});
+
+	const threeWordMap: Record<string, number> = {};
+	for (let i = 0; i < allWords.length - 2; i++) {
+		const w1 = allWords[i];
+		const w2 = allWords[i + 1];
+		const w3 = allWords[i + 2];
+		if (
+			filterStopWords &&
+			STOP_WORDS.has(w1) &&
+			STOP_WORDS.has(w2) &&
+			STOP_WORDS.has(w3)
+		) {
+			continue;
+		}
+		const phrase = `${w1} ${w2} ${w3}`;
+		threeWordMap[phrase] = (threeWordMap[phrase] || 0) + 1;
+	}
+	const threeWordPhrases: KeywordDensityItem[] = Object.entries(threeWordMap)
+		.filter(([, count]) => count > 1)
+		.sort(([, a], [, b]) => b - a)
+		.slice(0, 10)
+		.map(([word, count]) => {
+			const wordShareCount = Math.min(totalWords, count * 3);
+			return {
+				word,
+				count,
+				wordShareCount,
+				density: ((wordShareCount / totalWords) * 100).toFixed(2),
+			};
+		});
+
+	let targetAnalysis: TargetKeywordAnalysis | null = null;
+	if (target.trim()) {
+		const targetWords = target.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
+		let targetCount = 0;
+		if (targetWords.length === 1) {
+			targetCount = allWords.filter((w) => w === targetWords[0]).length;
+		} else if (targetWords.length > 1) {
+			for (let i = 0; i <= allWords.length - targetWords.length; i++) {
+				if (targetWords.every((tw, offset) => allWords[i + offset] === tw)) {
+					targetCount++;
+				}
+			}
+		}
+
+		const wordShareCount = Math.min(totalWords, targetCount * Math.max(1, targetWords.length));
+		const targetDensity = ((wordShareCount / totalWords) * 100).toFixed(2);
+
+		targetAnalysis = {
+			keyword: target.trim(),
+			count: targetCount,
+			wordShareCount,
+			density: targetDensity,
+			recommendation: getKeywordRecommendation(Number.parseFloat(targetDensity)),
+		};
+	}
+
+	const readingTimeLabel =
+		totalWords < 200
+			? `< 1 min (~${Math.max(1, Math.round((totalWords / 200) * 60))} sec)`
+			: `${Math.ceil(totalWords / 200)}m`;
+
+	return {
+		totalWords,
+		uniqueWords: new Set(allWords).size,
+		keywordDensities,
+		twoWordPhrases,
+		threeWordPhrases,
+		targetAnalysis,
+		readingTimeLabel,
+	};
+}

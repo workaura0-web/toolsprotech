@@ -35,6 +35,24 @@ const nextConfig: NextConfig = {
 					},
 				],
 			},
+			{
+				source: "/sitemap.xml",
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, max-age=0, s-maxage=60, must-revalidate",
+					},
+				],
+			},
+			{
+				source: "/blog/:path*",
+				headers: [
+					{
+						key: "Cache-Control",
+						value: "public, max-age=0, s-maxage=60, must-revalidate",
+					},
+				],
+			},
 		];
 	},
 };

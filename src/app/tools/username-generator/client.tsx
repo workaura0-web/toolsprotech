@@ -21,6 +21,10 @@ import {
 } from "@/components/ui/select";
 import { User, RefreshCw, Copy, Wand2 } from "lucide-react";
 import { toast } from "sonner";
+import {
+	generateCreativeUsernames,
+	type UsernameStyle,
+} from "@/lib/username-generator";
 
 export default function UsernameGenerator() {
 	const [baseName, setBaseName] = useState("");
@@ -30,166 +34,20 @@ export default function UsernameGenerator() {
 	const [generatedUsernames, setGeneratedUsernames] = useState<string[]>([]);
 	const [isGenerating, setIsGenerating] = useState(false);
 
-	const adjectives = [
-		"Amazing",
-		"Brilliant",
-		"Creative",
-		"Dynamic",
-		"Epic",
-		"Fantastic",
-		"Great",
-		"Happy",
-		"Incredible",
-		"Joyful",
-		"Kind",
-		"Lucky",
-		"Marvelous",
-		"Noble",
-		"Outstanding",
-		"Perfect",
-		"Quick",
-		"Radiant",
-		"Super",
-		"Terrific",
-		"Ultimate",
-		"Vibrant",
-		"Wonderful",
-		"Xtreme",
-		"Young",
-		"Zealous",
-		"Swift",
-		"Bold",
-		"Clever",
-		"Daring",
-		"Elite",
-		"Fierce",
-		"Golden",
-		"Heroic",
-		"Intense",
-		"Mighty",
-		"Ninja",
-		"Omega",
-		"Prime",
-		"Quantum",
-		"Rapid",
-		"Silent",
-	];
-
-	const nouns = [
-		"Tiger",
-		"Eagle",
-		"Dragon",
-		"Griffin",
-		"Wolf",
-		"Lion",
-		"Falcon",
-		"Shark",
-		"Panther",
-		"Viper",
-		"Thunder",
-		"Lightning",
-		"Storm",
-		"Blaze",
-		"Frost",
-		"Shadow",
-		"Ghost",
-		"Warrior",
-		"Knight",
-		"Samurai",
-		"Ninja",
-		"Hunter",
-		"Ranger",
-		"Mage",
-		"Wizard",
-		"Archer",
-		"Scout",
-		"Pilot",
-		"Racer",
-		"Player",
-		"Gamer",
-		"Coder",
-		"Hacker",
-		"Master",
-		"Legend",
-		"Hero",
-		"Champion",
-		"Winner",
-		"Star",
-		"Comet",
-		"Nova",
-		"Galaxy",
-		"Cosmos",
-		"Atom",
-		"Quantum",
-	];
-
 	const generateUsernames = () => {
 		setIsGenerating(true);
-		const usernames: string[] = [];
-
-		// Generate 12 different usernames
-		for (let i = 0; i < 12; i++) {
-			let username = "";
-
-			if (baseName.trim()) {
-				// Use base name as starting point
-				username = baseName.trim().replace(/\s+/g, "");
-			} else {
-				// Generate random combination
-				const adj =
-					adjectives[Math.floor(Math.random() * adjectives.length)];
-				const noun = nouns[Math.floor(Math.random() * nouns.length)];
-
-				switch (usernameStyle) {
-					case "adjective-noun":
-						username = adj + noun;
-						break;
-					case "noun-adjective":
-						username = noun + adj;
-						break;
-					case "mixed":
-						username =
-							Math.random() > 0.5 ? adj + noun : noun + adj;
-						break;
-					default:
-						username = adj + noun;
-				}
-			}
-
-			// Add numbers if enabled
-			if (includeNumbers) {
-				const numbers = Math.floor(Math.random() * 9999) + 1;
-				username += numbers;
-			}
-
-			// Add symbols if enabled
-			if (includeSymbols) {
-				const symbols = ["_", "-", ".", "x", "X"];
-				const symbol =
-					symbols[Math.floor(Math.random() * symbols.length)];
-				// Insert symbol at random position
-				const insertPos = Math.floor(Math.random() * username.length);
-				username =
-					username.slice(0, insertPos) +
-					symbol +
-					username.slice(insertPos);
-			}
-
-			// Ensure uniqueness
-			if (!usernames.includes(username)) {
-				usernames.push(username);
-			} else {
-				i--; // Retry if duplicate
-			}
-		}
-
-		setTimeout(() => {
-			setGeneratedUsernames(usernames);
-			setIsGenerating(false);
-			toast.success("Usernames Generated!", {
-				description: `Generated ${usernames.length} unique usernames`,
-			});
-		}, 1000);
+		const usernames = generateCreativeUsernames({
+			baseName,
+			style: usernameStyle as UsernameStyle,
+			includeNumbers,
+			includeSymbols,
+			count: 12,
+		});
+		setGeneratedUsernames(usernames);
+		setIsGenerating(false);
+		toast.success("Usernames Generated!", {
+			description: `Generated ${usernames.length} unique usernames`,
+		});
 	};
 
 	const copyUsername = (username: string) => {
