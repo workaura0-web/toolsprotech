@@ -1,12 +1,54 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isPrivateIPv4, isPrivateIPv6, isValidDomain, isValidIP } from "@/lib/security";
-import dns from "node:dns/promises";
+import { detectCdnProvider, resolveDomainAuthoritativeA } from "@/lib/dns-lookup";
 
-interface DNSAnswer {
-	name: string;
-	type: number;
-	TTL: number;
-	data: string;
+interface NetworkMetadata {
+	asn: string;
+	organization: string;
+}
+
+async function fetchNetworkMetadata(ip: string): Promise<NetworkMetadata> {
+	const ipApiKey = process.env.IPAPI_KEY?.trim();
+	const providers: string[] = [
+		`https://ipwho.is/${ip}`,
+		`https://ipapi.co/${ip}/json/`,
+	];
+
+	if (ipApiKey) {
+		providers.push(`https://api.ipapi.com/${ip}?access_key=${encodeURIComponent(ipApiKey)}`);
+	}
+
+	for (const url of providers) {
+		try {
+			const res = await fetch(url, {
+				headers: { Accept: "application/json" },
+				signal: AbortSignal.timeout(3500),
+			});
+			if (!res.ok) continue;
+			const d = await res.json();
+			if (!d || d.success === false || d.error) continue;
+
+			const rawOrg = d.connection?.org || d.org || d.connection?.isp || d.isp || "";
+			const rawAsnValue = d.connection?.asn || d.asn || "";
+			const formattedAsn = rawAsnValue
+				? String(rawAsnValue).toUpperCase().startsWith("AS")
+					? String(rawAsnValue)
+					: `AS${rawAsnValue}`
+				: "Unavailable";
+
+			return {
+				asn: formattedAsn,
+				organization: String(rawOrg || "Unavailable"),
+			};
+		} catch {
+			// Continue to next metadata provider
+		}
+	}
+
+	return {
+		asn: "Unavailable",
+		organization: "Unavailable",
+	};
 }
 
 export async function GET(request: NextRequest) {
@@ -20,7 +62,6 @@ export async function GET(request: NextRequest) {
 		);
 	}
 
-	// Clean input
 	target = target.toLowerCase().trim();
 	target = target.replace(/^https?:\/\//, "");
 	target = target.replace(/^www\./, "");
@@ -28,7 +69,8 @@ export async function GET(request: NextRequest) {
 
 	let resolvedIp = "";
 	let isDomain = false;
-	const dnsRecords: Array<{ type: number; data: string; ttl: number }> = [];
+	let nameservers: string[] = [];
+	let dnsRecords: Array<{ type: number; data: string; ttl: number }> = [];
 
 	if (isValidIP(target)) {
 		if (isPrivateIPv4(target) || isPrivateIPv6(target)) {
@@ -38,60 +80,41 @@ export async function GET(request: NextRequest) {
 			);
 		}
 		resolvedIp = target;
+		dnsRecords = [{ type: 1, data: target, ttl: 300 }];
 	} else if (isValidDomain(target)) {
 		isDomain = true;
-		try {
-			// Resolve domain A records with real DNS TTL values
-			const records = await dns.resolve4(target, { ttl: true });
-			if (records && records.length > 0) {
-				for (const rec of records) {
-					if (isPrivateIPv4(rec.address) || isPrivateIPv6(rec.address)) {
-						return NextResponse.json(
-							{ error: "Domain resolves to a restricted or private internal address" },
-							{ status: 403 }
-						);
-					}
-					dnsRecords.push({ type: 1, data: rec.address, ttl: rec.ttl });
-				}
-				resolvedIp = records[0].address;
-			}
-		} catch {
-			// Fallback to DNS over HTTPS below
-		}
+		const lookup = await resolveDomainAuthoritativeA(target);
 
-		if (!resolvedIp) {
-			try {
-				const dohRes = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(target)}&type=A`, {
-					signal: AbortSignal.timeout(4000),
-				});
-				if (dohRes.ok) {
-					const dohData = await dohRes.json();
-					if (dohData.Answer && dohData.Answer.length > 0) {
-						for (const ans of dohData.Answer as DNSAnswer[]) {
-							if (ans.type === 1) {
-								if (isPrivateIPv4(ans.data) || isPrivateIPv6(ans.data)) {
-									return NextResponse.json(
-										{ error: "Domain resolves to a restricted internal address" },
-										{ status: 403 }
-									);
-								}
-								dnsRecords.push({ type: ans.type, data: ans.data, ttl: ans.TTL });
-								if (!resolvedIp) resolvedIp = ans.data;
-							}
-						}
-					}
-				}
-			} catch {
-				// Ignore fallback network error
-			}
-		}
-
-		if (!resolvedIp) {
+		if (!lookup || lookup.records.length === 0) {
 			return NextResponse.json(
-				{ error: "IP unavailable — unable to resolve an active public A record for this host." },
-				{ status: 404 }
+				{
+					domain: target,
+					ipAddress: "IP unavailable",
+					originAvailable: false,
+					ipVersion: "Unavailable",
+					asn: "Unavailable",
+					organization: "Unavailable",
+					isCdnProxy: false,
+					cdnProvider: null,
+					dnsRecords: [],
+					note: "IP unavailable — unable to resolve an authoritative public A record for this domain.",
+				},
+				{ status: 200 }
 			);
 		}
+
+		for (const rec of lookup.records) {
+			if (isPrivateIPv4(rec.data) || isPrivateIPv6(rec.data)) {
+				return NextResponse.json(
+					{ error: "Domain resolves to a restricted or private internal address" },
+					{ status: 403 }
+				);
+			}
+		}
+
+		resolvedIp = lookup.records[0].data;
+		nameservers = lookup.nameservers;
+		dnsRecords = lookup.records;
 	} else {
 		return NextResponse.json(
 			{ error: "Invalid domain or IP format" },
@@ -99,122 +122,48 @@ export async function GET(request: NextRequest) {
 		);
 	}
 
-	const ipApiKey = process.env.IPAPI_KEY?.trim();
+	const network = await fetchNetworkMetadata(resolvedIp);
+	const cdnProvider = detectCdnProvider(
+		`${network.organization} ${network.asn}`,
+		nameservers
+	);
+	const isCdnProxy = Boolean(cdnProvider);
 
-	interface GeoRecord {
-		country: string;
-		region: string;
-		city: string;
-		latitude: number;
-		longitude: number;
-		isp: string;
-		asn: string;
-		timezone: string;
-		hosting: string;
+	if (isCdnProxy) {
+		const nsRecords = nameservers.map((nsHost) => ({
+			type: 2,
+			data: nsHost,
+			ttl: 300,
+		}));
+		return NextResponse.json({
+			domain: isDomain ? target : undefined,
+			ipAddress: "IP unavailable",
+			originAvailable: false,
+			ipVersion: "Unavailable",
+			asn: network.asn,
+			organization: network.organization,
+			isCdnProxy: true,
+			cdnProvider,
+			dnsRecords: nsRecords,
+			note: `IP unavailable — ${target} routes through ${cdnProvider} edge DNS, so the true origin server IP cannot be resolved via public DNS.`,
+		});
 	}
 
-	const providers: string[] = [
-		`https://ipwho.is/${resolvedIp}`,
-		`https://ipapi.co/${resolvedIp}/json/`,
-	];
-
-	if (ipApiKey) {
-		providers.push(`https://api.ipapi.com/${resolvedIp}?access_key=${encodeURIComponent(ipApiKey)}`);
-	}
-
-	let geoData: GeoRecord | null = null;
-
-	for (const url of providers) {
-		try {
-			const res = await fetch(url, {
-				headers: { Accept: "application/json" },
-				signal: AbortSignal.timeout(4000),
-			});
-			if (!res.ok) continue;
-			const d = await res.json();
-			if (!d || d.success === false || d.error) continue;
-
-			const country = d.country_name || d.country;
-			if (!country) continue;
-
-			const rawTimezone =
-				typeof d.timezone === "object" && d.timezone !== null
-					? d.timezone.id || d.timezone.abbr || "UTC"
-					: d.timezone || d.time_zone?.id || d.time_zone || "UTC";
-
-			const rawIsp = d.connection?.isp || d.connection?.org || d.org || d.isp || "";
-			const rawOrg = d.connection?.org || d.org || d.connection?.isp || d.isp || "";
-			const rawAsnValue = d.connection?.asn || d.asn || "";
-			const formattedAsn = rawAsnValue
-				? String(rawAsnValue).toUpperCase().startsWith("AS")
-					? String(rawAsnValue)
-					: `AS${rawAsnValue}`
-				: "Unavailable";
-
-			geoData = {
-				country: String(country || "Unknown"),
-				region: String(d.region_name || d.region || "Unknown"),
-				city: String(d.city || "Unknown"),
-				latitude: Number(d.latitude ?? d.lat ?? 0),
-				longitude: Number(d.longitude ?? d.lon ?? 0),
-				isp: String(rawIsp || "Unavailable"),
-				asn: formattedAsn,
-				timezone: String(rawTimezone || "UTC"),
-				hosting: String(rawOrg || rawIsp || "Unavailable"),
-			};
-			break;
-		} catch {
-			// Continue to next provider
-		}
-	}
-
-	const finalGeo = geoData || {
-		country: "Unknown",
-		region: "Unknown",
-		city: "Unknown",
-		latitude: 0,
-		longitude: 0,
-		isp: "Unavailable",
-		asn: "Unavailable",
-		timezone: "UTC",
-		hosting: "Unavailable",
-	};
-
-	const networkText = `${finalGeo.isp} ${finalGeo.hosting} ${finalGeo.asn}`.toLowerCase();
-	const cdnSignatures: Array<{ keyword: string; name: string }> = [
-		{ keyword: "cloudflare", name: "Cloudflare" },
-		{ keyword: "akamai", name: "Akamai" },
-		{ keyword: "fastly", name: "Fastly" },
-		{ keyword: "cloudfront", name: "Amazon CloudFront" },
-		{ keyword: "sucuri", name: "Sucuri" },
-		{ keyword: "imperva", name: "Imperva" },
-		{ keyword: "incapsula", name: "Imperva Incapsula" },
-		{ keyword: "stackpath", name: "StackPath" },
-		{ keyword: "bunny", name: "BunnyCDN" },
-		{ keyword: "vercel", name: "Vercel Edge Network" },
-		{ keyword: "netlify", name: "Netlify Edge" },
-	];
-
-	const matchedCdn = cdnSignatures.find((c) => networkText.includes(c.keyword));
+	const nsRecords = nameservers.map((nsHost) => ({
+		type: 2,
+		data: nsHost,
+		ttl: 300,
+	}));
 
 	return NextResponse.json({
 		domain: isDomain ? target : undefined,
 		ipAddress: resolvedIp,
+		originAvailable: true,
 		ipVersion: resolvedIp.includes(":") ? "IPv6" : "IPv4",
-		location: {
-			country: finalGeo.country,
-			region: finalGeo.region,
-			city: finalGeo.city,
-			latitude: finalGeo.latitude,
-			longitude: finalGeo.longitude,
-		},
-		isp: finalGeo.isp,
-		organization: finalGeo.hosting,
-		asn: finalGeo.asn,
-		timezone: finalGeo.timezone,
-		hostingProvider: finalGeo.hosting,
-		isCdnProxy: Boolean(matchedCdn),
-		cdnProvider: matchedCdn?.name ?? null,
-		dnsRecords: dnsRecords.length > 0 ? dnsRecords : [{ type: 1, data: resolvedIp, ttl: 300 }],
+		asn: network.asn,
+		organization: network.organization,
+		isCdnProxy: false,
+		cdnProvider: null,
+		dnsRecords: [...dnsRecords, ...nsRecords],
 	});
 }

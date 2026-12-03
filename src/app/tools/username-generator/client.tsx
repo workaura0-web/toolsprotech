@@ -79,7 +79,7 @@ export default function UsernameGenerator() {
 		"Tiger",
 		"Eagle",
 		"Dragon",
-		"Phoenix",
+		"Griffin",
 		"Wolf",
 		"Lion",
 		"Falcon",

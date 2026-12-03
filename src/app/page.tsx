@@ -277,6 +277,12 @@ const allTools = [
 		category: "Text",
 		href: "/tools/url-safety-checker",
 	},
+	{
+		name: "Slug Generator",
+		icon: Hash,
+		category: "Text",
+		href: "/tools/slug-generator",
+	},
 
 	// Image Tools
 	{
@@ -322,6 +328,12 @@ const allTools = [
 		icon: Code,
 		category: "Developer",
 		href: "/tools/base64",
+	},
+	{
+		name: "URL Encoder & Decoder",
+		icon: Globe,
+		category: "Developer",
+		href: "/tools/url-encoder-decoder",
 	},
 
 	// PDF Tools
@@ -407,7 +419,7 @@ export default function HomePage() {
 						Free Online Tools
 					</h1>
 					<p className='text-xl text-blue-100 mb-10 max-w-3xl mx-auto'>
-						48 powerful tools to boost your productivity. All free,
+						50 powerful tools to boost your productivity. All free,
 						no registration required.
 					</p>
 
@@ -705,7 +717,7 @@ export default function HomePage() {
 													Total Tools
 												</span>
 												<span className='font-bold text-blue-600'>
-													48
+													50
 												</span>
 											</div>
 											<div className='flex justify-between'>

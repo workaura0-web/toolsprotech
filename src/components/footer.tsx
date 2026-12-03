@@ -26,7 +26,7 @@ const Footer = () => {
 							<span className="text-2xl font-black tracking-tight">{SITE_NAME}</span>
 						</Link>
 						<p className="text-sm text-slate-400 max-w-md">
-							A collection of 48 free online utilities for SEO, calculations, text, images, PDFs, and web development.
+							A collection of 50 free online utilities for SEO, calculations, text, images, PDFs, and web development.
 						</p>
 						<p className="text-xs text-slate-400 mt-2">
 							Contact:{" "}
@@ -41,7 +41,7 @@ const Footer = () => {
 						className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all shadow-lg shadow-blue-600/25"
 					>
 						<Sparkles className="w-4 h-4" />
-						<span>Explore All 48 Tools</span>
+						<span>Explore All 50 Tools</span>
 						<ArrowRight className="w-4 h-4" />
 					</Link>
 				</div>

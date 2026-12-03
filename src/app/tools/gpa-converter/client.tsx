@@ -17,7 +17,7 @@ export default function GPAConverter() {
 
   const gradeScales = {
     "4.0": {
-      name: "4.0 Scale (US)",
+      name: "4.0 Scale",
       grades: {
         "A+": 4.0,
         A: 4.0,
@@ -155,7 +155,7 @@ export default function GPAConverter() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="4.0">4.0 Scale (US)</SelectItem>
+                      <SelectItem value="4.0">4.0 Scale</SelectItem>
                       <SelectItem value="10">10 Point Scale</SelectItem>
                       <SelectItem value="percentage">Percentage</SelectItem>
                     </SelectContent>
@@ -168,7 +168,7 @@ export default function GPAConverter() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="4.0">4.0 Scale (US)</SelectItem>
+                      <SelectItem value="4.0">4.0 Scale</SelectItem>
                       <SelectItem value="10">10 Point Scale</SelectItem>
                       <SelectItem value="percentage">Percentage</SelectItem>
                     </SelectContent>
@@ -290,7 +290,7 @@ export default function GPAConverter() {
             <h3 className="font-semibold text-gray-800 mb-4">📊 GPA Scale Reference:</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <h4 className="font-medium text-gray-800 mb-3">4.0 Scale (US)</h4>
+                <h4 className="font-medium text-gray-800 mb-3">4.0 Scale</h4>
                 <div className="space-y-1 text-sm">
                   <div className="flex justify-between">
                     <span>A (90-100%)</span>

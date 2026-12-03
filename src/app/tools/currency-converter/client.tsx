@@ -52,31 +52,31 @@ export default function CurrencyConverter() {
 	const [error, setError] = useState("");
 
 	const currencies = {
-		USD: { name: "US Dollar", symbol: "$", flag: "🇺🇸" },
-		EUR: { name: "Euro", symbol: "€", flag: "🇪🇺" },
-		GBP: { name: "British Pound", symbol: "£", flag: "🇬🇧" },
-		JPY: { name: "Japanese Yen", symbol: "¥", flag: "🇯🇵" },
-		PKR: { name: "Pakistani Rupee", symbol: "Rs", flag: "🇵🇰" },
-		CAD: { name: "Canadian Dollar", symbol: "C$", flag: "🇨🇦" },
-		AUD: { name: "Australian Dollar", symbol: "A$", flag: "🇦🇺" },
-		CHF: { name: "Swiss Franc", symbol: "CHF", flag: "🇨🇭" },
-		CNY: { name: "Chinese Yuan", symbol: "¥", flag: "🇨🇳" },
-		INR: { name: "Indian Rupee", symbol: "₹", flag: "🇮🇳" },
-		BRL: { name: "Brazilian Real", symbol: "R$", flag: "🇧🇷" },
-		MXN: { name: "Mexican Peso", symbol: "$", flag: "🇲🇽" },
-		KRW: { name: "South Korean Won", symbol: "₩", flag: "🇰🇷" },
-		SGD: { name: "Singapore Dollar", symbol: "S$", flag: "🇸🇬" },
-		HKD: { name: "Hong Kong Dollar", symbol: "HK$", flag: "🇭🇰" },
-		NZD: { name: "New Zealand Dollar", symbol: "NZ$", flag: "🇳🇿" },
-		SEK: { name: "Swedish Krona", symbol: "kr", flag: "🇸🇪" },
-		NOK: { name: "Norwegian Krone", symbol: "kr", flag: "🇳🇴" },
-		DKK: { name: "Danish Krone", symbol: "kr", flag: "🇩🇰" },
-		PLN: { name: "Polish Złoty", symbol: "zł", flag: "🇵🇱" },
-		CZK: { name: "Czech Koruna", symbol: "Kč", flag: "🇨🇿" },
-		HUF: { name: "Hungarian Forint", symbol: "Ft", flag: "🇭🇺" },
-		RUB: { name: "Russian Ruble", symbol: "₽", flag: "🇷🇺" },
-		TRY: { name: "Turkish Lira", symbol: "₺", flag: "🇹🇷" },
-		ZAR: { name: "South African Rand", symbol: "R", flag: "🇿🇦" },
+		USD: { symbol: "$" },
+		EUR: { symbol: "€" },
+		GBP: { symbol: "£" },
+		JPY: { symbol: "¥" },
+		PKR: { symbol: "Rs" },
+		CAD: { symbol: "C$" },
+		AUD: { symbol: "A$" },
+		CHF: { symbol: "CHF" },
+		CNY: { symbol: "¥" },
+		INR: { symbol: "₹" },
+		BRL: { symbol: "R$" },
+		MXN: { symbol: "$" },
+		KRW: { symbol: "₩" },
+		SGD: { symbol: "S$" },
+		HKD: { symbol: "HK$" },
+		NZD: { symbol: "NZ$" },
+		SEK: { symbol: "kr" },
+		NOK: { symbol: "kr" },
+		DKK: { symbol: "kr" },
+		PLN: { symbol: "zł" },
+		CZK: { symbol: "Kč" },
+		HUF: { symbol: "Ft" },
+		RUB: { symbol: "₽" },
+		TRY: { symbol: "₺" },
+		ZAR: { symbol: "R" },
 	};
 
 	const convert = useCallback(
@@ -264,13 +264,9 @@ export default function CurrencyConverter() {
 														key={code}
 														value={code}>
 														<span className='flex items-center gap-2'>
-															<span>
-																{currency.flag}
-															</span>
-															<span>{code}</span>
+															<span className='font-medium'>{code}</span>
 															<span className='text-gray-500'>
-																-{" "}
-																{currency.name}
+																({currency.symbol})
 															</span>
 														</span>
 													</SelectItem>
@@ -307,13 +303,9 @@ export default function CurrencyConverter() {
 														key={code}
 														value={code}>
 														<span className='flex items-center gap-2'>
-															<span>
-																{currency.flag}
-															</span>
-															<span>{code}</span>
+															<span className='font-medium'>{code}</span>
 															<span className='text-gray-500'>
-																-{" "}
-																{currency.name}
+																({currency.symbol})
 															</span>
 														</span>
 													</SelectItem>
@@ -423,29 +415,15 @@ export default function CurrencyConverter() {
 									}}
 									className='w-full text-left flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors'>
 									<div className='flex items-center gap-3'>
-										<span className='text-lg'>
-											{
-												currencies[
-													pair.from as keyof typeof currencies
-												].flag
-											}
+										<span className='inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 text-xs font-bold text-blue-700'>
+											{pair.from}
 										</span>
 										<div>
 											<p className='font-medium text-gray-800'>
 												{pair.from} → {pair.to}
 											</p>
 											<p className='text-sm text-gray-600'>
-												{
-													currencies[
-														pair.from as keyof typeof currencies
-													].name
-												}{" "}
-												to{" "}
-												{
-													currencies[
-														pair.to as keyof typeof currencies
-													].name
-												}
+												Convert {pair.from} to {pair.to}
 											</p>
 										</div>
 									</div>

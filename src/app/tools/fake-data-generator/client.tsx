@@ -41,9 +41,9 @@ const defaultFields: DataField[] = [
 	{ id: "lastName", name: "Last Name", type: "lastName", enabled: true },
 	{ id: "email", name: "Email", type: "email", enabled: true },
 	{ id: "phone", name: "Phone", type: "phone", enabled: false },
-	{ id: "address", name: "Address", type: "address", enabled: false },
-	{ id: "city", name: "City", type: "city", enabled: false },
-	{ id: "country", name: "Country", type: "country", enabled: false },
+	{ id: "department", name: "Department", type: "department", enabled: false },
+	{ id: "workspace", name: "Workspace", type: "workspace", enabled: false },
+	{ id: "planTier", name: "Plan Tier", type: "planTier", enabled: false },
 	{ id: "company", name: "Company", type: "company", enabled: false },
 	{ id: "jobTitle", name: "Job Title", type: "jobTitle", enabled: false },
 	{ id: "age", name: "Age", type: "age", enabled: false },
@@ -126,30 +126,27 @@ export default function FakeDataGenerator() {
 		"Operations Manager",
 		"Customer Success Manager",
 	];
-	const cities = [
-		"New York",
-		"Los Angeles",
-		"Chicago",
-		"Houston",
-		"Phoenix",
-		"Philadelphia",
-		"San Antonio",
-		"San Diego",
-		"Dallas",
-		"San Jose",
+	const departments = [
+		"Engineering",
+		"Product",
+		"Design",
+		"Operations",
+		"Finance",
+		"Support",
+		"Marketing",
+		"Analytics",
 	];
-	const countries = [
-		"United States",
-		"Canada",
-		"United Kingdom",
-		"Germany",
-		"France",
-		"Australia",
-		"Japan",
-		"Brazil",
-		"India",
-		"Mexico",
+	const workspaces = [
+		"Workspace Alpha",
+		"Workspace Beta",
+		"Workspace Core",
+		"Workspace Delta",
+		"Workspace Northstar",
+		"Workspace Horizon",
+		"Workspace Studio",
+		"Workspace Cloud",
 	];
+	const planTiers = ["Starter", "Standard", "Pro", "Enterprise"];
 
 	const generateRandomData = (
 		type: string,
@@ -176,16 +173,12 @@ export default function FakeDataGenerator() {
 				return `+1-${Math.floor(
 					Math.random() * 900 + 100
 				)}-555-${Math.floor(Math.random() * 9000 + 1000)}`;
-			case "address":
-				return `${Math.floor(Math.random() * 9999 + 1)} ${
-					["Main St", "Oak Ave", "Pine Rd", "Elm Dr", "Cedar Ln"][
-						Math.floor(Math.random() * 5)
-					]
-				}`;
-			case "city":
-				return cities[Math.floor(Math.random() * cities.length)];
-			case "country":
-				return countries[Math.floor(Math.random() * countries.length)];
+			case "department":
+				return departments[Math.floor(Math.random() * departments.length)];
+			case "workspace":
+				return workspaces[Math.floor(Math.random() * workspaces.length)];
+			case "planTier":
+				return planTiers[Math.floor(Math.random() * planTiers.length)];
 			case "company":
 				return companies[Math.floor(Math.random() * companies.length)];
 			case "jobTitle":

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 function matchCase(original: string, replacement: string): string {
 	if (!original) return replacement;
@@ -319,19 +319,43 @@ Preserve the factual meaning, key entities, numbers, and intended message. Outpu
 Text to rewrite:
 ${text}`;
 
-				const response = await ai.models.generateContent({
-					model: "gemini-4-hydrogen",
-					contents: prompt,
-				});
+				const timeoutMs = 6500;
+				const controller = new AbortController();
+				const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-				const rewritten = response.text?.trim();
-				if (rewritten) {
-					return NextResponse.json({
-						rewrittenText: rewritten,
-						mode,
-						engine: "AI Neural Paraphraser",
-						unchanged: rewritten.trim().toLowerCase() === text.trim().toLowerCase(),
-					});
+				try {
+					const response = await Promise.race([
+						ai.models.generateContent({
+							model: "gemini-4-hydrogen",
+							contents: prompt,
+							config: {
+								thinkingConfig: {
+									thinkingLevel: ThinkingLevel.LOW,
+								},
+								abortSignal: controller.signal,
+							},
+						}),
+						new Promise<never>((_, reject) =>
+							setTimeout(
+								() => reject(new Error("AI rewrite timeout")),
+								timeoutMs
+							)
+						),
+					]);
+
+					const rewritten = response.text?.trim();
+					if (rewritten) {
+						return NextResponse.json({
+							rewrittenText: rewritten,
+							mode,
+							engine: "AI Neural Paraphraser",
+							unchanged:
+								rewritten.trim().toLowerCase() ===
+								text.trim().toLowerCase(),
+						});
+					}
+				} finally {
+					clearTimeout(timer);
 				}
 			} catch (aiErr) {
 				console.warn("Gemini rewriting failed, falling back to rule-based engine:", aiErr);

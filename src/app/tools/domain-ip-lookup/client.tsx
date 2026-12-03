@@ -16,7 +16,6 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import {
 	Globe,
-	MapPin,
 	Server,
 	Search,
 	AlertCircle,
@@ -31,21 +30,13 @@ import LogoLoader from "@/components/logo-loader";
 interface IPInfo {
 	domain?: string;
 	ipAddress: string;
+	originAvailable?: boolean;
 	ipVersion: string;
-	location: {
-		country: string;
-		region: string;
-		city: string;
-		latitude: number;
-		longitude: number;
-	};
-	isp: string;
-	organization: string;
 	asn: string;
-	timezone: string;
-	hostingProvider: string;
+	organization?: string;
 	isCdnProxy?: boolean;
 	cdnProvider?: string | null;
+	note?: string;
 	dnsRecords?: Array<{
 		type: number;
 		data: string;
@@ -110,9 +101,15 @@ export default function DomainIPLookup() {
 			}
 
 			setIpInfo(data);
-			toast.success("IP information retrieved!", {
-				description: `Found IP details for ${cleanDomain}`,
-			});
+			if (data.originAvailable === false) {
+				toast.info("Origin IP unavailable", {
+					description: data.note || `Authoritative origin IP could not be resolved for ${cleanDomain}.`,
+				});
+			} else {
+				toast.success("IP information retrieved!", {
+					description: `Resolved authoritative DNS IP for ${cleanDomain}`,
+				});
+			}
 		} catch (err) {
 			const errorMessage =
 				err instanceof Error
@@ -163,7 +160,7 @@ export default function DomainIPLookup() {
 						Domain IP Lookup
 					</h1>
 					<p className='text-xl text-gray-600'>
-						Find the resolved DNS IP address and network routing of any domain
+						Resolve authoritative DNS IP addresses, ASN ownership, and DNS records
 					</p>
 				</div>
 
@@ -174,7 +171,7 @@ export default function DomainIPLookup() {
 							IP Address Lookup
 						</CardTitle>
 						<CardDescription>
-							Enter a domain or subdomain to find its resolved DNS IP address and ASN details
+							Enter a domain or subdomain to inspect its authoritative IP address, ASN, and DNS records
 						</CardDescription>
 					</CardHeader>
 					<CardContent className='space-y-4'>
@@ -186,7 +183,7 @@ export default function DomainIPLookup() {
 									value={domain}
 									onChange={(e) => setDomain(e.target.value)}
 									onKeyDown={handleKeyPress}
-									placeholder='example.com'
+									placeholder='iana.org'
 									className='flex-1'
 								/>
 								<Button
@@ -216,41 +213,44 @@ export default function DomainIPLookup() {
 				{loading && (
 					<Card className='mb-6'>
 						<CardContent className='py-6'>
-							<LogoLoader variant='inline' label='Resolving DNS and network routing...' />
+							<LogoLoader variant='inline' label='Querying authoritative DNS nameservers...' />
 						</CardContent>
 					</Card>
 				)}
 
 				{ipInfo && (
 					<div className='space-y-6'>
-						{ipInfo.isCdnProxy && (
+						{ipInfo.originAvailable === false && (
 							<div className='rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-3'>
 								<ShieldAlert className='w-5 h-5 text-amber-600 shrink-0 mt-0.5' />
 								<div>
 									<p className='font-semibold'>
-										CDN / Reverse Proxy IP Detected ({ipInfo.cdnProvider || "Edge Network"})
+										{ipInfo.isCdnProxy
+											? `Origin IP Masked by CDN / Proxy (${ipInfo.cdnProvider || "Edge Network"})`
+											: "Origin IP Unavailable"}
 									</p>
 									<p className='mt-1 text-xs leading-relaxed text-amber-800'>
-										This domain routes public traffic through {ipInfo.cdnProvider || "a CDN proxy"}. The IP address and location shown belong to the edge network node rather than the hidden origin web server.
+										{ipInfo.note ||
+											"The origin server IP could not be resolved directly because public DNS routes through an edge network."}
 									</p>
 								</div>
 							</div>
 						)}
 
-						<div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-							<Card>
-								<CardHeader>
-									<CardTitle className='flex items-center gap-2'>
-										<Server className='w-5 h-5' />
-										IP Information
-									</CardTitle>
-								</CardHeader>
-								<CardContent className='space-y-4'>
+						<Card>
+							<CardHeader>
+								<CardTitle className='flex items-center gap-2'>
+									<Server className='w-5 h-5' />
+									DNS &amp; Network Details
+								</CardTitle>
+							</CardHeader>
+							<CardContent className='space-y-5'>
+								<div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
 									<div>
 										<Label className='text-sm font-medium text-gray-500'>
 											Domain
 										</Label>
-										<p className='text-lg font-semibold'>
+										<p className='text-lg font-semibold mt-0.5'>
 											{ipInfo.domain}
 										</p>
 									</div>
@@ -259,22 +259,24 @@ export default function DomainIPLookup() {
 										<Label className='text-sm font-medium text-gray-500'>
 											Resolved IP Address
 										</Label>
-										<div className='flex items-center gap-2'>
+										<div className='flex items-center gap-2 mt-0.5'>
 											<p className='text-lg font-mono bg-gray-100 px-3 py-1 rounded'>
 												{ipInfo.ipAddress}
 											</p>
-											<Button
-												type='button'
-												size='sm'
-												variant='outline'
-												aria-label='Copy IP address'
-												onClick={() =>
-													copyToClipboard(
-														ipInfo.ipAddress
-													)
-												}>
-												<Copy className='w-3 h-3' />
-											</Button>
+											{ipInfo.originAvailable !== false && (
+												<Button
+													type='button'
+													size='sm'
+													variant='outline'
+													aria-label='Copy IP address'
+													onClick={() =>
+														copyToClipboard(
+															ipInfo.ipAddress
+														)
+													}>
+													<Copy className='w-3 h-3' />
+												</Button>
+											)}
 										</div>
 									</div>
 
@@ -282,7 +284,7 @@ export default function DomainIPLookup() {
 										<Label className='text-sm font-medium text-gray-500'>
 											IP Version
 										</Label>
-										<div>
+										<div className='mt-1'>
 											<Badge variant='secondary'>
 												{ipInfo.ipVersion}
 											</Badge>
@@ -293,165 +295,102 @@ export default function DomainIPLookup() {
 										<Label className='text-sm font-medium text-gray-500'>
 											ASN
 										</Label>
-										<p className='text-lg'>{ipInfo.asn}</p>
+										<p className='text-lg mt-0.5'>{ipInfo.asn}</p>
+									</div>
+
+									<div>
+										<Label className='text-sm font-medium text-gray-500'>
+											Network Organization
+										</Label>
+										<p className='text-lg mt-0.5'>
+											{ipInfo.organization || "Unavailable"}
+										</p>
 									</div>
 
 									<div>
 										<Label className='text-sm font-medium text-gray-500'>
 											Routing Type
 										</Label>
-										<p className='text-lg'>
+										<p className='text-lg mt-0.5'>
 											{ipInfo.isCdnProxy
 												? `CDN / Edge Proxy (${ipInfo.cdnProvider})`
-												: "Direct / Standard Host"}
+												: "Direct Authoritative Host"}
 										</p>
 									</div>
+								</div>
 
-									{ipInfo.dnsRecords &&
-										ipInfo.dnsRecords.length > 0 && (
-											<div>
-												<Label className='text-sm font-medium text-gray-500'>
-													DNS Records
-												</Label>
-												<div className='space-y-2 mt-1'>
-													{ipInfo.dnsRecords.map(
-														(record, index) => (
-															<div
-																key={index}
-																className='text-sm bg-gray-50 p-2 rounded'>
-																<span className='font-medium'>
-																	{getDNSRecordType(
-																		record.type
-																	)}
-																	:
-																</span>{" "}
-																{record.data}
-																<span className='text-gray-500 ml-2'>
-																	(TTL:{" "}
-																	{record.ttl}s)
-																</span>
-															</div>
-														)
-													)}
-												</div>
+								{ipInfo.dnsRecords &&
+									ipInfo.dnsRecords.length > 0 && (
+										<div>
+											<Label className='text-sm font-medium text-gray-500'>
+												DNS Records
+											</Label>
+											<div className='space-y-2 mt-1.5'>
+												{ipInfo.dnsRecords.map(
+													(record, index) => (
+														<div
+															key={index}
+															className='text-sm bg-gray-50 p-2.5 rounded font-mono'>
+															<span className='font-semibold'>
+																{getDNSRecordType(
+																	record.type
+																)}
+																:
+															</span>{" "}
+															{record.data}
+															<span className='text-gray-500 ml-2 font-sans'>
+																(TTL:{" "}
+																{record.ttl}s)
+															</span>
+														</div>
+													)
+												)}
 											</div>
-										)}
-								</CardContent>
-							</Card>
-
-							<Card>
-								<CardHeader>
-									<CardTitle className='flex items-center gap-2'>
-										<MapPin className='w-5 h-5' />
-										Location & Network
-									</CardTitle>
-								</CardHeader>
-								<CardContent className='space-y-4'>
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											Country
-										</Label>
-										<p className='text-lg'>
-											{ipInfo.location.country}
-										</p>
-									</div>
-
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											Region
-										</Label>
-										<p className='text-lg'>
-											{ipInfo.location.region}
-										</p>
-									</div>
-
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											City
-										</Label>
-										<p className='text-lg'>
-											{ipInfo.location.city}
-										</p>
-									</div>
-
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											Coordinates
-										</Label>
-										<p className='text-sm font-mono bg-gray-100 px-2 py-1 rounded'>
-											{ipInfo.location.latitude.toFixed(4)},{" "}
-											{ipInfo.location.longitude.toFixed(4)}
-										</p>
-									</div>
-
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											ISP
-										</Label>
-										<p className='text-lg'>{ipInfo.isp}</p>
-									</div>
-
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											Network / Hosting Organization
-										</Label>
-										<p className='text-lg'>
-											{ipInfo.hostingProvider}
-										</p>
-									</div>
-
-									<div>
-										<Label className='text-sm font-medium text-gray-500'>
-											Timezone
-										</Label>
-										<p className='text-lg'>{ipInfo.timezone}</p>
-									</div>
-								</CardContent>
-							</Card>
-						</div>
+										</div>
+									)}
+							</CardContent>
+						</Card>
 					</div>
 				)}
 
-				{/* Tips */}
 				<Card className='mt-6'>
 					<CardHeader>
-						<CardTitle>Understanding IP Lookup Results</CardTitle>
+						<CardTitle>Understanding DNS &amp; IP Lookup Results</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<div className='grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600'>
 							<div>
 								<h4 className='font-semibold text-gray-900 mb-2'>
-									IP Address Types
+									DNS Resolution Behavior
 								</h4>
 								<ul className='space-y-1'>
 									<li>
-										• <strong>IPv4:</strong> Traditional
-										32-bit addresses
+										• <strong>Authoritative A Records:</strong>{" "}
+										Queried directly from the domain&apos;s nameservers
 									</li>
 									<li>
-										• <strong>IPv6:</strong> Newer 128-bit
-										addresses
+										• <strong>IPv4 vs IPv6:</strong>{" "}
+										32-bit dotted vs 128-bit hex addresses
 									</li>
 									<li>
-										• <strong>Shared:</strong> Multiple
-										domains on same IP
-									</li>
-									<li>
-										• <strong>Dedicated:</strong> Single
-										domain per IP
+										• <strong>ASN:</strong>{" "}
+										Autonomous System Number identifying the network operator
 									</li>
 								</ul>
 							</div>
 							<div>
 								<h4 className='font-semibold text-gray-900 mb-2'>
-									Location Accuracy
+									CDN &amp; Proxy Protection
 								</h4>
 								<ul className='space-y-1'>
-									<li>• Country-level: Very accurate</li>
-									<li>• City-level: Generally accurate</li>
-									<li>• Coordinates: Approximate location</li>
 									<li>
-										• CDNs may show edge server location
+										• Domains routed behind CDNs mask origin server IPs
+									</li>
+									<li>
+										• When no direct origin IP is published, the tool reports IP unavailable
+									</li>
+									<li>
+										• Private and loopback IP ranges are blocked for safety
 									</li>
 								</ul>
 							</div>

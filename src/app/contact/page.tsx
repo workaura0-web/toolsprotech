@@ -341,7 +341,7 @@ export default function ContactPage() {
 										Do I need an account to use the tools?
 									</p>
 									<p className='text-slate-600 text-xs mt-0.5'>
-										No. All 48 utilities are free to use and
+										No. All 50 utilities are free to use and
 										require no account registration.
 									</p>
 								</div>

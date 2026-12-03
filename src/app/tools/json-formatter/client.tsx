@@ -104,10 +104,10 @@ export default function JSONFormatter() {
 			name: "John Doe",
 			age: 30,
 			email: "john.doe@example.com",
-			address: {
-				street: "123 Main St",
-				city: "New York",
-				zipCode: "10001",
+			profile: {
+				role: "Developer",
+				plan: "Pro",
+				workspaceId: "ws_1042",
 			},
 			hobbies: ["reading", "swimming", "coding"],
 			isActive: true,

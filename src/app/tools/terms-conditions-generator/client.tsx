@@ -28,7 +28,6 @@ interface TermsData {
 	companyName: string;
 	websiteUrl: string;
 	contactEmail: string;
-	country: string;
 	businessType: string;
 	hasUserAccounts: boolean;
 	hasPayments: boolean;
@@ -46,7 +45,6 @@ export default function TermsConditionsGenerator() {
 		companyName: "",
 		websiteUrl: "",
 		contactEmail: "",
-		country: "United States",
 		businessType: "website",
 		hasUserAccounts: false,
 		hasPayments: false,
@@ -256,19 +254,11 @@ In no event shall ${
 			company
 		}, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your use of the Service.
 
-12. GOVERNING LAW
-
-These Terms shall be interpreted and governed by the laws of ${
-			formData.country
-		}, without regard to its conflict of law provisions.
-
-Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights.
-
-13. CHANGES TO TERMS
+12. CHANGES TO TERMS
 
 We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days notice prior to any new terms taking effect.
 
-14. CONTACT INFORMATION
+13. CONTACT INFORMATION
 
 If you have any questions about these Terms and Conditions, please contact us at:
 
@@ -387,83 +377,42 @@ This document was last updated on ${currentDate}.`;
 									/>
 								</div>
 
-								<div className='grid grid-cols-2 gap-4'>
-									<div>
-										<Label htmlFor='country'>Country</Label>
-										<Select
-											value={formData.country}
-											onValueChange={(value) =>
-												setFormData({
-													...formData,
-													country: value,
-												})
-											}>
-											<SelectTrigger>
-												<SelectValue />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectItem value='United States'>
-													United States
-												</SelectItem>
-												<SelectItem value='Canada'>
-													Canada
-												</SelectItem>
-												<SelectItem value='United Kingdom'>
-													United Kingdom
-												</SelectItem>
-												<SelectItem value='Australia'>
-													Australia
-												</SelectItem>
-												<SelectItem value='Germany'>
-													Germany
-												</SelectItem>
-												<SelectItem value='France'>
-													France
-												</SelectItem>
-												<SelectItem value='Other'>
-													Other
-												</SelectItem>
-											</SelectContent>
-										</Select>
-									</div>
-
-									<div>
-										<Label htmlFor='business-type'>
-											Business Type
-										</Label>
-										<Select
-											value={formData.businessType}
-											onValueChange={(value) =>
-												setFormData({
-													...formData,
-													businessType: value,
-												})
-											}>
-											<SelectTrigger>
-												<SelectValue />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectItem value='website'>
-													Website
-												</SelectItem>
-												<SelectItem value='ecommerce'>
-													E-commerce
-												</SelectItem>
-												<SelectItem value='saas'>
-													SaaS
-												</SelectItem>
-												<SelectItem value='blog'>
-													Blog
-												</SelectItem>
-												<SelectItem value='marketplace'>
-													Marketplace
-												</SelectItem>
-												<SelectItem value='mobile app'>
-													Mobile App
-												</SelectItem>
-											</SelectContent>
-										</Select>
-									</div>
+								<div>
+									<Label htmlFor='business-type'>
+										Business Type
+									</Label>
+									<Select
+										value={formData.businessType}
+										onValueChange={(value) =>
+											setFormData({
+												...formData,
+												businessType: value,
+											})
+										}>
+										<SelectTrigger id='business-type'>
+											<SelectValue />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectItem value='website'>
+												Website
+											</SelectItem>
+											<SelectItem value='ecommerce'>
+												E-commerce
+											</SelectItem>
+											<SelectItem value='saas'>
+												SaaS
+											</SelectItem>
+											<SelectItem value='blog'>
+												Blog
+											</SelectItem>
+											<SelectItem value='marketplace'>
+												Marketplace
+											</SelectItem>
+											<SelectItem value='mobile app'>
+												Mobile App
+											</SelectItem>
+										</SelectContent>
+									</Select>
 								</div>
 							</CardContent>
 						</Card>

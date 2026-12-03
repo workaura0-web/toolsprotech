@@ -5,6 +5,9 @@ import path from "node:path";
 import { toolsData } from "./tools-data";
 import { blogPosts, countBlogWords } from "./blog-posts";
 import { buildRobotsTxt } from "./robots-txt";
+import { generateSlug } from "./slug-generator";
+import { transformUrlText } from "./url-encoder";
+import { detectCdnProvider } from "./dns-lookup";
 import {
 	SITE_AUTHOR,
 	SITE_EMAIL,
@@ -22,9 +25,9 @@ test("confirmed owner constants match Step 0 requirements", () => {
 	assert.equal(SITE_LAUNCH_DATE, "February 2026");
 });
 
-test("all 48 tools in toolsData have page directories and match sitemap entries", () => {
+test("all 50 tools in toolsData have page directories and match sitemap entries", () => {
 	const slugs = Object.keys(toolsData);
-	assert.equal(slugs.length, 48);
+	assert.equal(slugs.length, 50);
 
 	for (const slug of slugs) {
 		const pagePath = path.join(process.cwd(), "src/app/tools", slug, "page.tsx");
@@ -33,7 +36,7 @@ test("all 48 tools in toolsData have page directories and match sitemap entries"
 
 	const entries = sitemap();
 	const toolEntries = entries.filter((item) => item.url.includes("/tools/"));
-	assert.equal(toolEntries.length, 48);
+	assert.equal(toolEntries.length, 50);
 
 	for (const forbidden of [
 		"domain-authority-checker",
@@ -47,10 +50,17 @@ test("all 48 tools in toolsData have page directories and match sitemap entries"
 		);
 	}
 
-	assert.equal(
-		entries.some((item) => item.url.endsWith("/tools/text-originality-analyzer")),
-		true
-	);
+	for (const required of [
+		"/tools/text-originality-analyzer",
+		"/tools/slug-generator",
+		"/tools/url-encoder-decoder",
+	]) {
+		assert.equal(
+			entries.some((item) => item.url.endsWith(required)),
+			true,
+			`Missing expected tool in sitemap: ${required}`
+		);
+	}
 
 	const uniqueLastMods = new Set(
 		entries.map((item) =>
@@ -66,7 +76,7 @@ test("all 48 tools in toolsData have page directories and match sitemap entries"
 	);
 });
 
-test("all 6 blog posts exceed 1,000 words, have distinct 2026 dates, and omit removed tools", () => {
+test("all 6 blog posts exceed 1,000 words, have distinct 2026 dates, and omit removed tools or stale counts", () => {
 	assert.equal(blogPosts.length, 6);
 
 	const publishedDates = new Set<string>();
@@ -90,9 +100,52 @@ test("all 6 blog posts exceed 1,000 words, have distinct 2026 dates, and omit re
 		].join(" ");
 		assert.doesNotMatch(
 			fullText,
-			/OpenPageRank|Domain Authority Checker|Page Authority Checker|plagiarism|50 tools|\bfifty\b/i
+			/OpenPageRank|Domain Authority Checker|Page Authority Checker|plagiarism|48 tools|4\.0 US scale/i
 		);
 	}
+});
+
+test("tool guides avoid hardcoded city/country location names", () => {
+	const serialized = JSON.stringify(toolsData);
+	assert.doesNotMatch(
+		serialized,
+		/United States|United Kingdom|New York|Austin|Seattle|US Dollar|Pakistani Rupee|4\.0 Scale \(US\)/
+	);
+});
+
+test("generateSlug handles diacritics, stop words, separators, and maxLength", () => {
+	assert.equal(
+		generateSlug("Crème Brûlée & Guide for Beginners 2026!", {
+			removeStopWords: true,
+		}),
+		"creme-brulee-guide-beginners-2026"
+	);
+	assert.equal(
+		generateSlug("Hello World Tool", { separator: "_", maxLength: 11 }),
+		"hello_world"
+	);
+});
+
+test("transformUrlText encodes, decodes, and flags malformed sequences", () => {
+	const encoded = transformUrlText("hello world & query=1", "encode", "component", true);
+	assert.equal(encoded.output, "hello+world+%26+query%3D1");
+
+	const decoded = transformUrlText(encoded.output, "decode", "component", true);
+	assert.equal(decoded.output, "hello world & query=1");
+
+	const invalid = transformUrlText("%E0%A4%A", "decode", "component");
+	assert.ok(invalid.error);
+});
+
+test("detectCdnProvider detects Cloudflare and returns null for direct origins", () => {
+	assert.equal(
+		detectCdnProvider("AS13335 Cloudflare, Inc.", ["hera.ns.cloudflare.com"]),
+		"Cloudflare"
+	);
+	assert.equal(
+		detectCdnProvider("AS197695 Internet Assigned Numbers Authority", ["a.iana-servers.net"]),
+		null
+	);
 });
 
 test("buildRobotsTxt emits Crawl-delay and Sitemap cleanly", () => {

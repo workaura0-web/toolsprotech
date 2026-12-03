@@ -44,6 +44,7 @@ const categoryLinks: Record<string, { slug: string; name: string }[]> = {
 		{ slug: "article-rewriter", name: "Article Rewriter" },
 		{ slug: "text-originality-analyzer", name: "Text Originality Analyzer" },
 		{ slug: "typing-test", name: "Typing Test" },
+		{ slug: "slug-generator", name: "URL Slug Generator" },
 	],
 	Image: [
 		{ slug: "image-compressor", name: "Image Compressor" },
@@ -68,6 +69,7 @@ const categoryLinks: Record<string, { slug: string; name: string }[]> = {
 		{ slug: "base64", name: "Base64 Encoder/Decoder" },
 		{ slug: "uuid-generator", name: "UUID Generator" },
 		{ slug: "fake-data-generator", name: "Fake Data Generator" },
+		{ slug: "url-encoder-decoder", name: "URL Encoder & Decoder" },
 	],
 	Generator: [
 		{ slug: "qr-generator", name: "QR Code Generator" },

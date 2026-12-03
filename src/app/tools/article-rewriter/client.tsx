@@ -29,6 +29,7 @@ export default function ArticleRewriter() {
 	const [rewriteMode, setRewriteMode] = useState("standard");
 	const [isProcessing, setIsProcessing] = useState(false);
 	const [engineUsed, setEngineUsed] = useState<string | null>(null);
+	const [errorMsg, setErrorMsg] = useState("");
 	const [copied, setCopied] = useState(false);
 
 	const rewriteText = async () => {
@@ -39,6 +40,7 @@ export default function ArticleRewriter() {
 
 		setIsProcessing(true);
 		setEngineUsed(null);
+		setErrorMsg("");
 
 		try {
 			const res = await fetch("/api/article-rewrite", {
@@ -48,6 +50,7 @@ export default function ArticleRewriter() {
 					text: originalText,
 					mode: rewriteMode,
 				}),
+				signal: AbortSignal.timeout(9500),
 			});
 
 			const data = await res.json();
@@ -70,7 +73,13 @@ export default function ArticleRewriter() {
 				toast.success("Article rewritten successfully!");
 			}
 		} catch (error) {
-			const msg = error instanceof Error ? error.message : "Error rewriting text.";
+			const msg =
+				error instanceof Error && error.name === "TimeoutError"
+					? "Rewriting timed out. Please try shorter text or retry."
+					: error instanceof Error
+					? error.message
+					: "Error rewriting text.";
+			setErrorMsg(msg);
 			toast.error(msg);
 		} finally {
 			setIsProcessing(false);
@@ -96,6 +105,7 @@ export default function ArticleRewriter() {
 		setOriginalText("");
 		setRewrittenText("");
 		setEngineUsed(null);
+		setErrorMsg("");
 		toast.success("Text fields cleared");
 	};
 
@@ -172,11 +182,20 @@ export default function ArticleRewriter() {
 									id='original'
 									placeholder='Paste your draft or article here (up to 15,000 characters)...'
 									value={originalText}
-									onChange={(e) => setOriginalText(e.target.value)}
+									onChange={(e) => {
+										setOriginalText(e.target.value);
+										if (errorMsg) setErrorMsg("");
+									}}
 									rows={14}
 									className='resize-none font-sans text-sm leading-relaxed'
 								/>
 							</div>
+
+							{errorMsg && (
+								<div role='alert' className='rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700'>
+									{errorMsg}
+								</div>
+							)}
 
 							<div className='flex gap-2 pt-1'>
 								<Button

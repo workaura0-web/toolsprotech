@@ -46,7 +46,7 @@ export default function TermsPage() {
 							</p>
 							<p className='text-gray-600'>
 								These Terms of Service (&quot;Terms&quot;)
-								govern your access to our 48 web utilities and
+								govern your access to our 50 web utilities and
 								written guides. We reserve the right to update
 								these Terms when needed; updated versions carry
 								a new Last Updated calendar date below.

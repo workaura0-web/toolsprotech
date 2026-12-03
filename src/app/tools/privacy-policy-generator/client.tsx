@@ -21,7 +21,6 @@ interface PrivacyData {
 	companyName: string;
 	websiteUrl: string;
 	contactEmail: string;
-	country: string;
 	hasUserAccounts: boolean;
 	hasPayments: boolean;
 	hasUserContent: boolean;
@@ -35,7 +34,6 @@ export default function PrivacyPolicyGenerator() {
 		companyName: "",
 		websiteUrl: "",
 		contactEmail: "",
-		country: "United States",
 		hasUserAccounts: false,
 		hasPayments: false,
 		hasUserContent: false,
@@ -88,7 +86,7 @@ export default function PrivacyPolicyGenerator() {
 			formData.hasUserContent
 				? `- User Content: Any content you post, upload, or otherwise make available via the Service.\n`
 				: ""
-		}- Contact Information: Email address, country (${formData.country.trim() || "United States"}), and other information you provide.\n\n3. USE OF YOUR INFORMATION\n\nWe use the information we collect to:\n- Provide, operate, and maintain our Service\n- Improve, personalize, and expand our Service\n- Communicate with you, including for customer service, updates, and marketing\n- Process your transactions\n- Prevent fraudulent activity\n- Comply with legal obligations\n\n4. COOKIES AND TRACKING TECHNOLOGIES\n\n${
+		}- Contact Information: Email address and other contact details you provide.\n\n3. USE OF YOUR INFORMATION\n\nWe use the information we collect to:\n- Provide, operate, and maintain our Service\n- Improve, personalize, and expand our Service\n- Communicate with you, including for customer service, updates, and marketing\n- Process your transactions\n- Prevent fraudulent activity\n- Comply with legal obligations\n\n4. COOKIES AND TRACKING TECHNOLOGIES\n\n${
 			formData.hasCookies
 				? `We use cookies and similar tracking technologies to track activity on our Service and store certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.`
 				: `We do not use cookies or similar tracking technologies on our Service.`
@@ -211,20 +209,6 @@ export default function PrivacyPolicyGenerator() {
 											})
 										}
 										placeholder='contact@yourcompany.com'
-									/>
-								</div>
-								<div>
-									<Label htmlFor='country'>Country</Label>
-									<Input
-										id='country'
-										value={formData.country}
-										onChange={(e) =>
-											setFormData({
-												...formData,
-												country: e.target.value,
-											})
-										}
-										placeholder='Country'
 									/>
 								</div>
 							</CardContent>

@@ -30,7 +30,10 @@ export default function PNGToWebP() {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handleFileSelect = (selectedFile: File) => {
-    if (!selectedFile.type.startsWith("image/png")) {
+    const isPng =
+      selectedFile.type === "image/png" ||
+      selectedFile.name.toLowerCase().endsWith(".png")
+    if (!isPng) {
       toast.error("Please select a PNG image file")
       return
     }
@@ -39,6 +42,10 @@ export default function PNGToWebP() {
       // 10MB limit
       toast.error("File size must be less than 10MB")
       return
+    }
+
+    if (result?.downloadUrl) {
+      URL.revokeObjectURL(result.downloadUrl)
     }
 
     setFile(selectedFile)
@@ -73,46 +80,60 @@ export default function PNGToWebP() {
     }
 
     setIsConverting(true)
-    setProgress(0)
+    setProgress(10)
 
+    let progressInterval: ReturnType<typeof setInterval> | null = null
     try {
-      // Simulate conversion process
-      const progressInterval = setInterval(() => {
+      progressInterval = setInterval(() => {
         setProgress((prev) => {
           if (prev >= 90) {
-            clearInterval(progressInterval)
+            if (progressInterval) clearInterval(progressInterval)
             return 90
           }
           return prev + 20
         })
-      }, 200)
+      }, 150)
 
-      // Create canvas for conversion
       const img = new Image()
-      img.crossOrigin = "anonymous"
-
       await new Promise((resolve, reject) => {
         img.onload = resolve
-        img.onerror = reject
+        img.onerror = () => reject(new Error("Could not decode PNG image"))
         img.src = preview
       })
 
       const canvas = document.createElement("canvas")
-      canvas.width = img.width
-      canvas.height = img.height
+      canvas.width = img.naturalWidth || img.width
+      canvas.height = img.naturalHeight || img.height
 
       const ctx = canvas.getContext("2d")
       if (!ctx) throw new Error("Could not get canvas context")
 
       ctx.drawImage(img, 0, 0)
 
-      // Convert to WebP
-      const webpDataUrl = canvas.toDataURL("image/webp", Number.parseInt(quality) / 100)
+      const qualityFactor = Number.parseInt(quality, 10) / 100
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (encoded) => {
+            if (encoded) {
+              resolve(encoded)
+            } else {
+              reject(new Error("WebP encoding is not supported in this browser"))
+            }
+          },
+          "image/webp",
+          qualityFactor
+        )
+      })
 
-      // Convert data URL to blob
-      const response = await fetch(webpDataUrl)
-      const blob = await response.blob()
+      if (blob.type !== "image/webp") {
+        throw new Error("Browser failed to encode WebP output")
+      }
 
+      if (result?.downloadUrl) {
+        URL.revokeObjectURL(result.downloadUrl)
+      }
+
+      const webpPreviewUrl = canvas.toDataURL("image/webp", qualityFactor)
       const downloadUrl = URL.createObjectURL(blob)
       const originalSize = file.size
       const convertedSize = blob.size
@@ -123,7 +144,7 @@ export default function PNGToWebP() {
         convertedSize,
         compressionRatio,
         downloadUrl,
-        preview: webpDataUrl,
+        preview: webpPreviewUrl,
       })
 
       setProgress(100)
@@ -132,6 +153,7 @@ export default function PNGToWebP() {
       toast.error("Failed to convert PNG to WebP. Please try again.")
       console.error("Conversion error:", error)
     } finally {
+      if (progressInterval) clearInterval(progressInterval)
       setIsConverting(false)
     }
   }
@@ -148,7 +170,7 @@ export default function PNGToWebP() {
     if (result) {
       const link = document.createElement("a")
       link.href = result.downloadUrl
-      link.download = `${file?.name.replace(".png", "") || "image"}.webp`
+      link.download = `${file?.name.replace(/\.png$/i, "") || "image"}.webp`
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -157,6 +179,12 @@ export default function PNGToWebP() {
   }
 
   const clearFile = () => {
+    if (result?.downloadUrl) {
+      URL.revokeObjectURL(result.downloadUrl)
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ""
+    }
     setFile(null)
     setPreview(null)
     setResult(null)

@@ -30,6 +30,7 @@ const toolSlugs = [
 	"case-converter", "text-diff-checker", "text-originality-analyzer", "password-strength-checker", "typing-test",
 	"url-safety-checker", "image-compressor", "image-resizer", "jpg-to-png", "png-to-jpg",
 	"png-to-webp", "json-formatter", "base64", "pdf-compressor", "pdf-merger", "pdf-splitter",
+	"slug-generator", "url-encoder-decoder",
 ];
 
 function buildDistinctDate(baseIso: string, dayOffset: number): Date {

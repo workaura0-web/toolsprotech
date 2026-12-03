@@ -232,7 +232,11 @@ export default function HashtagGenerator() {
             <CardContent>
               {groups && generatedHashtags.length > 0 ? (
                 <div className="space-y-5">
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" onClick={copySelected} variant="outline" size="sm">
+                      <Copy className="h-4 w-4 mr-2" />
+                      Copy Selected ({selectedHashtags.length})
+                    </Button>
                     <Button type="button" onClick={copyAll} variant="outline" size="sm">
                       <Copy className="h-4 w-4 mr-2" />
                       Copy All

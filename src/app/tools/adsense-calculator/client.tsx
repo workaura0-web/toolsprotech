@@ -38,7 +38,7 @@ export default function AdSenseCalculator() {
 	const [ctr, setCtr] = useState("");
 	const [cpc, setCpc] = useState("");
 	const [niche, setNiche] = useState("");
-	const [country, setCountry] = useState("");
+	const [trafficTier, setTrafficTier] = useState("");
 	const [formError, setFormError] = useState("");
 	const [calculation, setCalculation] = useState<RevenueCalculation | null>(
 		null
@@ -56,16 +56,11 @@ export default function AdSenseCalculator() {
 		{ value: "general", label: "General", multiplier: 0.8 },
 	];
 
-	const countries = [
-		{ value: "us", label: "United States", multiplier: 1.0 },
-		{ value: "uk", label: "United Kingdom", multiplier: 0.9 },
-		{ value: "ca", label: "Canada", multiplier: 0.8 },
-		{ value: "au", label: "Australia", multiplier: 0.8 },
-		{ value: "de", label: "Germany", multiplier: 0.7 },
-		{ value: "fr", label: "France", multiplier: 0.6 },
-		{ value: "in", label: "India", multiplier: 0.3 },
-		{ value: "br", label: "Brazil", multiplier: 0.4 },
-		{ value: "other", label: "Other", multiplier: 0.5 },
+	const trafficTiers = [
+		{ value: "tier-1", label: "Tier 1 — High CPC (1.0x)", multiplier: 1.0 },
+		{ value: "tier-2", label: "Tier 2 — Standard CPC (0.8x)", multiplier: 0.8 },
+		{ value: "tier-3", label: "Tier 3 — Developing CPC (0.5x)", multiplier: 0.5 },
+		{ value: "global", label: "General Global Mix (0.7x)", multiplier: 0.7 },
 	];
 
 	const calculateRevenue = () => {
@@ -97,13 +92,13 @@ export default function AdSenseCalculator() {
 
 		setFormError("");
 
-		// Apply niche and country multipliers
+		// Apply niche and traffic tier multipliers
 		const nicheMultiplier =
 			niches.find((n) => n.value === niche)?.multiplier || 1.0;
-		const countryMultiplier =
-			countries.find((c) => c.value === country)?.multiplier || 1.0;
+		const tierMultiplier =
+			trafficTiers.find((t) => t.value === trafficTier)?.multiplier || 1.0;
 
-		const adjustedCPC = costPerClick * nicheMultiplier * countryMultiplier;
+		const adjustedCPC = costPerClick * nicheMultiplier * tierMultiplier;
 		const adjustedCTR = clickRate;
 
 		// Calculate daily metrics
@@ -135,7 +130,7 @@ export default function AdSenseCalculator() {
 		setCtr("");
 		setCpc("");
 		setNiche("");
-		setCountry("");
+		setTrafficTier("");
 		setFormError("");
 		setCalculation(null);
 	};
@@ -247,21 +242,21 @@ export default function AdSenseCalculator() {
 							</div>
 
 							<div>
-								<Label htmlFor='country'>
-									Primary Traffic Country
+								<Label htmlFor='traffic-tier'>
+									Traffic Tier
 								</Label>
 								<Select
-									value={country}
-									onValueChange={setCountry}>
-									<SelectTrigger>
-										<SelectValue placeholder='Select primary country' />
+									value={trafficTier}
+									onValueChange={setTrafficTier}>
+									<SelectTrigger id='traffic-tier'>
+										<SelectValue placeholder='Select traffic tier' />
 									</SelectTrigger>
 									<SelectContent>
-										{countries.map((c) => (
+										{trafficTiers.map((t) => (
 											<SelectItem
-												key={c.value}
-												value={c.value}>
-												{c.label}
+												key={t.value}
+												value={t.value}>
+												{t.label}
 											</SelectItem>
 										))}
 									</SelectContent>
@@ -437,8 +432,8 @@ export default function AdSenseCalculator() {
 									quality content and improve SEO
 								</li>
 								<li>
-									• <strong>Geographic targeting:</strong>{" "}
-									Target traffic from high-paying countries
+									• <strong>Audience targeting:</strong>{" "}
+									Focus on high-intent traffic tiers
 								</li>
 								<li>
 									• <strong>Page speed:</strong> Faster
@@ -461,7 +456,7 @@ export default function AdSenseCalculator() {
 								</li>
 								<li>
 									• <strong>CPC:</strong> Amount earned per
-									click (varies by niche and location)
+									click (varies by niche and traffic tier)
 								</li>
 								<li>
 									• <strong>RPM:</strong> Revenue per 1000
