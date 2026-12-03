@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { getToolMetadata, generateToolJsonLd } from "@/lib/tools-metadata";
 import ToolClient from "./client";
 
-export const metadata: Metadata = getToolMetadata("page-authority-checker");
+export const metadata: Metadata = getToolMetadata("text-originality-analyzer");
 
 export default function Page() {
-	const jsonLd = generateToolJsonLd("page-authority-checker");
+	const jsonLd = generateToolJsonLd("text-originality-analyzer");
 	return (
 		<>
 			<script

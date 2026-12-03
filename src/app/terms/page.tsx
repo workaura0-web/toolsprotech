@@ -1,8 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-	SITE_ADDRESS,
 	SITE_EMAIL,
-	SITE_GOVERNING_LAW,
 	SITE_LAST_UPDATED,
 	SITE_NAME,
 	SITE_OWNER,
@@ -48,7 +46,7 @@ export default function TermsPage() {
 							</p>
 							<p className='text-gray-600'>
 								These Terms of Service (&quot;Terms&quot;)
-								govern your access to our 50 web utilities and
+								govern your access to our 48 web utilities and
 								written guides. We reserve the right to update
 								these Terms when needed; updated versions carry
 								a new Last Updated calendar date below.
@@ -67,13 +65,9 @@ export default function TermsPage() {
 							<p className='text-gray-600 mb-4'>
 								You may use the interactive tools on {SITE_NAME}{" "}
 								without registration for personal, educational,
-								and internal workflow tasks. Commercial
-								redistribution or automated commercial usage is
-								governed by the operator policy below:
-							</p>
-							<p className='rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 mb-4'>
-								Commercial Use Policy:{" "}
-								[COMMERCIAL USE: ALLOWED / NOT ALLOWED — OWNER TO CONFIRM]
+								and commercial workflows. Commercial use of the
+								tools and the outputs you generate for your own
+								or client projects is allowed.
 							</p>
 							<p className='text-gray-600 mb-3'>
 								Under this license, you may not:
@@ -219,7 +213,7 @@ export default function TermsPage() {
 					<Card className='shadow-xl border-0 bg-gradient-to-br from-blue-50 to-purple-50'>
 						<CardHeader>
 							<CardTitle>
-								Operator, Governing Law &amp; Contact
+								Operator &amp; Contact
 							</CardTitle>
 						</CardHeader>
 						<CardContent>
@@ -233,15 +227,12 @@ export default function TermsPage() {
 									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Contact Email:</strong> {SITE_EMAIL}
-								</p>
-								<p>
-									<strong>Contact Address:</strong>{" "}
-									{SITE_ADDRESS}
-								</p>
-								<p>
-									<strong>Governing Law:</strong>{" "}
-									{SITE_GOVERNING_LAW}
+									<strong>Contact Email:</strong>{" "}
+									<a
+										href={`mailto:${SITE_EMAIL}`}
+										className='text-blue-600 underline hover:text-blue-800'>
+										{SITE_EMAIL}
+									</a>
 								</p>
 								<p>
 									<strong>Last Updated:</strong>{" "}

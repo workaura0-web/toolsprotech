@@ -10,126 +10,37 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Copy, Hash, Shuffle, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { copyTextToClipboard } from "@/lib/clipboard"
+import { generateTopicalHashtags, type HashtagGroups } from "@/lib/hashtag-generator"
 
 const platformConfig: Record<
   string,
-  { label: string; recommendedCount: string; guidance: string; tags: string[] }
+  { label: string; recommendedCount: string; guidance: string }
 > = {
   instagram: {
     label: "Instagram",
     recommendedCount: "3–5 hashtags",
     guidance: "Instagram recommends 3–5 highly relevant hashtags per post rather than stuffing 20–30 generic tags.",
-    tags: ["reels", "explorepage", "igcommunity"],
   },
   tiktok: {
     label: "TikTok",
     recommendedCount: "3–5 hashtags",
-    guidance: "Pair 1–2 broad discoverability hashtags with 2–3 niche community hashtags.",
-    tags: ["fyp", "tiktoktips", "learnonTikTok".toLowerCase()],
+    guidance: "Pair 1–2 broad discoverability hashtags with 2–3 niche topic hashtags.",
   },
   linkedin: {
     label: "LinkedIn",
     recommendedCount: "3–5 hashtags",
     guidance: "Use 3–5 industry-specific professional hashtags placed cleanly at the end of your update.",
-    tags: ["careers", "industryinsights", "professionalgrowth"],
   },
   x: {
     label: "X (Twitter)",
     recommendedCount: "1–2 hashtags",
     guidance: "Keep posts focused with 1–2 concise hashtags to maximize engagement and readability.",
-    tags: ["thread", "insights"],
   },
   youtube: {
     label: "YouTube",
     recommendedCount: "3–5 hashtags",
     guidance: "Add 3–5 descriptive hashtags to your video description to improve topic discovery.",
-    tags: ["youtube", "shorts", "tutorial"],
   },
-}
-
-const hashtagDatabase = {
-  general: ["community", "tips", "guide", "howto", "inspiration", "creators", "dailyroutine", "learning", "spotlight", "ideas"],
-  business: [
-    "entrepreneur",
-    "startup",
-    "smallbusiness",
-    "marketing",
-    "growthstrategy",
-    "leadership",
-    "branding",
-    "productivity",
-    "networking",
-    "digitalmarketing",
-  ],
-  lifestyle: [
-    "lifestyle",
-    "mindfulness",
-    "wellness",
-    "selfcare",
-    "habitbuilding",
-    "morningroutine",
-    "simpleliving",
-    "motivation",
-    "worklifebalance",
-    "personalgrowth",
-  ],
-  food: ["foodie", "homecooking", "recipes", "mealprep", "kitchennotes", "chefmode", "comfortfood", "baking", "healthyrecipes", "foodlovers"],
-  travel: [
-    "travel",
-    "travelguide",
-    "wanderlust",
-    "solotravel",
-    "adventure",
-    "roadtrip",
-    "hiddenGems".toLowerCase(),
-    "cityguide",
-    "sustainabletravel",
-    "traveltips",
-  ],
-  fitness: [
-    "fitness",
-    "workout",
-    "strengthtraining",
-    "healthyliving",
-    "cardio",
-    "mobility",
-    "fitnesstips",
-    "homeworkout",
-    "running",
-    "wellness",
-  ],
-  technology: [
-    "technology",
-    "softwareengineering",
-    "webdev",
-    "ai",
-    "coding",
-    "devtools",
-    "cybersecurity",
-    "automation",
-    "productdesign",
-    "techcommunity",
-  ],
-  fashion: ["fashion", "styleguide", "ootd", "streetstyle", "capsulewardrobe", "menswear", "womensfashion", "sustainablefashion", "accessories", "styling"],
-  photography: [
-    "photography",
-    "streetphotography",
-    "portraitphotography",
-    "cameragear",
-    "editing",
-    "visualstorytelling",
-    "lightroom",
-    "composition",
-    "photooftheday",
-    "creative",
-  ],
-  music: ["music", "indiemusic", "musicproducer", "songwriter", "liveperformance", "audioproduction", "studio", "newmusic", "playlist", "musicians"],
-}
-
-interface HashtagGroups {
-  highReach: string[]
-  mediumNiche: string[]
-  lowCompetition: string[]
 }
 
 export default function HashtagGenerator() {
@@ -146,61 +57,19 @@ export default function HashtagGenerator() {
       return
     }
 
-    const cleanWords = keyword
-      .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, "")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-
-    const baseKeyword = cleanWords.join("")
-    if (!baseKeyword) {
+    const cleanGroups = generateTopicalHashtags(keyword, category, platform)
+    const combined = [
+      ...cleanGroups.highReach,
+      ...cleanGroups.mediumNiche,
+      ...cleanGroups.lowCompetition,
+    ]
+    if (combined.length === 0) {
       toast.error("Please enter letters or numbers in your keyword")
       return
     }
 
-    const categoryHashtags =
-      hashtagDatabase[category as keyof typeof hashtagDatabase] || hashtagDatabase.general
-    const activePlatform = platformConfig[platform] || platformConfig.instagram
-
-    const highReachRaw = [
-      baseKeyword,
-      ...categoryHashtags.slice(0, 4),
-      ...activePlatform.tags.slice(0, 2),
-    ]
-
-    const mediumNicheRaw = [
-      `${baseKeyword}tips`,
-      `${baseKeyword}guide`,
-      `${baseKeyword}ideas`,
-      ...categoryHashtags.slice(4, 8),
-    ]
-
-    const lowCompetitionRaw = [
-      `${baseKeyword}community`,
-      `${baseKeyword}lovers`,
-      `${baseKeyword}daily`,
-      `${baseKeyword}inspiration`,
-      `${baseKeyword}club`,
-      ...categoryHashtags.slice(8, 10),
-    ]
-
-    const seen = new Set<string>()
-    const toUniqueTags = (list: string[]) =>
-      list
-        .map((t) => `#${t.replace(/[^a-z0-9]/g, "")}`)
-        .filter((tag) => {
-          if (tag.length <= 1 || seen.has(tag)) return false
-          seen.add(tag)
-          return true
-        })
-
-    const highReach = toUniqueTags(highReachRaw)
-    const mediumNiche = toUniqueTags(mediumNicheRaw)
-    const lowCompetition = toUniqueTags(lowCompetitionRaw)
-
-    setGroups({ highReach, mediumNiche, lowCompetition })
-    setGeneratedHashtags([...highReach, ...mediumNiche, ...lowCompetition])
+    setGroups(cleanGroups)
+    setGeneratedHashtags(combined)
     toast.success("Hashtags generated successfully!")
   }
 

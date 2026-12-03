@@ -20,18 +20,23 @@ import {
 import { Calculator, Activity, TrendingUp } from "lucide-react";
 
 export default function BMICalculator() {
-	const [height, setHeight] = useState("");
-	const [weight, setWeight] = useState("");
+	const [height, setHeight] = useState("170");
+	const [weight, setWeight] = useState("70");
 	const [unit, setUnit] = useState("metric");
-	const [bmi, setBmi] = useState<number | null>(null);
-	const [category, setCategory] = useState("");
-	const [categoryColor, setCategoryColor] = useState("");
+	const [bmi, setBmi] = useState<number | null>(24.2);
+	const [category, setCategory] = useState("Normal weight");
+	const [categoryColor, setCategoryColor] = useState("text-green-600");
 
 	const calculateBMI = () => {
 		const weightNum = Number.parseFloat(weight);
 		const heightNum = Number.parseFloat(height);
 
-		if (!weightNum || !heightNum) return;
+		if (!weightNum || !heightNum || weightNum <= 0 || heightNum <= 0) {
+			setBmi(null);
+			setCategory("");
+			setCategoryColor("");
+			return;
+		}
 
 		let bmiValue: number;
 
@@ -122,9 +127,9 @@ export default function BMICalculator() {
 						</CardHeader>
 						<CardContent className='space-y-6'>
 							<div className='space-y-2'>
-								<Label>Unit System</Label>
+								<Label htmlFor='bmi-unit'>Unit System</Label>
 								<Select value={unit} onValueChange={setUnit}>
-									<SelectTrigger>
+									<SelectTrigger id='bmi-unit'>
 										<SelectValue />
 									</SelectTrigger>
 									<SelectContent>
@@ -140,11 +145,12 @@ export default function BMICalculator() {
 
 							<div className='grid grid-cols-2 gap-4'>
 								<div className='space-y-2'>
-									<Label>
+									<Label htmlFor='bmi-height'>
 										Height (
 										{unit === "metric" ? "cm" : "inches"})
 									</Label>
 									<Input
+										id='bmi-height'
 										type='number'
 										placeholder={
 											unit === "metric" ? "170" : "67"
@@ -156,11 +162,12 @@ export default function BMICalculator() {
 									/>
 								</div>
 								<div className='space-y-2'>
-									<Label>
+									<Label htmlFor='bmi-weight'>
 										Weight (
 										{unit === "metric" ? "kg" : "lbs"})
 									</Label>
 									<Input
+										id='bmi-weight'
 										type='number'
 										placeholder={
 											unit === "metric" ? "70" : "154"

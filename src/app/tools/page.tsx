@@ -9,9 +9,9 @@ import {
 import ToolsDirectoryClient from "./tools-directory-client";
 
 export const metadata: Metadata = {
-	title: `All 50 Free Online Tools Directory – SEO, Calculators & Web Utilities | ${SITE_NAME}`,
+	title: `All 48 Free Online Tools Directory – SEO, Calculators & Web Utilities | ${SITE_NAME}`,
 	description:
-		"Browse all 50 free online tools on ToolsProTech. Fast, private, and 100% free SEO audit tools, financial calculators, PDF converters, image tools, and developer utilities.",
+		"Browse all 48 free online tools on ToolsProTech. Fast, private, and 100% free SEO audit tools, financial calculators, PDF converters, image tools, and developer utilities.",
 	keywords: [
 		"free online tools directory",
 		"all seo tools",
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		url: `${SITE_URL}/tools`,
-		title: `All 50 Free Online Tools Directory – ${SITE_NAME}`,
+		title: `All 48 Free Online Tools Directory – ${SITE_NAME}`,
 		description:
-			"Browse all 50 free online tools on ToolsProTech. Fast, private, and 100% free SEO audit tools, financial calculators, PDF converters, image tools, and developer utilities.",
+			"Browse all 48 free online tools on ToolsProTech. Fast, private, and 100% free SEO audit tools, financial calculators, PDF converters, image tools, and developer utilities.",
 		siteName: SITE_NAME,
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: `All 50 Free Online Tools Directory – ${SITE_NAME}`,
+		title: `All 48 Free Online Tools Directory – ${SITE_NAME}`,
 		description:
-			"Browse all 50 free online tools on ToolsProTech. Fast, private, and 100% free tools.",
+			"Browse all 48 free online tools on ToolsProTech. Fast, private, and 100% free tools.",
 	},
 };
 
@@ -49,7 +49,7 @@ export default function ToolsPage() {
 		name: `All Free Online Tools – ${SITE_NAME}`,
 		url: `${SITE_URL}/tools`,
 		description:
-			"Comprehensive collection of 50 free web tools for SEO, finance, productivity, and software development.",
+			"Comprehensive collection of 48 free web tools for SEO, finance, productivity, and software development.",
 		mainEntity: {
 			"@type": "ItemList",
 			numberOfItems: allTools.length,
@@ -75,7 +75,7 @@ export default function ToolsPage() {
 				<div className="max-w-6xl mx-auto text-center">
 					<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-6">
 						<Sparkles className="w-4 h-4" />
-						<span>50 Free Tools – Zero Signup & Unlimited Usage</span>
+						<span>48 Free Tools – Zero Signup & Unlimited Usage</span>
 					</div>
 					<h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-4">
 						Explore All Free Online Tools

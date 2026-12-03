@@ -90,7 +90,7 @@ export function getToolData(slug: string): ToolSEOData {
 			"Student and academic exercises",
 			"Developer and publisher quick checks",
 		],
-		editorialNote: `${formattedTitle} is maintained as part of the 50-tool directory on ToolsProTech.`,
+		editorialNote: `${formattedTitle} is maintained as part of the 48-tool directory on ToolsProTech.`,
 		author: SITE_AUTHOR,
 		lastUpdated: SITE_LAST_UPDATED,
 		clientSide: true,

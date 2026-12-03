@@ -236,8 +236,9 @@ export default function CurrencyConverter() {
 						</CardHeader>
 						<CardContent className='space-y-6'>
 							<div className='space-y-2'>
-								<Label>Amount</Label>
+								<Label htmlFor='currency-amount'>Amount</Label>
 								<Input
+									id='currency-amount'
 									type='number'
 									min='0'
 									step='any'
@@ -247,13 +248,13 @@ export default function CurrencyConverter() {
 								/>
 							</div>
 
-							<div className='grid grid-cols-1 md:grid-cols-5 gap-4 items-end'>
-								<div className='md:col-span-2 space-y-2'>
-									<Label>From</Label>
+							<div className='grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-3 items-end'>
+								<div className='min-w-0 space-y-2'>
+									<Label htmlFor='currency-from'>From</Label>
 									<Select
 										value={fromCurrency}
 										onValueChange={setFromCurrency}>
-										<SelectTrigger>
+										<SelectTrigger id='currency-from' className='w-full min-w-0'>
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
@@ -291,12 +292,12 @@ export default function CurrencyConverter() {
 									</Button>
 								</div>
 
-								<div className='md:col-span-2 space-y-2'>
-									<Label>To</Label>
+								<div className='min-w-0 space-y-2'>
+									<Label htmlFor='currency-to'>To</Label>
 									<Select
 										value={toCurrency}
 										onValueChange={setToCurrency}>
-										<SelectTrigger>
+										<SelectTrigger id='currency-to' className='w-full min-w-0'>
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
@@ -412,14 +413,15 @@ export default function CurrencyConverter() {
 						</CardHeader>
 						<CardContent className='space-y-4'>
 							{popularPairs.map((pair, index) => (
-								<div
+								<button
+									type='button'
 									key={index}
 									onClick={() => {
 										setFromCurrency(pair.from);
 										setToCurrency(pair.to);
 										setAmount("1");
 									}}
-									className='flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors'>
+									className='w-full text-left flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors'>
 									<div className='flex items-center gap-3'>
 										<span className='text-lg'>
 											{
@@ -455,7 +457,7 @@ export default function CurrencyConverter() {
 											Click to convert
 										</p>
 									</div>
-								</div>
+								</button>
 							))}
 
 							<div className='bg-green-50 p-4 rounded-lg border border-green-200'>

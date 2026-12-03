@@ -68,18 +68,6 @@ const allTools = [
 		href: "/tools/domain-ip-lookup",
 	},
 	{
-		name: "Domain Authority Checker",
-		icon: TrendingUp,
-		category: "SEO",
-		href: "/tools/domain-authority-checker",
-	},
-	{
-		name: "Page Authority Checker",
-		icon: TrendingUp,
-		category: "SEO",
-		href: "/tools/page-authority-checker",
-	},
-	{
 		name: "WordPress Detector",
 		icon: Search,
 		category: "SEO",
@@ -254,10 +242,10 @@ const allTools = [
 		href: "/tools/article-rewriter",
 	},
 	{
-		name: "Plagiarism Checker",
+		name: "Text Originality Analyzer",
 		icon: Eye,
 		category: "Text",
-		href: "/tools/plagiarism-checker",
+		href: "/tools/text-originality-analyzer",
 	},
 	{
 		name: "Case Converter",
@@ -419,7 +407,7 @@ export default function HomePage() {
 						Free Online Tools
 					</h1>
 					<p className='text-xl text-blue-100 mb-10 max-w-3xl mx-auto'>
-						50 powerful tools to boost your productivity. All free,
+						48 powerful tools to boost your productivity. All free,
 						no registration required.
 					</p>
 
@@ -717,7 +705,7 @@ export default function HomePage() {
 													Total Tools
 												</span>
 												<span className='font-bold text-blue-600'>
-													50
+													48
 												</span>
 											</div>
 											<div className='flex justify-between'>

@@ -21,11 +21,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: `About ${SITE_NAME} – Tools, Architecture & Operator Details`,
-	description: `Learn what ${SITE_NAME} offers across 50 free online tools in 7 categories, how tools process data, and who operates the site.`,
+	description: `Learn what ${SITE_NAME} offers across 48 free online tools in 7 categories, how tools process data, and who operates the site.`,
 	alternates: { canonical: `${SITE_URL}/about` },
 	openGraph: {
 		title: `About ${SITE_NAME} – Tools, Architecture & Operator Details`,
-		description: `Learn what ${SITE_NAME} offers across 50 free online tools in 7 categories, how tools process data, and who operates the site.`,
+		description: `Learn what ${SITE_NAME} offers across 48 free online tools in 7 categories, how tools process data, and who operates the site.`,
 		url: `${SITE_URL}/about`,
 		siteName: SITE_NAME,
 		type: "website",
@@ -46,7 +46,7 @@ export default function AboutPage() {
 				name: SITE_OWNER,
 			},
 			description:
-				"ToolsProTech provides 50 free online utilities across 7 categories with no account registration required.",
+				"ToolsProTech provides 48 free online utilities across 7 categories with no account registration required.",
 			contactPoint: {
 				"@type": "ContactPoint",
 				email: SITE_EMAIL,
@@ -68,7 +68,7 @@ export default function AboutPage() {
 						About {SITE_NAME}
 					</h1>
 					<p className='text-lg md:text-xl text-slate-600 leading-relaxed'>
-						{SITE_NAME} is a collection of 50 free web utilities
+						{SITE_NAME} is a collection of 48 free web utilities
 						organized across 7 categories—SEO, Calculators,
 						Generators, Text, Image, PDF, and Developer tools—with
 						no registration required.
@@ -133,7 +133,7 @@ export default function AboutPage() {
 								account or installing heavy software.
 							</p>
 							<p>
-								{SITE_NAME} brings 50 focused utilities into one
+								{SITE_NAME} brings 48 focused utilities into one
 								organized interface with step-by-step usage
 								notes, worked examples, and clear limitations on
 								each tool page.
@@ -162,11 +162,11 @@ export default function AboutPage() {
 							</p>
 							<p>
 								Network and external-lookup utilities (Domain
-								Age, Domain IP Lookup, Domain &amp; Page
-								Authority, WordPress Detector, My IP Address,
-								Currency Converter, and Article Rewriter) send
-								your query to a {SITE_NAME} API route so it can
-								reach the upstream lookup source. See our{" "}
+								Age, Domain IP Lookup, WordPress Detector, My IP
+								Address, Currency Converter, and Article
+								Rewriter) send your query to a {SITE_NAME} API
+								route so it can reach the upstream lookup
+								source. See our{" "}
 								<Link
 									href='/privacy'
 									className='text-blue-600 underline'>
@@ -185,7 +185,7 @@ export default function AboutPage() {
 							<Layers className='w-6 h-6' />
 						</div>
 						<h2 className='text-lg font-bold text-slate-900 mb-2'>
-							50 Tools, 7 Categories
+							48 Tools, 7 Categories
 						</h2>
 						<p className='text-sm text-slate-600 leading-relaxed'>
 							Covers SEO checks, calculators, generators, text
@@ -224,8 +224,12 @@ export default function AboutPage() {
 
 				<div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-wrap items-center justify-between gap-4 text-sm'>
 					<span className='text-slate-600'>
-						Found a calculation bug or want to get in touch with{" "}
-						{SITE_OWNER}?
+						Found a calculation bug or want to email {SITE_OWNER}?{" "}
+						<a
+							href={`mailto:${SITE_EMAIL}`}
+							className='font-medium text-blue-600 underline hover:text-blue-800'>
+							{SITE_EMAIL}
+						</a>
 					</span>
 					<Link
 						href='/contact'

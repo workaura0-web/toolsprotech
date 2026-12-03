@@ -315,7 +315,7 @@ export default function PNGToWebP() {
               <div>
                 <h4 className="font-medium mb-3">WebP Advantages:</h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• 25-35% smaller file sizes than PNG</li>
+                  <li>• Typically smaller file sizes than PNG depending on content and quality</li>
                   <li>• Supports both lossy and lossless compression</li>
                   <li>• Maintains transparency like PNG</li>
                   <li>• Better compression algorithms</li>

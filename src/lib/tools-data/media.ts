@@ -235,7 +235,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		workedExample: {
 			title: "Converting a 600 KB transparent PNG to 80% WebP",
 			inputSummary: "Source: 'feature-card.png' (600 KB, transparent background) | WebP Quality: 80%",
-			outputSummary: "Illustrative converted file: 'feature-card.webp' (typically 40%–70% smaller while preserving alpha transparency)",
+			outputSummary: "Illustrative converted file: 'feature-card.webp' (typically smaller than PNG while preserving alpha transparency, depending on image content and quality)",
 			explanation: "Unlike JPEG, WebP retains full alpha transparency around cutouts while delivering far smaller byte payloads than standard PNG.",
 		},
 		screenPreview: {

@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
 			});
 		}
 
-		const ipApiKey = process.env.IPAPI_KEY || "PASTE_YOUR_KEY_HERE";
+		const ipApiKey = process.env.IPAPI_KEY?.trim();
 
 		interface MyIpGeoRecord {
 			country: string;
@@ -84,7 +84,7 @@ export async function GET(request: NextRequest) {
 				url: `https://ipapi.co/${clientIP}/json/`,
 				type: "ipapi.co",
 			},
-			...(ipApiKey && ipApiKey !== "PASTE_YOUR_KEY_HERE"
+			...(ipApiKey
 				? [
 						{
 							url: `https://api.ipapi.com/${clientIP}?access_key=${ipApiKey}`,

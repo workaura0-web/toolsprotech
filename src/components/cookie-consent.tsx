@@ -45,48 +45,59 @@ export default function CookieConsent() {
 
 	return (
 		<div
-			role='dialog'
+			role='region'
 			aria-label='Cookie Notice'
-			className='fixed bottom-4 right-4 z-40 w-[calc(100%-2rem)] max-w-sm rounded-xl border border-slate-200 bg-white/95 p-4 shadow-xl backdrop-blur-md'>
-			<div className='flex items-start justify-between gap-2'>
-				<p className='text-sm font-semibold text-slate-900'>Cookie Notice</p>
-				<button
-					type='button'
-					aria-label='Dismiss cookie notice'
-					onClick={() => saveConsent("declined")}
-					className='rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600'>
-					<X className='h-4 w-4' />
-				</button>
-			</div>
-			<p className='mt-1.5 text-xs leading-relaxed text-slate-600'>
-				We save your cookie preference locally in your browser so this
-				notice stays dismissed. Advertisements are not currently displayed on
-				this site. Review or reset your choice anytime on our{" "}
-				<Link href='/cookies' className='font-medium text-blue-600 underline hover:text-blue-700'>
-					Cookie Policy
-				</Link>{" "}
-				or{" "}
-				<Link href='/privacy' className='font-medium text-blue-600 underline hover:text-blue-700'>
-					Privacy Policy
-				</Link>{" "}
-				pages.
-			</p>
-			<div className='mt-3 flex items-center justify-end gap-2'>
-				<Button
-					type='button'
-					variant='outline'
-					size='sm'
-					onClick={() => saveConsent("declined")}
-					className='border-slate-300 text-slate-700 hover:bg-slate-100'>
-					Decline
-				</Button>
-				<Button
-					type='button'
-					size='sm'
-					onClick={() => saveConsent("accepted")}
-					className='bg-blue-600 text-white hover:bg-blue-700'>
-					Accept
-				</Button>
+			className='w-full border-b border-blue-200 bg-blue-50/95 text-slate-800'>
+			<div className='mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between'>
+				<div className='min-w-0 flex-1'>
+					<div className='flex items-center gap-2'>
+						<p className='text-sm font-semibold text-slate-900'>Cookie Notice</p>
+						<button
+							type='button'
+							aria-label='Dismiss cookie notice'
+							onClick={() => saveConsent("declined")}
+							className='ml-auto rounded p-1 text-slate-500 hover:bg-blue-100 hover:text-slate-700 sm:hidden'>
+							<X className='h-4 w-4' />
+						</button>
+					</div>
+					<p className='mt-0.5 text-xs leading-relaxed text-slate-600'>
+						We save your cookie preference locally in your browser so this
+						notice stays dismissed. Advertisements are not currently displayed on
+						this site. Review or reset your choice anytime on our{" "}
+						<Link href='/cookies' className='font-medium text-blue-700 underline hover:text-blue-800'>
+							Cookie Policy
+						</Link>{" "}
+						or{" "}
+						<Link href='/privacy' className='font-medium text-blue-700 underline hover:text-blue-800'>
+							Privacy Policy
+						</Link>{" "}
+						pages.
+					</p>
+				</div>
+				<div className='flex shrink-0 items-center justify-end gap-2'>
+					<Button
+						type='button'
+						variant='outline'
+						size='sm'
+						onClick={() => saveConsent("declined")}
+						className='border-slate-300 bg-white text-slate-700 hover:bg-slate-100'>
+						Decline
+					</Button>
+					<Button
+						type='button'
+						size='sm'
+						onClick={() => saveConsent("accepted")}
+						className='bg-blue-600 text-white hover:bg-blue-700'>
+						Accept
+					</Button>
+					<button
+						type='button'
+						aria-label='Dismiss cookie notice'
+						onClick={() => saveConsent("declined")}
+						className='hidden rounded p-1 text-slate-500 hover:bg-blue-100 hover:text-slate-700 sm:inline-flex'>
+						<X className='h-4 w-4' />
+					</button>
+				</div>
 			</div>
 		</div>
 	);

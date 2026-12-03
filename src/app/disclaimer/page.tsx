@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AlertTriangle, Info, Shield, FileText } from "lucide-react";
 import {
-	SITE_ADDRESS,
 	SITE_EMAIL,
 	SITE_LAST_UPDATED,
 	SITE_NAME,
@@ -155,12 +154,11 @@ export default function DisclaimerPage() {
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600'>
 								Several tools query public or API-based third
-								parties (including RDAP/WHOIS registries,
-								OpenPageRank, IP lookup providers, and public
-								currency reference feeds). {SITE_NAME} does not
-								control external providers and is not
-								responsible for their uptime, accuracy, or
-								policies.
+								parties (including RDAP/WHOIS registries, IP
+								lookup providers, and public currency reference
+								feeds). {SITE_NAME} does not control external
+								providers and is not responsible for their
+								uptime, accuracy, or policies.
 							</p>
 						</CardContent>
 					</Card>
@@ -180,11 +178,12 @@ export default function DisclaimerPage() {
 									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Contact Email:</strong> {SITE_EMAIL}
-								</p>
-								<p>
-									<strong>Contact Address:</strong>{" "}
-									{SITE_ADDRESS}
+									<strong>Contact Email:</strong>{" "}
+									<a
+										href={`mailto:${SITE_EMAIL}`}
+										className='text-blue-600 underline hover:text-blue-800'>
+										{SITE_EMAIL}
+									</a>
 								</p>
 								<p>
 									<strong>Last Updated:</strong>{" "}

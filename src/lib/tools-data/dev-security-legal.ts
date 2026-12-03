@@ -669,7 +669,7 @@ export const devSecurityLegalToolsData: Record<string, ToolSEOData> = {
 		workedExample: {
 			title: "Building focused Instagram fitness tags around 'home workout'",
 			inputSummary: "Keyword: 'home workout' | Platform: 'Instagram' | Category: 'Fitness'",
-			outputSummary: "Outputs selectable tags such as #homeworkout, #fitness, #workoutroutine, #fitnesstips — select 4–5 and click Copy Selected",
+			outputSummary: "Outputs selectable tags such as #homeworkout, #fitness, #strength, #training — select 4–5 and click Copy Selected",
 			explanation: "Picking a tight handful of relevant tags via Copy Selected keeps captions clean instead of pasting 30 generic hashtags.",
 		},
 		screenPreview: {

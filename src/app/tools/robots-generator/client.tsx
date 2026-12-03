@@ -15,20 +15,19 @@ import { Textarea } from "@/components/ui/textarea";
 import { Shield, Copy, Download, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { copyTextToClipboard } from "@/lib/clipboard";
-
-interface UserAgent {
-	agent: string;
-	allow: string[];
-	disallow: string[];
-}
+import { buildRobotsTxt, type RobotsUserAgent } from "@/lib/robots-txt";
 
 export default function RobotsGenerator() {
 	const [sitemap, setSitemap] = useState("");
 	const [crawlDelay, setCrawlDelay] = useState("");
-	const [userAgents, setUserAgents] = useState<UserAgent[]>([
+	const [userAgents, setUserAgents] = useState<RobotsUserAgent[]>([
 		{ agent: "*", allow: ["/"], disallow: [] },
 	]);
-	const [generatedRobots, setGeneratedRobots] = useState("");
+	const [hasGenerated, setHasGenerated] = useState(false);
+
+	const generatedRobots = hasGenerated
+		? buildRobotsTxt(userAgents, crawlDelay, sitemap)
+		: "";
 
 	const addUserAgent = () => {
 		setUserAgents([...userAgents, { agent: "", allow: [], disallow: [] }]);
@@ -38,10 +37,10 @@ export default function RobotsGenerator() {
 		setUserAgents(userAgents.filter((_, i) => i !== index));
 	};
 
-	const updateUserAgent = <K extends keyof UserAgent>(
+	const updateUserAgent = <K extends keyof RobotsUserAgent>(
 		index: number,
 		field: K,
-		value: UserAgent[K]
+		value: RobotsUserAgent[K]
 	) => {
 		const updated = [...userAgents];
 		updated[index] = { ...updated[index], [field]: value };
@@ -76,40 +75,7 @@ export default function RobotsGenerator() {
 	};
 
 	const generateRobotsTxt = () => {
-		let robotsContent = "";
-		const parsedDelay = Number.parseFloat(crawlDelay);
-		const hasValidDelay =
-			crawlDelay.trim() !== "" && !Number.isNaN(parsedDelay) && parsedDelay > 0;
-
-		userAgents.forEach((ua) => {
-			if (ua.agent.trim()) {
-				robotsContent += `User-agent: ${ua.agent.trim()}\n`;
-
-				ua.allow.forEach((rule) => {
-					if (rule.trim()) {
-						robotsContent += `Allow: ${rule.trim()}\n`;
-					}
-				});
-
-				ua.disallow.forEach((rule) => {
-					if (rule.trim()) {
-						robotsContent += `Disallow: ${rule.trim()}\n`;
-					}
-				});
-
-				if (hasValidDelay) {
-					robotsContent += `Crawl-delay: ${parsedDelay}\n`;
-				}
-
-				robotsContent += "\n";
-			}
-		});
-
-		if (sitemap.trim()) {
-			robotsContent += `Sitemap: ${sitemap.trim()}\n`;
-		}
-
-		setGeneratedRobots(robotsContent.trim());
+		setHasGenerated(true);
 		toast.success("Robots.txt file generated successfully");
 	};
 
@@ -362,11 +328,15 @@ export default function RobotsGenerator() {
 							</div>
 
 							{/* Additional Settings */}
-							<div className='grid grid-cols-2 gap-4'>
+							<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
 								<div className='space-y-2'>
-									<Label>Crawl Delay (seconds)</Label>
+									<Label htmlFor='crawl-delay'>
+										Crawl Delay (seconds)
+									</Label>
 									<Input
+										id='crawl-delay'
 										type='number'
+										min='0'
 										placeholder='10'
 										value={crawlDelay}
 										onChange={(e) =>
@@ -375,8 +345,11 @@ export default function RobotsGenerator() {
 									/>
 								</div>
 								<div className='space-y-2'>
-									<Label>Sitemap URL</Label>
+									<Label htmlFor='sitemap-url'>
+										Sitemap URL
+									</Label>
 									<Input
+										id='sitemap-url'
 										placeholder='https://example.com/sitemap.xml'
 										value={sitemap}
 										onChange={(e) =>
@@ -387,6 +360,7 @@ export default function RobotsGenerator() {
 							</div>
 
 							<Button
+								type='button'
 								onClick={generateRobotsTxt}
 								className='w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700'
 								size='lg'>

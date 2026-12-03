@@ -8,74 +8,33 @@ import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { Shield, Eye, EyeOff, CheckCircle, XCircle, AlertCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { analyzePassword, type PasswordAnalysis } from "@/lib/password-strength"
 
-interface PasswordAnalysis {
-  score: number
-  strength: "Very Weak" | "Weak" | "Fair" | "Good" | "Strong" | "Very Strong"
-  checks: {
-    length: boolean
-    lowercase: boolean
-    uppercase: boolean
-    numbers: boolean
-    symbols: boolean
-    noCommon: boolean
-    noPersonal: boolean
+const getStrengthColor = (strength: string) => {
+  switch (strength) {
+    case "Very Weak":
+      return "bg-red-100 text-red-700 border-red-200"
+    case "Weak":
+      return "bg-orange-100 text-orange-700 border-orange-200"
+    case "Fair":
+      return "bg-yellow-100 text-yellow-800 border-yellow-200"
+    case "Good":
+      return "bg-blue-100 text-blue-700 border-blue-200"
+    case "Strong":
+      return "bg-green-100 text-green-700 border-green-200"
+    case "Very Strong":
+      return "bg-emerald-100 text-emerald-800 border-emerald-200"
+    default:
+      return "bg-gray-100 text-gray-700"
   }
-  suggestions: string[]
-  estimatedCrackTime: string
 }
 
-const commonPasswords = [
-  "password",
-  "password1",
-  "password123",
-  "p@ssw0rd",
-  "passw0rd",
-  "123456",
-  "1234567",
-  "12345678",
-  "123456789",
-  "1234567890",
-  "123123",
-  "111111",
-  "000000",
-  "qwerty",
-  "qwerty123",
-  "qwertyuiop",
-  "abc123",
-  "abc12345",
-  "admin",
-  "admin123",
-  "letmein",
-  "letmein123",
-  "welcome",
-  "welcome123",
-  "monkey",
-  "dragon",
-  "iloveyou",
-  "sunshine",
-  "princess",
-  "football",
-  "baseball",
-  "superman",
-  "trustno1",
-]
-
-const hasWeakSequenceOrRepeat = (pwd: string): boolean => {
-  const hasRepeated = /(.)\1{3,}/.test(pwd)
-  const hasSequence = /(?:0123|1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwerty|asdf|zxcv)/i.test(pwd)
-  return hasRepeated || hasSequence
-}
-
-const isCommonPasswordVariant = (pwd: string): boolean => {
-  const lower = pwd.toLowerCase()
-  if (commonPasswords.includes(lower)) return true
-  return commonPasswords.some(
-    (word) =>
-      word.length >= 5 &&
-      lower.startsWith(word) &&
-      /^(?:\d{1,4}[!@#$%^&*]?|[!@#$%^&*]\d{1,4})$/.test(lower.slice(word.length))
-  )
+const getProgressColor = (score: number) => {
+  if (score < 30) return "[&>div]:bg-red-500"
+  if (score < 50) return "[&>div]:bg-orange-500"
+  if (score < 70) return "[&>div]:bg-yellow-500"
+  if (score < 85) return "[&>div]:bg-blue-500"
+  return "[&>div]:bg-green-500"
 }
 
 export default function PasswordStrengthChecker() {
@@ -83,148 +42,8 @@ export default function PasswordStrengthChecker() {
   const [showPassword, setShowPassword] = useState(false)
 
   const analysis: PasswordAnalysis | null = useMemo(() => {
-    if (!password) return null
-
-    const pwd = password
-    const isCommon = isCommonPasswordVariant(pwd)
-    const hasWeakPattern = hasWeakSequenceOrRepeat(pwd)
-
-    const checks = {
-      length: pwd.length >= 8,
-      lowercase: /[a-z]/.test(pwd),
-      uppercase: /[A-Z]/.test(pwd),
-      numbers: /\d/.test(pwd),
-      symbols: /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(pwd),
-      noCommon: !isCommon,
-      noPersonal: !hasWeakPattern,
-    }
-
-    let score = 0
-    if (checks.length) score += 20
-    if (checks.lowercase) score += 10
-    if (checks.uppercase) score += 10
-    if (checks.numbers) score += 15
-    if (checks.symbols) score += 20
-    if (checks.noCommon) score += 15
-    if (checks.noPersonal) score += 10
-
-    // Bonus for length
-    if (pwd.length >= 12) score += 10
-    if (pwd.length >= 16) score += 10
-
-    if (!checks.noCommon) {
-      score = Math.min(15, score)
-    } else if (hasWeakPattern) {
-      score = Math.min(45, Math.max(0, score - 25))
-    }
-
-    score = Math.max(0, Math.min(100, score))
-
-    const strength = getStrengthLabel(score)
-    const suggestions = generateSuggestions(checks, pwd, hasWeakPattern)
-    const estimatedCrackTime = calculateCrackTime(pwd, checks.noCommon, hasWeakPattern)
-
-    return {
-      score,
-      strength,
-      checks,
-      suggestions,
-      estimatedCrackTime,
-    }
+    return analyzePassword(password)
   }, [password])
-
-  const getStrengthLabel = (score: number): PasswordAnalysis["strength"] => {
-    if (score < 30) return "Very Weak"
-    if (score < 50) return "Weak"
-    if (score < 70) return "Fair"
-    if (score < 85) return "Good"
-    if (score < 95) return "Strong"
-    return "Very Strong"
-  }
-
-  const getStrengthColor = (strength: string) => {
-    switch (strength) {
-      case "Very Weak":
-        return "bg-red-100 text-red-700 border-red-200"
-      case "Weak":
-        return "bg-orange-100 text-orange-700 border-orange-200"
-      case "Fair":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200"
-      case "Good":
-        return "bg-blue-100 text-blue-700 border-blue-200"
-      case "Strong":
-        return "bg-green-100 text-green-700 border-green-200"
-      case "Very Strong":
-        return "bg-emerald-100 text-emerald-800 border-emerald-200"
-      default:
-        return "bg-gray-100 text-gray-700"
-    }
-  }
-
-  const getProgressColor = (score: number) => {
-    if (score < 30) return "[&>div]:bg-red-500"
-    if (score < 50) return "[&>div]:bg-orange-500"
-    if (score < 70) return "[&>div]:bg-yellow-500"
-    if (score < 85) return "[&>div]:bg-blue-500"
-    return "[&>div]:bg-green-500"
-  }
-
-  const generateSuggestions = (
-    checks: PasswordAnalysis["checks"],
-    pwd: string,
-    hasWeakPattern: boolean
-  ): string[] => {
-    const suggestions = []
-
-    if (!checks.noCommon) {
-      suggestions.push("This matches a widely breached common password and can be cracked instantly — choose something completely unique")
-    }
-    if (hasWeakPattern) {
-      suggestions.push("Avoid keyboard walks, number sequences (like 1234), or repeated characters")
-    }
-    if (!checks.length) suggestions.push("Use at least 8 characters (12+ recommended)")
-    if (!checks.lowercase) suggestions.push("Add lowercase letters (a-z)")
-    if (!checks.uppercase) suggestions.push("Add uppercase letters (A-Z)")
-    if (!checks.numbers) suggestions.push("Include numbers (0-9)")
-    if (!checks.symbols) suggestions.push("Add special characters (!@#$%^&*)")
-
-    if (pwd.length < 12) suggestions.push("Consider using 12+ characters for better security")
-    if (suggestions.length === 0) suggestions.push("Excellent! Your password meets all security criteria")
-
-    return suggestions
-  }
-
-  const calculateCrackTime = (pwd: string, noCommon: boolean, hasWeakPattern: boolean): string => {
-    if (!noCommon) return "Instantly (common breached password)"
-
-    const length = pwd.length
-    const hasLower = /[a-z]/.test(pwd)
-    const hasUpper = /[A-Z]/.test(pwd)
-    const hasNumbers = /\d/.test(pwd)
-    const hasSymbols = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(pwd)
-
-    let charset = 0
-    if (hasLower) charset += 26
-    if (hasUpper) charset += 26
-    if (hasNumbers) charset += 10
-    if (hasSymbols) charset += 32
-
-    if (charset === 0 || length === 0) return "Instantly"
-
-    const effectiveLength = hasWeakPattern ? Math.max(1, Math.floor(length * 0.5)) : length
-    const combinations = Math.pow(charset, effectiveLength)
-    const guessesPerSecond = 1000000000 // 1 billion guesses per second
-
-    const seconds = combinations / (2 * guessesPerSecond) // Average case
-
-    if (seconds < 1) return "Instantly"
-    if (seconds < 60) return "Less than a minute"
-    if (seconds < 3600) return `${Math.round(seconds / 60)} minutes`
-    if (seconds < 86400) return `${Math.round(seconds / 3600)} hours`
-    if (seconds < 31536000) return `${Math.round(seconds / 86400)} days`
-    if (seconds < 31536000000) return `${Math.round(seconds / 31536000)} years`
-    return "Centuries"
-  }
 
   const CheckIcon = ({ passed }: { passed: boolean }) =>
     passed ? <CheckCircle className="h-4 w-4 text-green-600" /> : <XCircle className="h-4 w-4 text-red-600" />
@@ -262,6 +81,7 @@ export default function PasswordStrengthChecker() {
                     type="button"
                     variant="ghost"
                     size="sm"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                     className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                     onClick={() => setShowPassword(!showPassword)}
                   >

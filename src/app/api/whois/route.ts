@@ -130,10 +130,10 @@ export async function GET(request: NextRequest) {
 		}
 	}
 
-	const whoisKey = process.env.WHOISXMLAPI_KEY || "PASTE_YOUR_KEY_HERE";
+	const whoisKey = process.env.WHOISXMLAPI_KEY?.trim();
 
 	// 2. Try WHOISXMLAPI fallback when configured
-	if (whoisKey && whoisKey !== "PASTE_YOUR_KEY_HERE") {
+	if (whoisKey) {
 		try {
 			const xmlApiRes = await fetch(
 				`https://whois.whoisxmlapi.com/api/v1?apiKey=${encodeURIComponent(whoisKey)}&domainName=${encodeURIComponent(domain)}`,

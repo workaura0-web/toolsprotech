@@ -3,7 +3,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import CookiePreferenceControl from "@/components/cookie-preference-control";
 import { Cookie, Settings, Shield, Info } from "lucide-react";
 import {
-	SITE_ADDRESS,
 	SITE_EMAIL,
 	SITE_LAST_UPDATED,
 	SITE_NAME,
@@ -184,11 +183,12 @@ export default function CookiesPage() {
 									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Contact Email:</strong> {SITE_EMAIL}
-								</p>
-								<p>
-									<strong>Contact Address:</strong>{" "}
-									{SITE_ADDRESS}
+									<strong>Contact Email:</strong>{" "}
+									<a
+										href={`mailto:${SITE_EMAIL}`}
+										className='text-blue-600 underline hover:text-blue-800'>
+										{SITE_EMAIL}
+									</a>
 								</p>
 								<p>
 									<strong>Last Updated:</strong>{" "}

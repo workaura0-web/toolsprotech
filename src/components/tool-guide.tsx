@@ -26,7 +26,7 @@ const categoryLinks: Record<string, { slug: string; name: string }[]> = {
 		{ slug: "meta-tag-generator", name: "Meta Tag Generator" },
 		{ slug: "sitemap-generator", name: "Sitemap Generator" },
 		{ slug: "domain-age-checker", name: "Domain Age Checker" },
-		{ slug: "domain-authority-checker", name: "Domain Authority Checker" },
+		{ slug: "domain-ip-lookup", name: "Domain IP Lookup" },
 		{ slug: "keyword-density-checker", name: "Keyword Density Checker" },
 	],
 	Calculator: [
@@ -42,7 +42,7 @@ const categoryLinks: Record<string, { slug: string; name: string }[]> = {
 		{ slug: "case-converter", name: "Case Converter" },
 		{ slug: "text-diff-checker", name: "Text Diff Checker" },
 		{ slug: "article-rewriter", name: "Article Rewriter" },
-		{ slug: "plagiarism-checker", name: "Plagiarism & Originality Checker" },
+		{ slug: "text-originality-analyzer", name: "Text Originality Analyzer" },
 		{ slug: "typing-test", name: "Typing Test" },
 	],
 	Image: [

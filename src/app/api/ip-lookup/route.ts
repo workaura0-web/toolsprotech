@@ -41,27 +41,25 @@ export async function GET(request: NextRequest) {
 	} else if (isValidDomain(target)) {
 		isDomain = true;
 		try {
-			// Resolve domain using node dns
-			const addresses = await dns.resolve4(target);
-			if (!addresses || addresses.length === 0) {
-				return NextResponse.json(
-					{ error: "Domain does not have an active A record" },
-					{ status: 404 }
-				);
-			}
-			// SSRF protection: ensure resolved IP is public
-			for (const addr of addresses) {
-				if (isPrivateIPv4(addr) || isPrivateIPv6(addr)) {
-					return NextResponse.json(
-						{ error: "Domain resolves to a restricted or private internal address" },
-						{ status: 403 }
-					);
+			// Resolve domain A records with real DNS TTL values
+			const records = await dns.resolve4(target, { ttl: true });
+			if (records && records.length > 0) {
+				for (const rec of records) {
+					if (isPrivateIPv4(rec.address) || isPrivateIPv6(rec.address)) {
+						return NextResponse.json(
+							{ error: "Domain resolves to a restricted or private internal address" },
+							{ status: 403 }
+						);
+					}
+					dnsRecords.push({ type: 1, data: rec.address, ttl: rec.ttl });
 				}
-				dnsRecords.push({ type: 1, data: addr, ttl: 300 });
+				resolvedIp = records[0].address;
 			}
-			resolvedIp = addresses[0];
-		} catch (dnsErr) {
-			// Try DNS over HTTPS fallback
+		} catch {
+			// Fallback to DNS over HTTPS below
+		}
+
+		if (!resolvedIp) {
 			try {
 				const dohRes = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(target)}&type=A`, {
 					signal: AbortSignal.timeout(4000),
@@ -84,15 +82,15 @@ export async function GET(request: NextRequest) {
 					}
 				}
 			} catch {
-				// Ignore
+				// Ignore fallback network error
 			}
+		}
 
-			if (!resolvedIp) {
-				return NextResponse.json(
-					{ error: "Unable to resolve host name. Verify spelling and DNS status." },
-					{ status: 404 }
-				);
-			}
+		if (!resolvedIp) {
+			return NextResponse.json(
+				{ error: "IP unavailable — unable to resolve an active public A record for this host." },
+				{ status: 404 }
+			);
 		}
 	} else {
 		return NextResponse.json(
@@ -101,7 +99,7 @@ export async function GET(request: NextRequest) {
 		);
 	}
 
-	const ipApiKey = process.env.IPAPI_KEY || "PASTE_YOUR_KEY_HERE";
+	const ipApiKey = process.env.IPAPI_KEY?.trim();
 
 	interface GeoRecord {
 		country: string;
@@ -120,7 +118,7 @@ export async function GET(request: NextRequest) {
 		`https://ipapi.co/${resolvedIp}/json/`,
 	];
 
-	if (ipApiKey && ipApiKey !== "PASTE_YOUR_KEY_HERE") {
+	if (ipApiKey) {
 		providers.push(`https://api.ipapi.com/${resolvedIp}?access_key=${encodeURIComponent(ipApiKey)}`);
 	}
 

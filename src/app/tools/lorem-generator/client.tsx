@@ -21,6 +21,32 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Type, Copy, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { copyTextToClipboard } from "@/lib/clipboard";
+
+const CLASSIC_LOREM_OPENING =
+	"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+
+const CLASSIC_LOREM_WORDS = [
+	"Lorem",
+	"ipsum",
+	"dolor",
+	"sit",
+	"amet,",
+	"consectetur",
+	"adipiscing",
+	"elit,",
+	"sed",
+	"do",
+	"eiusmod",
+	"tempor",
+	"incididunt",
+	"ut",
+	"labore",
+	"et",
+	"dolore",
+	"magna",
+	"aliqua.",
+];
 
 export default function LoremGenerator() {
 	const [count, setCount] = useState("5");
@@ -163,49 +189,55 @@ export default function LoremGenerator() {
 	};
 
 	const generateText = () => {
-		const numCount = Number.parseInt(count);
-		let result = [];
+		const rawCount = Number.parseInt(count, 10);
+		const numCount = Math.min(100, Math.max(1, Number.isNaN(rawCount) ? 1 : rawCount));
+		let result: string[] = [];
 
 		if (type === "words") {
-			const words = [];
+			const words: string[] = [];
 			for (let i = 0; i < numCount; i++) {
-				words.push(
-					loremWords[Math.floor(Math.random() * loremWords.length)]
-				);
-			}
-			if (startWithLorem && numCount > 0) {
-				words[0] = "Lorem";
-				if (numCount > 1) words[1] = "ipsum";
+				if (startWithLorem && i < CLASSIC_LOREM_WORDS.length) {
+					words.push(CLASSIC_LOREM_WORDS[i]);
+				} else {
+					words.push(
+						loremWords[Math.floor(Math.random() * loremWords.length)]
+					);
+				}
 			}
 			result = [words.join(" ")];
 		} else if (type === "sentences") {
 			for (let i = 0; i < numCount; i++) {
-				let sentence = generateSentence();
 				if (i === 0 && startWithLorem) {
-					sentence =
-						"Lorem ipsum " +
-						sentence.substring(sentence.indexOf(" ") + 1);
+					result.push(CLASSIC_LOREM_OPENING);
+				} else {
+					result.push(generateSentence());
 				}
-				result.push(sentence);
 			}
 		} else if (type === "paragraphs") {
 			for (let i = 0; i < numCount; i++) {
-				let paragraph = generateParagraph();
 				if (i === 0 && startWithLorem) {
-					paragraph =
-						"Lorem ipsum " +
-						paragraph.substring(paragraph.indexOf(" ") + 1);
+					const extraSentencesCount = Math.floor(Math.random() * 3) + 2;
+					const extraSentences: string[] = [];
+					for (let s = 0; s < extraSentencesCount; s++) {
+						extraSentences.push(generateSentence());
+					}
+					result.push([CLASSIC_LOREM_OPENING, ...extraSentences].join(" "));
+				} else {
+					result.push(generateParagraph());
 				}
-				result.push(paragraph);
 			}
 		}
 
 		setGeneratedText(result.join(type === "paragraphs" ? "\n\n" : " "));
 	};
 
-	const copyToClipboard = () => {
-		navigator.clipboard.writeText(generatedText);
-		toast.success("Lorem ipsum text copied to clipboard");
+	const copyToClipboard = async () => {
+		const copied = await copyTextToClipboard(generatedText);
+		if (copied) {
+			toast.success("Lorem ipsum text copied to clipboard");
+		} else {
+			toast.error("Failed to copy text");
+		}
 	};
 
 	return (
@@ -235,8 +267,9 @@ export default function LoremGenerator() {
 						<CardContent className='space-y-6'>
 							<div className='grid grid-cols-2 gap-4'>
 								<div className='space-y-2'>
-									<Label>Count</Label>
+									<Label htmlFor='lorem-count'>Count</Label>
 									<Input
+										id='lorem-count'
 										type='number'
 										min='1'
 										max='100'
@@ -247,11 +280,11 @@ export default function LoremGenerator() {
 									/>
 								</div>
 								<div className='space-y-2'>
-									<Label>Type</Label>
+									<Label htmlFor='lorem-type'>Type</Label>
 									<Select
 										value={type}
 										onValueChange={setType}>
-										<SelectTrigger>
+										<SelectTrigger id='lorem-type'>
 											<SelectValue />
 										</SelectTrigger>
 										<SelectContent>
@@ -285,6 +318,7 @@ export default function LoremGenerator() {
 							</div>
 
 							<Button
+								type='button'
 								onClick={generateText}
 								className='w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700'
 								size='lg'>
@@ -326,6 +360,7 @@ export default function LoremGenerator() {
 
 							<div className='flex gap-2'>
 								<Button
+									type='button'
 									onClick={copyToClipboard}
 									disabled={!generatedText}
 									className='flex-1 bg-transparent'
@@ -334,6 +369,7 @@ export default function LoremGenerator() {
 									Copy Text
 								</Button>
 								<Button
+									type='button'
 									onClick={generateText}
 									disabled={!count}
 									className='flex-1'>

@@ -2,9 +2,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Shield, Eye, Lock, Database } from "lucide-react";
 import {
-	SITE_ADDRESS,
 	SITE_EMAIL,
-	SITE_GOVERNING_LAW,
 	SITE_LAST_UPDATED,
 	SITE_NAME,
 	SITE_OWNER,
@@ -47,12 +45,11 @@ export default function PrivacyPage() {
 								password generators, QR code generators, image
 								tools, and PDF utilities execute inside your
 								browser. Server-dependent utilities—including
-								Domain Age Checker, Domain IP Lookup, Domain
-								Authority Checker, Page Authority Checker,
-								WordPress Detector, My IP Address, Currency
-								Converter, and Article Rewriter—send the
-								submitted query to a {SITE_NAME} API route so it
-								can fetch or return a result.
+								Domain Age Checker, Domain IP Lookup, WordPress
+								Detector, My IP Address, Currency Converter, and
+								Article Rewriter—send the submitted query to a{" "}
+								{SITE_NAME} API route so it can fetch or return
+								a result.
 							</p>
 							<ul className='text-gray-600 space-y-2'>
 								<li>
@@ -62,14 +59,19 @@ export default function PrivacyPage() {
 									sent to the corresponding API route and,
 									where applicable, forwarded to third-party
 									lookup providers (such as RDAP/WHOIS,
-									OpenPageRank, IP/ASN APIs, or reference
-									exchange-rate feeds).
+									IP/ASN APIs, or reference exchange-rate
+									feeds).
 								</li>
 								<li>
 									<strong>Contact inquiries:</strong> If you
-									email us directly at {SITE_EMAIL}, we
-									process only the details you send so we can
-									reply to your message.
+									email us directly at{" "}
+									<a
+										href={`mailto:${SITE_EMAIL}`}
+										className='text-blue-600 underline hover:text-blue-800'>
+										{SITE_EMAIL}
+									</a>
+									, we process only the details you send so we
+									can reply to your message.
 								</li>
 							</ul>
 							<p className='text-gray-600 mt-4'>
@@ -209,8 +211,13 @@ export default function PrivacyPage() {
 										storage in your browser settings
 									</li>
 									<li>
-										• Contact {SITE_EMAIL} with privacy or
-										data deletion questions
+										• Contact{" "}
+										<a
+											href={`mailto:${SITE_EMAIL}`}
+											className='underline text-blue-600 hover:text-blue-800'>
+											{SITE_EMAIL}
+										</a>{" "}
+										with privacy or data deletion questions
 									</li>
 								</ul>
 							</CardContent>
@@ -234,15 +241,12 @@ export default function PrivacyPage() {
 									{SITE_OWNER}
 								</p>
 								<p>
-									<strong>Contact Email:</strong> {SITE_EMAIL}
-								</p>
-								<p>
-									<strong>Contact Address:</strong>{" "}
-									{SITE_ADDRESS}
-								</p>
-								<p>
-									<strong>Governing Law:</strong>{" "}
-									{SITE_GOVERNING_LAW}
+									<strong>Contact Email:</strong>{" "}
+									<a
+										href={`mailto:${SITE_EMAIL}`}
+										className='text-blue-600 underline hover:text-blue-800'>
+										{SITE_EMAIL}
+									</a>
 								</p>
 								<p>
 									<strong>Last Updated:</strong>{" "}

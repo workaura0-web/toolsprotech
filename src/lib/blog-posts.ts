@@ -37,7 +37,7 @@ const rawBlogPosts: RawBlogPost[] = [
     description:
       "A practical workflow showing how bloggers can use free technical, on-page, and server diagnostic utilities to audit metadata, crawl rules, and site structure without paid suites.",
     category: "SEO",
-    publishedAt: "December 2, 2026",
+    publishedAt: "February 18, 2026",
     content: [
       {
         heading: "Why lightweight technical checks solve half of small-blog indexing issues",
@@ -67,8 +67,8 @@ const rawBlogPosts: RawBlogPost[] = [
         heading: "Step 3: Audit domain history, hosting IP resolution, and CMS footprints",
         text: [
           "Bloggers frequently overlook domain and hosting checks until traffic drops or an outreach partner asks about site history. If you buy an existing domain at auction or troubleshoot slow regional load times, three quick checks pay off immediately. First, run the Domain Age Checker to query public RDAP/WHOIS creation, update, and expiration timestamps; an unusually recent registration reset or imminent expiry date is worth catching before building backlinks around a domain.",
-          "Second, run Domain IP Lookup to verify that your hostname resolves to your active host's public IPv4 or IPv6 address and expected ASN rather than lingering on an old host after DNS changes. Third, if you evaluate competitor sites or confirm your own WordPress hardening, the WordPress Theme & Plugin Detector inspects public HTML for /wp-content/themes/ and /wp-content/plugins/ paths as well as exposed generator headers.",
-          "When you want a transparent link-graph sanity check without vendor paywalls, the Domain Authority Checker and Page Authority Checker query OpenPageRank (on a 0–10 logarithmic scale) alongside URL path-depth checks. Remember that clean, shallow URL paths such as /guides/seo-checklist are easier for readers to parse and share than multi-parameter query strings. Pair these checks with the URL Safety Checker before linking out to unfamiliar sponsor or guest domains so you never pass visitors through suspicious redirect hops.",
+          "Second, run Domain IP Lookup to verify that your hostname resolves to your active host's public IPv4 address, TTL, and expected ASN rather than lingering on an old host after DNS changes. Third, if you evaluate competitor sites or confirm your own WordPress hardening, the WordPress Theme & Plugin Detector inspects public HTML for /wp-content/themes/ and /wp-content/plugins/ paths as well as exposed generator headers.",
+          "Remember too that clean, shallow URL paths such as /guides/seo-checklist are easier for readers to parse and share than multi-parameter query strings. Pair these checks with the URL Safety Checker before linking out to unfamiliar sponsor or guest domains so you never pass visitors through suspicious redirect hops.",
         ],
       },
       {
@@ -81,52 +81,60 @@ const rawBlogPosts: RawBlogPost[] = [
     ],
   },
   {
-    slug: "how-to-check-domain-authority",
-    title: "How to Check Domain Authority & Domain Quality (Complete 2026 Guide)",
+    slug: "how-to-audit-domain-quality-and-dns",
+    title: "How to Audit Domain Quality, DNS Records, and Hosting Health (Complete 2026 Guide)",
     description:
-      "Understand how OpenPageRank, WHOIS domain age, DNS hosting checks, and URL structure work together to evaluate website quality without relying on inflated vanity metrics.",
+      "Understand how WHOIS domain age, DNS IP hosting checks, CMS footprint audits, and clean URL structure work together to evaluate website quality without chasing vendor vanity scores.",
     category: "SEO",
-    publishedAt: "December 2, 2026",
+    publishedAt: "April 6, 2026",
     content: [
       {
-        heading: "What 'Domain Authority' actually measures—and what it does not",
+        heading: "Why domain health starts with technical fundamentals rather than vendor vanity numbers",
         text: [
-          "Website owners talk constantly about Domain Authority (DA), Domain Rating (DR), and PageRank, yet search beginners often assume Google itself stores one universal DA score inside its ranking algorithm. In reality, 'DA' is a proprietary score invented by Moz, 'DR' belongs to Ahrefs, and Google retired public toolbar PageRank years ago while confirming it evaluates thousands of internal relevance, quality, and link signals at query and domain levels.",
-          "Still, measuring relative link citation strength remains genuinely useful when comparing competing domains, vetting potential guest-post partners, or inspecting an expired domain before buying it. OpenPageRank fills this gap openly: built on Common Crawl web graph data, it scores domains on a logarithmic 0 to 10 scale alongside a global web rank position so anyone can inspect relative citation reach transparently.",
-          "Understanding what an authority score actually represents keeps you from making costly mistakes. A high domain score does not guarantee an individual article will rank for a competitive query if its body copy fails to answer search intent, just as a modest score on a niche site will not stop a deeply researched tutorial from ranking when larger publishers only cover the subject superficially.",
+          "Website owners frequently chase third-party shorthand scores labeled DA or DR, assuming search engines rely on one single vendor index number when deciding which sites rank. In reality, those commercial scores are proprietary link estimates built by private tool companies, whereas search engines evaluate crawlability, hosting reliability, HTTPS configuration, historical stability, original content depth, and genuine topical citations together.",
+          "Measuring real technical signals directly gives you much clearer answers when evaluating an expired domain before purchase, troubleshooting indexing stalls after a site migration, or vetting another publication before recommending its resources. Checking registration history, authoritative DNS resolution, exposed CMS headers, and URL hygiene reveals concrete operational facts rather than black-box guesses.",
+          "Even an aged domain with thousands of old backlinks will struggle to earn reader trust or ad network approval if its DNS points to unstable infrastructure, its SSL redirects loop, or its templates repeat thin boilerplate across dozens of routes. Auditing technical foundations first ensures your editorial work sits on dependable ground.",
         ],
       },
       {
-        heading: "Reading OpenPageRank scores on a logarithmic scale",
+        heading: "Step 1: Verify registration continuity in Domain Age Checker",
         text: [
-          "Because OpenPageRank uses a logarithmic curve rather than a straight linear percentage, moving from 0 to 2 requires far fewer referring websites than moving from 5 to 7. A small personal blog or newly launched local business domain commonly sits between 1 and 3 while still ranking well for specific low-competition searches. Established regional news outlets and widely cited reference sites often fall between 4 and 6, while massive global platforms such as Wikipedia or major developer documentation hubs approach 8 to 10.",
-          "When you enter a root hostname into the Domain Authority Checker on ToolsProTech, the server sends the query to OpenPageRank (when the host's OPENPAGERANK_API_KEY is active) and reports the decimal score, integer score, and Global Web Rank directly. No fallback scores are fabricated if a domain is newly registered and returns unranked—seeing an honest 'Unranked' or low-citation notice tells you immediately that the site has minimal open-web link equity so far.",
-          "Avoid comparing one vendor's 0–100 scale directly against OpenPageRank's 0–10 scale as if multiplying by ten makes them equivalent. Each crawler indexes a different snapshot of the web graph and weighs internal links, nofollow attributes, and spam filtering differently. Keep your comparisons apples-to-apples using the same metric across every candidate domain in your spreadsheet.",
+          "Every legitimate domain leaves an auditable trail inside public Registration Data Access Protocol (RDAP) and WHOIS registries. Opening the Domain Age Checker queries those registry feeds to inspect the original Registration Date, Last Changed timestamp, Expiration Date, registrar name, and status codes.",
+          "Look closely at continuity rather than raw age alone. If a seller advertises a domain as an established decade-old blog, yet RDAP reports a Registration Date from three weeks ago, the previous registration expired past its redemption period, dropped back into the public pool, and restarted with a clean registration event. Also watch upcoming Expiration Date timestamps and status flags: active domains maintained by attentive operators typically show clientTransferProhibited locks and renewals well ahead of expiry.",
+          "Keep in mind that certain country-code top-level registries redact creation timestamps or omit open RDAP endpoints under regional privacy frameworks. Seeing an honest unavailable notice tells you the registry withholds that field rather than guessing or fabricating history.",
         ],
       },
       {
-        heading: "Combining authority scores with URL structure and page checks",
+        heading: "Step 2: Trace live DNS resolution and hosting ASNs with Domain IP Lookup",
         text: [
-          "A strong root domain does not automatically make every deep URL strong. Orphaned pages buried five folders deep with messy query strings rarely earn internal links or external bookmarks. Using the Page Authority Checker, you can inspect a specific webpage URL to verify HTTPS usage, path depth, and slug readability while viewing the parent domain's OpenPageRank score in one view.",
-          "While auditing individual URLs, ask four practical questions: Does the slug communicate the topic in two to five clean words? Does the page serve directly over HTTPS without redirect chains? Is it linked clearly from your main navigation or related guides rather than hidden four clicks deep? And does the page itself contain substantial original explanations rather than boilerplate summaries? Technical cleanliness often unlocks faster indexing gains for newer domains than chasing raw link numbers alone.",
+          "Once registration history checks out, verify where the domain actually lives on the network. Running the hostname through Domain IP Lookup performs live DNS A-record resolution, returning the public IPv4 address, Time-To-Live (TTL), Autonomous System Number (ASN), hosting organization, and approximate server region.",
+          "Interpreting the returned IP properly avoids common confusion during server migrations. If you expect a standalone VPS IP yet Domain IP Lookup resolves to a Cloudflare or reverse-proxy CDN edge address (as domains like example.com do), traffic is routing through an edge proxy sitting in front of your origin host. Conversely, querying an unproxied authoritative domain such as iana.org resolves directly to its assigned IPv4 block (192.0.43.8) along with the registry's live DNS TTL.",
+          "Monitoring TTL values before switching web hosts saves hours of downtime. Lowering DNS record TTLs to 300 seconds a day prior to migrating servers ensures resolvers drop stale cached IP addresses quickly once cutover occurs, preventing split traffic between old and new databases.",
+        ],
+      },
+      {
+        heading: "Step 3: Inspect CMS footprints, clean URL structure, and link safety",
+        text: [
+          "Technical domain quality also shows up in how cleanly a site exposes its stack and organizes individual pages. Running a homepage through the WordPress Theme & Plugin Detector inspects public HTML for /wp-content/themes/, /wp-content/plugins/, exposed generator tags, and HTTP Server headers. For your own WordPress properties, seeing an unmasked version string or long list of unbundled plugin asset directories reminds you to tidy headers, trim unused plugins, and verify security updates.",
+          "Next, check URL readability across representative article and category pages. Clean, shallow URLs such as /guides/dns-checklist served directly over HTTPS without trailing query parameters communicate topic focus clearly to both visitors and crawlers, whereas multi-parameter URLs or orphaned pages buried four folders deep struggle to accumulate bookmarks.",
+          "Before citing external tools, sponsor sites, or unfamiliar references inside your articles, paste suspicious destination links into the URL Safety Checker to inspect plain-text hostnames, misleading lookalike domains, raw IP destinations, and excessive query obfuscation safely without opening untrusted pages directly in your browser.",
         ],
       },
       {
         heading: "Four red flags to check before trusting or buying any domain",
         text: [
-          "Authority numbers alone never tell the whole story because link scores can be distorted temporarily by automated link blasts or recently dropped domains. Before acquiring an aged domain or partnering with another publisher, run these four sanity checks together:",
-          "1. Registration continuity in Domain Age Checker: Query RDAP/WHOIS records to inspect Registration Date and Expiration Date. If a seller pitches a domain as an established ten-year publication yet its current registration date shows last month, it likely expired, dropped, and restarted cleanly—or changed hands repeatedly.",
-          "2. DNS & hosting footprint in Domain IP Lookup: Verify which IP address and Autonomous System Number (ASN) host the domain. Sites pointing to misconfigured nameservers, parked placeholder pages, or unstable hosts indicate neglect, whereas clean resolution to active cloud or CDN infrastructure points to an actively maintained property.",
-          "3. Content depth and editorial transparency: Open the actual website in a browser. Look for a named owner or organization on the About page, honest original guides rather than thin spun posts, clear Contact details, and consistent Privacy and Terms pages. Even a domain with strong link numbers will struggle with advertisers or search trust if its on-site policies contradict each other.",
-          "4. Topic relevance over raw score: A focused engineering journal scoring 3.2 with engaged developer readers is far more valuable for relevance and referral traffic than an unmoderated link directory scoring 5.5 filled with unrelated off-topic posts.",
+          "Running registry, DNS, and editorial checks side by side helps catch problems early before you invest time or money into a domain:",
+          "1. Recently reset creation dates on pitched 'aged' domains: Always cross-check a seller's history claims against live RDAP Registration Date events in Domain Age Checker.",
+          "2. Unstable hosting, parked pages, or lingering staging DNS: Domains resolving to expired hosters, missing A records, or unconfigured default web-server welcome screens signal neglected infrastructure.",
+          "3. Thin template duplication and missing site identity: Open the website directly and inspect its About, Contact, Privacy Policy, and Terms of Service pages. Look for a named operator or business entity, working contact details, consistent legal policies, and substantial original guides rather than repeated boilerplate copy across dozens of URLs.",
+          "4. Mismatched past topics: A niche technical publication built cleanly on one coherent subject earns steadier reader referrals than a domain repurposed repeatedly across unrelated niches.",
         ],
       },
       {
-        heading: "Practical steps to build genuine domain quality over time",
+        heading: "Practical steps to build durable domain quality over time",
         text: [
-          "Sustainable domain authority grows as a byproduct of publishing reference material people actively cite. Focus first on eliminating technical friction: submit an accurate XML sitemap, verify clean robots.txt rules, keep internal linking consistent between guides and interactive pages, and optimize page speed by shrinking bloated images.",
-          "Next, build original resources—worked calculations, transparent methodology notes, troubleshooting checklists, and clear visual explanations—that bloggers, educators, and developers naturally bookmark and link to when explaining a concept. Checking OpenPageRank quarterly alongside Google Search Console impressions gives you a grounded picture of steady long-term progress without obsessing over daily score noise.",
-          "For example, if your site tracks a quarterly audit of fifty pages, documenting what changed between Q1 and Q2—broken redirect chains fixed, orphaned guides linked from category hubs, and thin pages expanded with real data—produces stronger organic referrals than exchanging low-effort directory links. Over time, clean crawlability and genuinely citable guides compound steadily into measurable domain strength.",
+          "Long-term domain strength grows naturally when technical cleanliness supports genuinely useful content. Start by verifying that your root robots.txt (built with the Robots.txt Generator) leaves public guides crawlable and links directly to a clean XML sitemap (built or audited with the XML Sitemap Generator) containing only live HTTP 200 canonical URLs with accurate lastmod dates.",
+          "Pair crawl hygiene with disciplined page optimization: craft distinct titles and descriptions in the Meta Tag Generator, resize and convert heavy visuals using Image Resizer and PNG to WebP Converter so Core Web Vitals stay fast on mobile networks, and track what improves each quarter—broken links repaired, orphaned articles linked cleanly from category hubs, and outdated tutorials refreshed with verified numbers. Consistent craftsmanship across infrastructure and content compounds steadily into lasting search and advertiser trust.",
         ],
       },
     ],
@@ -137,7 +145,7 @@ const rawBlogPosts: RawBlogPost[] = [
     description:
       "Learn how to interpret 1-word, 2-word, and 3-word n-gram density, filter stop words properly, and balance natural readability with on-page relevance.",
     category: "SEO",
-    publishedAt: "December 2, 2026",
+    publishedAt: "May 22, 2026",
     content: [
       {
         heading: "Why keyword density changed from a target quota to a warning gauge",
@@ -169,7 +177,7 @@ const rawBlogPosts: RawBlogPost[] = [
       {
         heading: "Pairing density checks with lexical diversity and word count",
         text: [
-          "Keyword balance improves even faster when paired with two companion checks. First, open the Plagiarism & Originality Checker and paste your draft into the Originality & Repetition tab to inspect Type-Token Ratio (TTR) and repeated 3-word sequences or duplicate sentences. A low TTR combined with repeated 3-word phrases highlights repetitive filler that slows readers down.",
+          "Keyword balance improves even faster when paired with two companion checks. First, open the Text Originality Analyzer and paste your draft into the Originality & Repetition tab to inspect Type-Token Ratio (TTR) and repeated 3-word sequences or duplicate sentences. A low TTR combined with repeated 3-word phrases highlights repetitive filler that slows readers down.",
           "Second, review overall pacing in the Word & Character Counter. If your introduction takes 200 words to mention what the guide covers, trim throat-clearing sentences and lead with the concrete problem. Finally, check headings and meta tags separately using the Meta Tag Generator so your page title, H1, and first paragraph align naturally without duplicating identical phrasing word-for-word.",
           "If you compare a revised draft against an earlier outline, open the Text Diff Checker in Side-by-Side mode so you can verify your edits removed clumsy repetition without deleting crucial factual qualifiers or worked numbers.",
         ],
@@ -191,7 +199,7 @@ const rawBlogPosts: RawBlogPost[] = [
     description:
       "Practical image optimization workflow covering pixel sizing, JPEG vs PNG vs WebP trade-offs, transparency handling, and reducing Largest Contentful Paint.",
     category: "SEO",
-    publishedAt: "December 2, 2026",
+    publishedAt: "July 14, 2026",
     content: [
       {
         heading: "Why unoptimized images remain the #1 bloat culprit on content sites",
@@ -244,7 +252,7 @@ const rawBlogPosts: RawBlogPost[] = [
     description:
       "A practical student toolkit guide covering assignment word limits, GPA credit weighting, loan planning, PDF merging/splitting, and ethical writing checks.",
     category: "Productivity",
-    publishedAt: "December 2, 2026",
+    publishedAt: "September 9, 2026",
     content: [
       {
         heading: "Cutting friction across weekly coursework without paid subscriptions",
@@ -258,7 +266,7 @@ const rawBlogPosts: RawBlogPost[] = [
         text: [
           "When drafting essays, lab reports, or scholarship statements, start with the Word & Character Counter to monitor exact word counts, characters without spaces, and estimated speaking duration for class presentations. If a syllabus caps abstracts at 250 words or discussion posts at 1,500 characters, watching live counts prevents last-minute frantic trimming minutes before submission.",
           "Before turning in a revised draft, compare it against your earlier version in the Text Diff Checker using Side-by-Side or Unified view so you can verify you addressed every instructor comment without accidentally deleting citations or tables. Clean formatting slips easily when copying notes between Google Docs and PDFs: tools like Case Converter and Remove Extra Spaces standardize capitalization and strip stray double spaces or ragged line breaks in seconds.",
-          "You can also inspect sentence variety in the Plagiarism & Originality Checker: the Originality & Repetition tab reports Type-Token Ratio (TTR) and duplicated phrases locally in your browser, while Two-Document Comparison flags exact 4-word overlaps against your own reading notes so you never accidentally paste unquoted source wording. Remember one crucial academic integrity rule: automated tools like the Article Rewriter can help explore alternative phrasing on your own rough sentences, yet never substitute paraphrasing tools for proper quotation marks and citations when referencing another author's ideas or data.",
+          "You can also inspect sentence variety in the Text Originality Analyzer: the Originality & Repetition tab reports Type-Token Ratio (TTR) and duplicated phrases locally in your browser, while Two-Document Comparison flags exact 4-word overlaps against your own reading notes so you never accidentally paste unquoted source wording. Remember one crucial academic integrity rule: automated tools like the Article Rewriter can help explore alternative phrasing on your own rough sentences, yet never substitute paraphrasing tools for proper quotation marks and citations when referencing another author's ideas or data.",
         ],
       },
       {
@@ -285,6 +293,7 @@ const rawBlogPosts: RawBlogPost[] = [
           "Developers and computer-science students working on API assignments or web projects can also handle quick encoding and formatting tasks directly inside browser memory: validate REST payloads with the JSON Formatter & Validator, test regular expressions or URL parameters with the Base64 Encoder/Decoder and URL Encoder/Decoder, generate placeholder test fixtures with the UUID Generator, and preview typography spacing with Lorem Ipsum Generator before plugging in real copy.",
           "Similarly, before clicking unfamiliar links shared in large class chats or unexpected financial-aid emails, paste the link into the URL Safety Checker to inspect suspicious raw IP hosts, long obfuscated subdomains, or misleading domain structures safely in plain text before opening anything in a live browser tab.",
           "For group presentations and mobile handouts, you can also generate clean scannable study links with the QR Code Generator—exporting crisp PNG cards you can drop straight onto slides or printed syllabus sheets so classmates reach shared study notes immediately without mistyping long URLs. Pairing that with Case Converter and Word Counter checks ensures slides look clean and concise.",
+          "Before submitting any final project, take two minutes to double-check merged PDF page order, verify converted unit calculations, and confirm every quoted sentence has a proper reference entry.",
           "Combining disciplined writing workflows, credit-accurate GPA planning, clean local PDF packet assembly, and basic credential hygiene saves hours every semester while avoiding risky third-party file uploads.",
         ],
       },
@@ -296,13 +305,13 @@ const rawBlogPosts: RawBlogPost[] = [
     description:
       "A realistic, non-mythologized checklist covering thin-content risks, honest legal policies, author attribution, working tools, and editorial depth before applying to AdSense.",
     category: "Adsense",
-    publishedAt: "December 2, 2026",
+    publishedAt: "November 18, 2026",
     content: [
       {
         heading: "Why Google rejects thin utility and blog sites—and what reviewers look for",
         text: [
           "Site owners building free tool directories or niche blogs often focus heavily on pasting an ad verification snippet and waiting for a traffic spike, only to receive repeated AdSense rejections citing 'Low value content' or instructing them to put more effort into original site content. Those rejections rarely come down to a missing HTML tag. Reviewers—both automated quality classifiers and human evaluators—look at whether pages deliver original, trustworthy, complete value beyond bare input widgets or rewritten 150-word filler.",
-          "Before reapplying, audit your website from the perspective of a skeptical first-time visitor who knows nothing about you. Every broken button, contradictory policy sentence, or identical template paragraph repeated across fifty pages signals low editorial care and makes approval unlikely regardless of short-term traffic volume.",
+          "Before reapplying, audit your website from the perspective of a skeptical first-time visitor who knows nothing about you. Every broken button, contradictory policy sentence, or identical template paragraph repeated across dozens of pages signals low editorial care and makes approval unlikely regardless of short-term traffic volume.",
           "Treating AdSense preparation as a thorough site-quality sprint rather than a quick meta-tag tweak protects your domain long term: improvements that satisfy quality reviewers also improve search indexing, reader retention, and user confidence.",
         ],
       },
@@ -316,7 +325,7 @@ const rawBlogPosts: RawBlogPost[] = [
       {
         heading: "2. Replace shared boilerplate with unique, verifiable per-page content",
         text: [
-          "Copying the same three generic filler paragraphs across fifty tool pages creates obvious template duplication. Instead, give every page substantial, unique, topic-specific substance tailored directly to that utility:",
+          "Copying the same three generic filler paragraphs across dozens of tool pages creates obvious template duplication. Instead, give every page substantial, unique, topic-specific substance tailored directly to that utility:",
           "First, write a clear plain-language explanation describing what that specific tool's inputs and buttons compute. Second, provide step-by-step usage instructions naming the exact controls visitors see on screen. Third, include at least one concrete worked example whose inputs and arithmetic match the tool's real formula accurately—verified with a quick calculation check before shipping. Fourth, display a clearly labelled static interface preview so visitors understand the layout immediately, along with three or more tool-specific FAQs visible directly in the HTML rather than hidden inside collapsed elements.",
           "The same editorial discipline governs your blog. Five or six thorough, deeply practical guides exceeding 1,000 words each—complete with realistic workflows, edge-case warnings, accurately computed read times, and exact calendar dates—serve readers and reviewers dramatically better than a dozen 180-word stubs carrying exaggerated read-time badges. If thin overlapping stubs sit in your archive, consolidate or remove them cleanly and update your XML sitemap so Search Console never indexes dead links.",
         ],
@@ -324,16 +333,17 @@ const rawBlogPosts: RawBlogPost[] = [
       {
         heading: "3. Eliminate exaggerated claims and unverified social proof",
         text: [
-          "Reviewers spot fabricated credibility immediately. Audit every headline, About blurb, FAQ, structured data block, and meta description for unsupported claims. Remove vague audience boasts if you cannot document them, avoid blanket privacy promises on pages that forward domain or currency queries to server API routes, state exact real counts (such as 50 tools across 7 categories rather than fuzzy plus signs or inflated totals), and describe every utility strictly as what its code actually performs.",
-          "Be especially careful on About and Contact pages. Replace invented company personas, fictional engineering teams, personal free webmail addresses, personal phone numbers, or simulated contact forms claiming a guaranteed 24-hour team reply when no mail backend exists. Stating clearly who operates the site, how tools run, when the site launched, and when content was last updated gives reviewers concrete trust signals without pretending to be larger than reality.",
+          "Reviewers spot fabricated credibility immediately. Audit every headline, About blurb, FAQ, structured data block, and meta description for unsupported claims. Remove vague audience boasts if you cannot document them, avoid blanket privacy promises on pages that forward domain or currency queries to server API routes, state exact real counts (such as 48 tools across 7 categories rather than fuzzy plus signs or inflated totals), and describe every utility strictly as what its code actually performs.",
+          "Be especially careful on About and Contact pages. Replace invented company personas, fictional engineering teams, unreachable mailboxes, or simulated contact forms claiming a guaranteed 24-hour team reply when no mail backend exists. Stating clearly who operates the site, how tools run, when the site launched, and when content was last updated gives reviewers concrete trust signals without pretending to be larger than reality.",
         ],
       },
       {
         heading: "4. Align Terms, Privacy Policy, Cookie Policy, and Cookie Banner completely",
         text: [
-          "Policy contradictions frequently derail applications even when interactive pages work smoothly. Read your legal documents line by line for four consistency checks: confirm Terms of Service does not permit commercial use in one sentence and forbid it three lines later; ensure Privacy Policy and Cookie Policy state honestly whether ads are currently displayed on the site (and promise updates before ads go live if disabled now); verify your cookie notice banner and Cookie Policy agree on whether visitors can accept, decline, or reset preferences; and publish clear operator identity, contact email, physical or mailing address placeholder, governing law, and exact update calendar dates.",
+          "Policy contradictions frequently derail applications even when interactive pages work smoothly. Read your legal documents line by line for four consistency checks: confirm Terms of Service does not permit commercial use in one sentence and forbid it three lines later; ensure Privacy Policy and Cookie Policy state honestly whether ads are currently displayed on the site (and promise updates before ads go live if disabled now); verify your cookie notice banner and Cookie Policy agree on whether visitors can accept, decline, or reset preferences; and publish clear operator identity, working contact details, and exact update calendar dates.",
           "Walk through a final pre-submission verification pass just like a site reliability check: open your homepage, every category page, at least ten individual tool pages, your About and Contact pages, all four legal documents, and every article on your blog. Confirm zero placeholder template strings remain where real facts belong, check that Search Console indexes your canonical HTTPS URLs cleanly without redirect chains, and verify your robots.txt and XML sitemap match live routes one-for-one.",
-          "Also check your public site navigation and mobile experience on real small viewports before applying. Reviewers frequently open sites on phone-sized screens where overlapping floating buttons, broken dropdowns, clipped horizontal tables, or slow unresponsive interactive cards create an immediate poor impression even when desktop pages render cleanly. Verify that header menus, footer legal links, cookie preference resets, and dark-on-light text contrast behave reliably across both phones and desktop monitors.",
+          "Also check your public site navigation and mobile experience on real small viewports before applying. Reviewers frequently open sites on phone-sized screens where overlapping floating buttons, broken dropdowns, clipped horizontal tables, or slow unresponsive interactive cards create an immediate poor impression even when desktop pages render cleanly. Verify that header menus, footer legal links, non-obstructive cookie notices, and dark-on-light text contrast behave reliably across both phones and desktop monitors.",
+          "Inspect your generated XML sitemap directly as well: confirm that every listed URL resolves cleanly with HTTP 200, reflects genuine per-page update timestamps rather than identical placeholder dates, and excludes retired or redirected routes completely.",
           "After completing content, functional, and policy cleanup, verify every URL in your XML sitemap returns HTTP 200 cleanly, confirm zero links point to deleted pages, give search engines time to recrawl updated pages, and only then submit your site for review. Patience combined with visible craftsmanship—real working utilities, distinct technical documentation, transparent ownership, and consistent legal disclosures—builds a publication worth approving and worth visiting long after review completes.",
         ],
       },

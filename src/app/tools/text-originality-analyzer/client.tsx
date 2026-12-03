@@ -40,7 +40,7 @@ interface ComparisonResult {
 	exactMatchingPhrases: string[];
 }
 
-export default function PlagiarismChecker() {
+export default function TextOriginalityAnalyzer() {
 	const [activeTab, setActiveTab] = useState("originality");
 	const [text, setText] = useState("");
 	const [referenceText, setReferenceText] = useState("");
@@ -110,7 +110,7 @@ export default function PlagiarismChecker() {
 		toast.success("Text originality and repetition analysis complete!");
 	};
 
-	// Mode 2: Direct comparative plagiarism matching between two documents
+	// Mode 2: Direct comparative lexical overlap matching between two documents
 	const compareTexts = () => {
 		const doc1 = text.trim();
 		const doc2 = referenceText.trim();
@@ -176,13 +176,13 @@ export default function PlagiarismChecker() {
 				<div className='text-center mb-8'>
 					<div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold mb-3'>
 						<Shield className='h-3.5 w-3.5' />
-						Authentic Text Analysis & Matcher
+						Lexical Variety &amp; Two-Document Matcher
 					</div>
 					<h1 className='text-3xl md:text-4xl font-bold mb-3 text-slate-900'>
-						Plagiarism & Originality Checker
+						Text Originality Analyzer
 					</h1>
 					<p className='text-muted-foreground text-sm md:text-base max-w-2xl mx-auto'>
-						Evaluate vocabulary uniqueness, detect repetitive phrasing, or run side-by-side comparison against reference content with zero fabricated metrics.
+						Evaluate vocabulary uniqueness, detect repetitive phrasing, or run side-by-side comparison against a reference document directly in your browser.
 					</p>
 				</div>
 
@@ -215,7 +215,8 @@ export default function PlagiarismChecker() {
 								</CardHeader>
 								<CardContent className='space-y-4'>
 									<Textarea
-										placeholder='Paste your essay, article, or content here for originality verification...'
+										aria-label='Text to Inspect'
+										placeholder='Paste your essay, article, or draft here for lexical and repetition checks...'
 										value={text}
 										onChange={(e) => setText(e.target.value)}
 										rows={12}
@@ -230,7 +231,7 @@ export default function PlagiarismChecker() {
 											<Search className='h-4 w-4 mr-2' />
 											Analyze Originality
 										</Button>
-										<Button onClick={clearAll} variant='outline'>
+										<Button type='button' onClick={clearAll} variant='outline'>
 											Clear
 										</Button>
 									</div>
@@ -244,7 +245,7 @@ export default function PlagiarismChecker() {
 										Originality & Lexical Report
 									</CardTitle>
 									<CardDescription>
-										Genuine mathematical breakdown of lexical variety and phrasing
+										Mathematical breakdown of lexical variety and phrasing
 									</CardDescription>
 								</CardHeader>
 								<CardContent>
@@ -323,6 +324,7 @@ export default function PlagiarismChecker() {
 									</CardHeader>
 									<CardContent>
 										<Textarea
+											aria-label='Document A'
 											placeholder='Paste first document here...'
 											value={text}
 											onChange={(e) => setText(e.target.value)}
@@ -341,7 +343,8 @@ export default function PlagiarismChecker() {
 									</CardHeader>
 									<CardContent>
 										<Textarea
-											placeholder='Paste reference or suspected source document here...'
+											aria-label='Document B'
+											placeholder='Paste reference or comparison document here...'
 											value={referenceText}
 											onChange={(e) => setReferenceText(e.target.value)}
 											rows={10}
@@ -360,7 +363,7 @@ export default function PlagiarismChecker() {
 									<Search className='h-4 w-4 mr-2' />
 									Compare Documents
 								</Button>
-								<Button onClick={clearAll} variant='outline'>
+								<Button type='button' onClick={clearAll} variant='outline'>
 									Clear Both
 								</Button>
 							</div>

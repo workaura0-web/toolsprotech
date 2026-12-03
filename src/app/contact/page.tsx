@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
 	Card,
 	CardContent,
@@ -14,17 +14,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import {
 	Mail,
-	MapPin,
+	Phone,
 	Send,
-	Info,
+	CheckCircle2,
 	ShieldCheck,
 	User,
 } from "lucide-react";
 import {
-	SITE_ADDRESS,
 	SITE_EMAIL,
 	SITE_LAST_UPDATED,
 	SITE_OWNER,
+	SITE_PHONE,
 } from "@/lib/constant";
 import { toast } from "sonner";
 
@@ -36,19 +36,32 @@ export default function ContactPage() {
 		subject: "",
 		message: "",
 	});
-	const [previewSaved, setPreviewSaved] = useState(false);
+	const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
+
+	const mailtoHref = useMemo(() => {
+		const subjectText = `[ToolsProTech - ${formData.category}] ${formData.subject.trim() || "Website Inquiry"}`;
+		const bodyText = [
+			`Name: ${formData.name.trim()}`,
+			`Reply-To: ${formData.email.trim()}`,
+			`Category: ${formData.category}`,
+			"",
+			formData.message.trim(),
+		].join("\n");
+		return `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+	}, [formData]);
 
 	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
-		if (!formData.name || !formData.email || !formData.message) {
+		if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
 			toast.error("Please fill in all required fields.");
 			return;
 		}
-		setPreviewSaved(true);
-		toast.info(
-			"Form preview only — server email delivery is not configured on this site yet."
-		);
+		setPreparedMailto(mailtoHref);
+		window.location.href = mailtoHref;
+		toast.success("Opening your email app addressed to " + SITE_EMAIL);
 	};
+
+	const telHref = `tel:${SITE_PHONE.replace(/[^+\d]/g, "")}`;
 
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/20 to-indigo-50/30 py-12 px-4'>
@@ -62,58 +75,72 @@ export default function ContactPage() {
 					</h1>
 					<p className='text-slate-600 text-base md:text-lg'>
 						Report a broken tool, flag a calculation issue, or ask
-						about site policies using the details below.
+						about site policies via email or phone / WhatsApp.
 					</p>
 				</div>
 
 				<div className='grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'>
-					{/* Contact Form Section */}
+					{/* Direct Email Composer */}
 					<div className='lg:col-span-7'>
 						<Card className='shadow-xl border border-slate-200/80 bg-white'>
 							<CardHeader>
 								<CardTitle className='text-2xl text-slate-900'>
-									Message Draft Form
+									Send an Email Inquiry
 								</CardTitle>
 								<CardDescription>
-									This form currently operates as a local
-									message composer (no backend email relay is
-									wired yet). Please verify contact email
-									configuration before relying on form delivery.
+									Fill in the fields below to launch your email
+									client pre-addressed to{" "}
+									<a
+										href={`mailto:${SITE_EMAIL}`}
+										className='font-medium text-blue-600 underline hover:text-blue-800'>
+										{SITE_EMAIL}
+									</a>
+									, or reach us directly using the contact
+									details on the right.
 								</CardDescription>
 							</CardHeader>
 							<CardContent>
-								{previewSaved ? (
+								{preparedMailto ? (
 									<div className='rounded-2xl bg-blue-50 border border-blue-200 p-6 space-y-4'>
 										<div className='flex items-center gap-2 text-blue-900 font-bold text-lg'>
-											<Info className='w-5 h-5' />
+											<CheckCircle2 className='w-5 h-5 text-emerald-600' />
 											<span>
-												Draft Prepared (Not Sent via Server)
+												Email Ready for {SITE_EMAIL}
 											</span>
 										</div>
 										<p className='text-sm text-blue-900'>
-											No automated email was sent because a
-											mail backend is not wired yet. Please
-											send your inquiry directly to{" "}
+											Your default mail app was triggered
+											with your message prefilled. If your
+											browser did not open a mail client,
+											click below to open it or copy our
+											address{" "}
 											<strong className='break-all'>
 												{SITE_EMAIL}
-											</strong>{" "}
-											once the site owner configures the
-											contact address.
+											</strong>
+											.
 										</p>
-										<Button
-											variant='outline'
-											onClick={() => {
-												setPreviewSaved(false);
-												setFormData({
-													name: "",
-													email: "",
-													category: "Feedback",
-													subject: "",
-													message: "",
-												});
-											}}>
-											Reset Form
-										</Button>
+										<div className='flex flex-wrap gap-3'>
+											<Button asChild className='bg-blue-600 hover:bg-blue-700 text-white'>
+												<a href={preparedMailto}>
+													<Mail className='w-4 h-4 mr-2' />
+													Open in Email App
+												</a>
+											</Button>
+											<Button
+												variant='outline'
+												onClick={() => {
+													setPreparedMailto(null);
+													setFormData({
+														name: "",
+														email: "",
+														category: "Feedback",
+														subject: "",
+														message: "",
+													});
+												}}>
+												Compose Another Message
+											</Button>
+										</div>
 									</div>
 								) : (
 									<form
@@ -233,7 +260,7 @@ export default function ContactPage() {
 											type='submit'
 											className='w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-2.5 shadow-md'>
 											<Send className='w-4 h-4 mr-2' />{" "}
-											Prepare Message
+											Send Message via Email App
 										</Button>
 									</form>
 								)}
@@ -272,23 +299,27 @@ export default function ContactPage() {
 										<p className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
 											Direct Email
 										</p>
-										<p className='font-medium text-slate-900 break-all'>
+										<a
+											href={`mailto:${SITE_EMAIL}`}
+											className='font-medium text-blue-600 underline hover:text-blue-800 break-all'>
 											{SITE_EMAIL}
-										</p>
+										</a>
 									</div>
 								</div>
 
 								<div className='flex items-start gap-3.5'>
-									<div className='p-2.5 bg-purple-100 text-purple-700 rounded-xl shrink-0'>
-										<MapPin className='w-5 h-5' />
+									<div className='p-2.5 bg-emerald-100 text-emerald-700 rounded-xl shrink-0'>
+										<Phone className='w-5 h-5' />
 									</div>
 									<div>
 										<p className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
-											Contact Address
+											Phone / WhatsApp
 										</p>
-										<p className='font-medium text-slate-900 break-words'>
-											{SITE_ADDRESS}
-										</p>
+										<a
+											href={telHref}
+											className='font-medium text-slate-900 hover:text-blue-600 transition-colors'>
+											{SITE_PHONE}
+										</a>
 										<p className='text-xs text-slate-500 mt-1'>
 											Last updated: {SITE_LAST_UPDATED}
 										</p>
@@ -310,7 +341,7 @@ export default function ContactPage() {
 										Do I need an account to use the tools?
 									</p>
 									<p className='text-slate-600 text-xs mt-0.5'>
-										No. All 50 utilities are free to use and
+										No. All 48 utilities are free to use and
 										require no account registration.
 									</p>
 								</div>

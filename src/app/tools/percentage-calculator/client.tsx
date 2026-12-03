@@ -7,50 +7,65 @@ import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Calculator, Percent } from "lucide-react"
 
+function computePercentOf(percentStr: string, numberStr: string): string {
+  const percent = Number.parseFloat(percentStr)
+  const number = Number.parseFloat(numberStr)
+  if (Number.isNaN(percent) || Number.isNaN(number)) return ""
+  return ((percent / 100) * number).toFixed(2)
+}
+
+function computeWhatPercent(partStr: string, wholeStr: string): string {
+  const part = Number.parseFloat(partStr)
+  const whole = Number.parseFloat(wholeStr)
+  if (Number.isNaN(part) || Number.isNaN(whole) || whole === 0) return ""
+  return ((part / whole) * 100).toFixed(2)
+}
+
+function computePercentChange(originalStr: string, newStr: string): string {
+  const original = Number.parseFloat(originalStr)
+  const newValue = Number.parseFloat(newStr)
+  if (Number.isNaN(original) || Number.isNaN(newValue) || original === 0) return ""
+  return (((newValue - original) / original) * 100).toFixed(2)
+}
+
 export default function PercentageCalculator() {
   const [calculations, setCalculations] = useState({
     // What is X% of Y?
-    percentOf: { percent: "", number: "", result: "" },
+    percentOf: { percent: "25", number: "200", result: "50.00" },
     // X is what percent of Y?
-    whatPercent: { part: "", whole: "", result: "" },
+    whatPercent: { part: "50", whole: "200", result: "25.00" },
     // What is the percentage increase/decrease?
-    percentChange: { original: "", new: "", result: "" },
+    percentChange: { original: "100", new: "120", result: "20.00" },
   })
 
   const calculatePercentOf = () => {
-    const percent = Number.parseFloat(calculations.percentOf.percent)
-    const number = Number.parseFloat(calculations.percentOf.number)
-    if (!isNaN(percent) && !isNaN(number)) {
-      const result = (percent / 100) * number
-      setCalculations((prev) => ({
-        ...prev,
-        percentOf: { ...prev.percentOf, result: result.toFixed(2) },
-      }))
-    }
+    setCalculations((prev) => ({
+      ...prev,
+      percentOf: {
+        ...prev.percentOf,
+        result: computePercentOf(prev.percentOf.percent, prev.percentOf.number),
+      },
+    }))
   }
 
   const calculateWhatPercent = () => {
-    const part = Number.parseFloat(calculations.whatPercent.part)
-    const whole = Number.parseFloat(calculations.whatPercent.whole)
-    if (!isNaN(part) && !isNaN(whole) && whole !== 0) {
-      const result = (part / whole) * 100
-      setCalculations((prev) => ({
-        ...prev,
-        whatPercent: { ...prev.whatPercent, result: result.toFixed(2) },
-      }))
-    }
+    setCalculations((prev) => ({
+      ...prev,
+      whatPercent: {
+        ...prev.whatPercent,
+        result: computeWhatPercent(prev.whatPercent.part, prev.whatPercent.whole),
+      },
+    }))
   }
 
   const calculatePercentChange = () => {
-    const original = Number.parseFloat(calculations.percentChange.original)
-    const newValue = Number.parseFloat(calculations.percentChange.new)
-    if (!isNaN(original) && !isNaN(newValue) && original !== 0) {
-      const result = ((newValue - original) / original) * 100
-      setCalculations((prev) => ({
-        ...prev,
-        percentChange: { ...prev.percentChange, result: result.toFixed(2) },
-      }))
-    }
+    setCalculations((prev) => ({
+      ...prev,
+      percentChange: {
+        ...prev.percentChange,
+        result: computePercentChange(prev.percentChange.original, prev.percentChange.new),
+      },
+    }))
   }
 
   return (
@@ -73,34 +88,46 @@ export default function PercentageCalculator() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label>Percentage (%)</Label>
+                <Label htmlFor="percent-of-pct">Percentage (%)</Label>
                 <Input
+                  id="percent-of-pct"
                   type="number"
                   placeholder="25"
                   value={calculations.percentOf.percent}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const percent = e.target.value
                     setCalculations((prev) => ({
                       ...prev,
-                      percentOf: { ...prev.percentOf, percent: e.target.value },
+                      percentOf: {
+                        ...prev.percentOf,
+                        percent,
+                        result: computePercentOf(percent, prev.percentOf.number),
+                      },
                     }))
-                  }
+                  }}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Of Number</Label>
+                <Label htmlFor="percent-of-num">Of Number</Label>
                 <Input
+                  id="percent-of-num"
                   type="number"
                   placeholder="200"
                   value={calculations.percentOf.number}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const number = e.target.value
                     setCalculations((prev) => ({
                       ...prev,
-                      percentOf: { ...prev.percentOf, number: e.target.value },
+                      percentOf: {
+                        ...prev.percentOf,
+                        number,
+                        result: computePercentOf(prev.percentOf.percent, number),
+                      },
                     }))
-                  }
+                  }}
                 />
               </div>
-              <Button onClick={calculatePercentOf} className="w-full">
+              <Button type="button" onClick={calculatePercentOf} className="w-full">
                 <Calculator className="w-4 h-4 mr-2" />
                 Calculate
               </Button>
@@ -121,34 +148,46 @@ export default function PercentageCalculator() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label>Part (X)</Label>
+                <Label htmlFor="what-pct-part">Part (X)</Label>
                 <Input
+                  id="what-pct-part"
                   type="number"
                   placeholder="50"
                   value={calculations.whatPercent.part}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const part = e.target.value
                     setCalculations((prev) => ({
                       ...prev,
-                      whatPercent: { ...prev.whatPercent, part: e.target.value },
+                      whatPercent: {
+                        ...prev.whatPercent,
+                        part,
+                        result: computeWhatPercent(part, prev.whatPercent.whole),
+                      },
                     }))
-                  }
+                  }}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Whole (Y)</Label>
+                <Label htmlFor="what-pct-whole">Whole (Y)</Label>
                 <Input
+                  id="what-pct-whole"
                   type="number"
                   placeholder="200"
                   value={calculations.whatPercent.whole}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const whole = e.target.value
                     setCalculations((prev) => ({
                       ...prev,
-                      whatPercent: { ...prev.whatPercent, whole: e.target.value },
+                      whatPercent: {
+                        ...prev.whatPercent,
+                        whole,
+                        result: computeWhatPercent(prev.whatPercent.part, whole),
+                      },
                     }))
-                  }
+                  }}
                 />
               </div>
-              <Button onClick={calculateWhatPercent} className="w-full">
+              <Button type="button" onClick={calculateWhatPercent} className="w-full">
                 <Calculator className="w-4 h-4 mr-2" />
                 Calculate
               </Button>
@@ -169,34 +208,46 @@ export default function PercentageCalculator() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label>Original Value</Label>
+                <Label htmlFor="pct-change-orig">Original Value</Label>
                 <Input
+                  id="pct-change-orig"
                   type="number"
                   placeholder="100"
                   value={calculations.percentChange.original}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const original = e.target.value
                     setCalculations((prev) => ({
                       ...prev,
-                      percentChange: { ...prev.percentChange, original: e.target.value },
+                      percentChange: {
+                        ...prev.percentChange,
+                        original,
+                        result: computePercentChange(original, prev.percentChange.new),
+                      },
                     }))
-                  }
+                  }}
                 />
               </div>
               <div className="space-y-2">
-                <Label>New Value</Label>
+                <Label htmlFor="pct-change-new">New Value</Label>
                 <Input
+                  id="pct-change-new"
                   type="number"
                   placeholder="120"
                   value={calculations.percentChange.new}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const newVal = e.target.value
                     setCalculations((prev) => ({
                       ...prev,
-                      percentChange: { ...prev.percentChange, new: e.target.value },
+                      percentChange: {
+                        ...prev.percentChange,
+                        new: newVal,
+                        result: computePercentChange(prev.percentChange.original, newVal),
+                      },
                     }))
-                  }
+                  }}
                 />
               </div>
-              <Button onClick={calculatePercentChange} className="w-full">
+              <Button type="button" onClick={calculatePercentChange} className="w-full">
                 <Calculator className="w-4 h-4 mr-2" />
                 Calculate
               </Button>

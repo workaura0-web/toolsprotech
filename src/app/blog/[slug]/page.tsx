@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 const categoryToolLinks: Record<string, Array<{ name: string; slug: string }>> = {
   SEO: [
-    { name: "Domain Authority Checker", slug: "domain-authority-checker" },
-    { name: "Page Authority Checker", slug: "page-authority-checker" },
+    { name: "Domain IP Lookup", slug: "domain-ip-lookup" },
+    { name: "WordPress Detector", slug: "wordpress-detector" },
     { name: "Robots.txt Generator", slug: "robots-generator" },
     { name: "XML Sitemap Generator", slug: "sitemap-generator" },
     { name: "Domain Age Checker", slug: "domain-age-checker" },

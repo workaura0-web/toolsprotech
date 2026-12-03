@@ -15,7 +15,7 @@ export default function NotFound() {
 					</h1>
 					<p className='text-sm text-slate-600'>
 						The page or guide you requested does not exist or may
-						have been moved. Browse all 50 tools or return home.
+						have been moved. Browse all 48 tools or return home.
 					</p>
 				</div>
 				<div className='flex flex-wrap items-center justify-center gap-3'>

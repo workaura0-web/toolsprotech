@@ -73,10 +73,10 @@ export default function RootLayout({
 				<SiteStructuredData />
 				<NavigationLoader />
 				<Header />
+				<CookieConsent />
 				{children}
 				<Toaster position='bottom-center' visibleToasts={1} duration={2500} />
 				<Footer />
-				<CookieConsent />
 			</body>
 		</html>
 	);

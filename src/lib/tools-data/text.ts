@@ -162,14 +162,14 @@ export const textToolsData: Record<string, ToolSEOData> = {
 		lastUpdated: SITE_LAST_UPDATED,
 		clientSide: false,
 	},
-	"plagiarism-checker": {
-		slug: "plagiarism-checker",
-		title: "Plagiarism & Originality Checker",
-		metaTitle: "Plagiarism & Text Originality Checker (Lexical Analysis & Two-Document Matcher) – ToolsProTech",
+	"text-originality-analyzer": {
+		slug: "text-originality-analyzer",
+		title: "Text Originality Analyzer",
+		metaTitle: "Text Originality Analyzer (Lexical Diversity & Two-Document Matcher) – ToolsProTech",
 		metaDescription: "Analyze Type-Token Ratio (TTR), repeated 3-word phrases, duplicate sentences, and two-document overlap locally in your browser.",
-		keywords: ["plagiarism checker", "text originality checker", "lexical diversity checker", "compare documents", "duplicate sentence checker"],
+		keywords: ["text originality analyzer", "lexical diversity checker", "compare documents", "duplicate sentence checker", "repetition analyzer"],
 		category: "Text",
-		quickDefinition: "This browser-based originality and document comparison checker measures vocabulary diversity (Type-Token Ratio), repeated phrases, duplicate sentences, and exact overlap between two pasted texts.",
+		quickDefinition: "This browser-based text originality and document comparison analyzer measures vocabulary diversity (Type-Token Ratio), repeated phrases, duplicate sentences, and exact overlap between two pasted texts.",
 		specificationSummary: "Unlike remote web-crawling services, both tabs execute transparent set mathematics locally on the text you paste:",
 		formulaTitle: "Lexical Originality & Jaccard Similarity",
 		syntaxOrFormula: "Type-Token Ratio (TTR) = (Unique Words ÷ Total Words) × 100\nTwo-Doc Similarity (%) = |Words(Doc A) ∩ Words(Doc B)| ÷ |Words(Doc A) ∪ Words(Doc B)| × 100",
@@ -180,8 +180,8 @@ export const textToolsData: Record<string, ToolSEOData> = {
 			explanation: "Seven out of 13 combined unique words appear in both texts (7 ÷ 13 = 53.8% -> 54%), and the matching 4-word opening phrase is flagged verbatim.",
 		},
 		screenPreview: {
-			caption: "Static interface preview — Plagiarism & Originality Checker (sample input and output)",
-			headerTitle: "Plagiarism & Originality Checker",
+			caption: "Static interface preview — Text Originality Analyzer (sample input and output)",
+			headerTitle: "Text Originality Analyzer",
 			fields: [
 				{ label: "Mode Tab", value: "Two-Document Comparison" },
 				{ label: "Document A", value: "Search engines reward clear helpful tutorials..." },
