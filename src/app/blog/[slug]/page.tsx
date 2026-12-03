@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { blogPosts, getBlogPostBySlug } from "@/lib/blog-posts";
 import { SITE_NAME, SITE_URL } from "@/lib/constant";
 import { ArrowRight, Wrench } from "lucide-react";
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -69,7 +71,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
-    notFound();
+    permanentRedirect("/blog");
   }
 
   const suggestedTools = categoryToolLinks[post.category] || categoryToolLinks.SEO;

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isPrivateIPv4, isPrivateIPv6, isValidDomain, isValidIP } from "@/lib/security";
-import { detectCdnProvider, resolveDomainAuthoritativeA } from "@/lib/dns-lookup";
+import { detectCdnProvider, getIpRoleLabel, resolveDomainAuthoritativeA } from "@/lib/dns-lookup";
 
 interface NetworkMetadata {
 	asn: string;
@@ -91,13 +91,14 @@ export async function GET(request: NextRequest) {
 					domain: target,
 					ipAddress: "IP unavailable",
 					originAvailable: false,
+					ipRole: "Unavailable",
 					ipVersion: "Unavailable",
 					asn: "Unavailable",
 					organization: "Unavailable",
 					isCdnProxy: false,
 					cdnProvider: null,
 					dnsRecords: [],
-					note: "IP unavailable — unable to resolve an authoritative public A record for this domain.",
+					note: "IP unavailable — no public DNS A records were returned for this domain.",
 				},
 				{ status: 200 }
 			);
@@ -128,26 +129,7 @@ export async function GET(request: NextRequest) {
 		nameservers
 	);
 	const isCdnProxy = Boolean(cdnProvider);
-
-	if (isCdnProxy) {
-		const nsRecords = nameservers.map((nsHost) => ({
-			type: 2,
-			data: nsHost,
-			ttl: 300,
-		}));
-		return NextResponse.json({
-			domain: isDomain ? target : undefined,
-			ipAddress: "IP unavailable",
-			originAvailable: false,
-			ipVersion: "Unavailable",
-			asn: network.asn,
-			organization: network.organization,
-			isCdnProxy: true,
-			cdnProvider,
-			dnsRecords: nsRecords,
-			note: `IP unavailable — ${target} routes through ${cdnProvider} edge DNS, so the true origin server IP cannot be resolved via public DNS.`,
-		});
-	}
+	const ipRole = getIpRoleLabel(cdnProvider);
 
 	const nsRecords = nameservers.map((nsHost) => ({
 		type: 2,
@@ -158,12 +140,18 @@ export async function GET(request: NextRequest) {
 	return NextResponse.json({
 		domain: isDomain ? target : undefined,
 		ipAddress: resolvedIp,
-		originAvailable: true,
+		originAvailable: !isCdnProxy,
+		ipRole,
 		ipVersion: resolvedIp.includes(":") ? "IPv6" : "IPv4",
 		asn: network.asn,
 		organization: network.organization,
-		isCdnProxy: false,
-		cdnProvider: null,
+		isCdnProxy,
+		cdnProvider,
 		dnsRecords: [...dnsRecords, ...nsRecords],
+		...(isCdnProxy
+			? {
+					note: `${target} routes through ${cdnProvider} edge DNS. The public A record IP shown is a ${ipRole}, while the origin server sits behind the CDN proxy.`,
+			  }
+			: {}),
 	});
 }

@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { toolsData } from "./tools-data";
-import { blogPosts, countBlogWords } from "./blog-posts";
+import { blogPosts, countBlogWords, CURRENT_BLOG_SLUGS } from "./blog-posts";
 import { buildRobotsTxt } from "./robots-txt";
 import { generateSlug } from "./slug-generator";
 import { transformUrlText } from "./url-encoder";
-import { detectCdnProvider } from "./dns-lookup";
+import { detectCdnProvider, getIpRoleLabel } from "./dns-lookup";
 import {
 	SITE_AUTHOR,
 	SITE_EMAIL,
@@ -76,8 +76,13 @@ test("all 50 tools in toolsData have page directories and match sitemap entries"
 	);
 });
 
-test("all 6 blog posts exceed 1,000 words, have distinct 2026 dates, and omit removed tools or stale counts", () => {
+test("all 6 blog posts exceed 1,000 words, purge legacy blog titles/slugs, and match sitemap", () => {
 	assert.equal(blogPosts.length, 6);
+	assert.equal(CURRENT_BLOG_SLUGS.size, 6);
+
+	const entries = sitemap();
+	const blogEntries = entries.filter((item) => item.url.includes("/blog/"));
+	assert.equal(blogEntries.length, 6);
 
 	const publishedDates = new Set<string>();
 	for (const post of blogPosts) {
@@ -100,13 +105,15 @@ test("all 6 blog posts exceed 1,000 words, have distinct 2026 dates, and omit re
 		].join(" ");
 		assert.doesNotMatch(
 			fullText,
-			/OpenPageRank|Domain Authority Checker|Page Authority Checker|plagiarism|48 tools|4\.0 US scale/i
+			/OpenPageRank|Domain Authority Checker|Page Authority Checker|plagiarism|48 tools|4\.0 US scale|ToolsProTech Team|How to Compress Images Without Losing Quality|Free Password Generator Guide|The Beginner's SEO Checklist|Online Calculators: The Complete Guide|PNG vs JPG vs WebP: Which Image Format Should You Use\?|10 Proven Ways to Improve Your Website Speed/i
 		);
 	}
 });
 
-test("tool guides avoid hardcoded city/country location names", () => {
-	const serialized = JSON.stringify(toolsData);
+test("tool guides avoid hardcoded city/country location names outside my-ip-address", () => {
+	const { "my-ip-address": myIpTool, ...otherTools } = toolsData;
+	assert.ok(myIpTool.metaDescription.includes("city/country geolocation"));
+	const serialized = JSON.stringify(otherTools);
 	assert.doesNotMatch(
 		serialized,
 		/United States|United Kingdom|New York|Austin|Seattle|US Dollar|Pakistani Rupee|4\.0 Scale \(US\)/
@@ -137,15 +144,14 @@ test("transformUrlText encodes, decodes, and flags malformed sequences", () => {
 	assert.ok(invalid.error);
 });
 
-test("detectCdnProvider detects Cloudflare and returns null for direct origins", () => {
-	assert.equal(
-		detectCdnProvider("AS13335 Cloudflare, Inc.", ["hera.ns.cloudflare.com"]),
-		"Cloudflare"
-	);
-	assert.equal(
-		detectCdnProvider("AS197695 Internet Assigned Numbers Authority", ["a.iana-servers.net"]),
-		null
-	);
+test("detectCdnProvider and getIpRoleLabel label CDN edges and direct origins honestly", () => {
+	const cloudflare = detectCdnProvider("AS13335 Cloudflare, Inc.", ["hera.ns.cloudflare.com"]);
+	assert.equal(cloudflare, "Cloudflare");
+	assert.equal(getIpRoleLabel(cloudflare), "CDN edge IP — Cloudflare");
+
+	const direct = detectCdnProvider("AS197695 Internet Assigned Numbers Authority", ["a.iana-servers.net"]);
+	assert.equal(direct, null);
+	assert.equal(getIpRoleLabel(direct), "Origin IP");
 });
 
 test("buildRobotsTxt emits Crawl-delay and Sitemap cleanly", () => {

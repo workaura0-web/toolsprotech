@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { blogPosts } from "@/lib/blog-posts";
 
+export const revalidate = 60;
+
 export const metadata = {
   title: "Blog | ToolsProTech",
   description: "Practical, in-depth guides for SEO audits, image optimization, student productivity, and preparing websites for AdSense review.",

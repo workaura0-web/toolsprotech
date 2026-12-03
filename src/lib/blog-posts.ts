@@ -108,7 +108,7 @@ const rawBlogPosts: RawBlogPost[] = [
         heading: "Step 2: Trace live DNS resolution and hosting ASNs with Domain IP Lookup",
         text: [
           "Once registration history checks out, verify where the domain actually resolves on the network. Running the hostname through Domain IP Lookup queries authoritative nameservers directly for A, AAAA, MX, NS, and TXT DNS records along with the Autonomous System Number (ASN) and network operator.",
-          "Interpreting the returned IP properly avoids common confusion during server migrations. If a hostname sits behind a reverse proxy or CDN edge such as Cloudflare (as example.com now does), authoritative DNS masks the hidden origin server so Domain IP Lookup reports 'IP unavailable' honestly alongside the CDN ASN and nameservers rather than displaying an edge proxy address as the true server IP. Conversely, querying an unproxied authoritative domain such as iana.org resolves directly to its assigned IPv4 block (192.0.43.8) along with the registry's live DNS TTL.",
+          "Interpreting the returned IP properly avoids common confusion during server migrations. If a hostname sits behind a reverse proxy or CDN edge such as Cloudflare (as example.com now does), authoritative DNS returns the CDN edge A-record IPs, so Domain IP Lookup displays those public IPs honestly labelled as CDN edge IP alongside the CDN ASN and authoritative nameservers rather than claiming they are the origin server. Conversely, querying an unproxied authoritative domain such as iana.org resolves directly to its origin IPv4 address (192.0.43.8) along with the registry's live DNS TTL.",
           "Monitoring TTL values before switching web hosts saves hours of downtime. Lowering DNS record TTLs to 300 seconds a day prior to migrating servers ensures resolvers drop stale cached IP addresses quickly once cutover occurs, preventing split traffic between old and new databases.",
         ],
       },
@@ -360,6 +360,8 @@ export const blogPosts: BlogPost[] = rawBlogPosts.map((post) => {
     readTime: `${minutes} min read`,
   };
 });
+
+export const CURRENT_BLOG_SLUGS = new Set(blogPosts.map((post) => post.slug));
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);

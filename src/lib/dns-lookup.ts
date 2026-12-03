@@ -33,6 +33,10 @@ export function detectCdnProvider(networkText: string, nameservers: string[] = [
 	return matched ? matched.name : null;
 }
 
+export function getIpRoleLabel(cdnProvider: string | null): string {
+	return cdnProvider ? `CDN edge IP — ${cdnProvider}` : "Origin IP";
+}
+
 async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 	let timer: NodeJS.Timeout | undefined;
 	try {

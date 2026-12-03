@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { CURRENT_BLOG_SLUGS } from "@/lib/blog-posts";
 
 export function middleware(request: NextRequest) {
 	const host = request.headers.get("host") || "";
@@ -12,7 +13,15 @@ export function middleware(request: NextRequest) {
 		return NextResponse.redirect(destination, 301);
 	}
 
-	// 2. Set Request Headers for downstream components
+	// 2. Redirect removed/retired blog URLs permanently (301) to /blog
+	if (pathname.startsWith("/blog/")) {
+		const blogSlug = pathname.slice("/blog/".length).replace(/\/+$/, "");
+		if (blogSlug && !CURRENT_BLOG_SLUGS.has(blogSlug)) {
+			return NextResponse.redirect(new URL("/blog", request.url), 301);
+		}
+	}
+
+	// 3. Set Request Headers for downstream components
 	const requestHeaders = new Headers(request.headers);
 	requestHeaders.set("x-toolsprotech-pathname", pathname);
 

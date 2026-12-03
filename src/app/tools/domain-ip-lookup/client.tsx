@@ -31,6 +31,7 @@ interface IPInfo {
 	domain?: string;
 	ipAddress: string;
 	originAvailable?: boolean;
+	ipRole?: string;
 	ipVersion: string;
 	asn: string;
 	organization?: string;
@@ -101,13 +102,17 @@ export default function DomainIPLookup() {
 			}
 
 			setIpInfo(data);
-			if (data.originAvailable === false) {
-				toast.info("Origin IP unavailable", {
-					description: data.note || `Authoritative origin IP could not be resolved for ${cleanDomain}.`,
+			if (data.ipAddress === "IP unavailable") {
+				toast.info("IP unavailable", {
+					description: data.note || `No public DNS A records were returned for ${cleanDomain}.`,
+				});
+			} else if (data.isCdnProxy) {
+				toast.success("CDN edge IP retrieved!", {
+					description: `${data.ipRole || `CDN edge IP — ${data.cdnProvider || "CDN"}`} resolved for ${cleanDomain}`,
 				});
 			} else {
 				toast.success("IP information retrieved!", {
-					description: `Resolved authoritative DNS IP for ${cleanDomain}`,
+					description: `Resolved origin IP (${data.ipAddress}) for ${cleanDomain}`,
 				});
 			}
 		} catch (err) {
@@ -220,22 +225,31 @@ export default function DomainIPLookup() {
 
 				{ipInfo && (
 					<div className='space-y-6'>
-						{ipInfo.originAvailable === false && (
+						{ipInfo.ipAddress === "IP unavailable" ? (
 							<div className='rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-3'>
 								<ShieldAlert className='w-5 h-5 text-amber-600 shrink-0 mt-0.5' />
 								<div>
-									<p className='font-semibold'>
-										{ipInfo.isCdnProxy
-											? `Origin IP Masked by CDN / Proxy (${ipInfo.cdnProvider || "Edge Network"})`
-											: "Origin IP Unavailable"}
-									</p>
+									<p className='font-semibold'>No Public DNS A Records</p>
 									<p className='mt-1 text-xs leading-relaxed text-amber-800'>
 										{ipInfo.note ||
-											"The origin server IP could not be resolved directly because public DNS routes through an edge network."}
+											"IP unavailable — no public DNS A records were returned for this domain."}
 									</p>
 								</div>
 							</div>
-						)}
+						) : ipInfo.isCdnProxy ? (
+							<div className='rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 flex items-start gap-3'>
+								<ShieldAlert className='w-5 h-5 text-blue-600 shrink-0 mt-0.5' />
+								<div>
+									<p className='font-semibold'>
+										{ipInfo.ipRole || `CDN edge IP — ${ipInfo.cdnProvider || "Edge Network"}`}
+									</p>
+									<p className='mt-1 text-xs leading-relaxed text-blue-800'>
+										{ipInfo.note ||
+											`Public DNS routes through ${ipInfo.cdnProvider || "a CDN proxy"}, so the A record IP(s) shown are CDN edge addresses alongside the authoritative nameservers below.`}
+									</p>
+								</div>
+							</div>
+						) : null}
 
 						<Card>
 							<CardHeader>
@@ -259,11 +273,19 @@ export default function DomainIPLookup() {
 										<Label className='text-sm font-medium text-gray-500'>
 											Resolved IP Address
 										</Label>
-										<div className='flex items-center gap-2 mt-0.5'>
+										<div className='flex flex-wrap items-center gap-2 mt-0.5'>
 											<p className='text-lg font-mono bg-gray-100 px-3 py-1 rounded'>
 												{ipInfo.ipAddress}
 											</p>
-											{ipInfo.originAvailable !== false && (
+											{ipInfo.ipAddress !== "IP unavailable" && (
+												<Badge variant={ipInfo.isCdnProxy ? "secondary" : "default"}>
+													{ipInfo.ipRole ||
+														(ipInfo.isCdnProxy
+															? `CDN edge IP — ${ipInfo.cdnProvider || "CDN"}`
+															: "Origin IP")}
+												</Badge>
+											)}
+											{ipInfo.ipAddress !== "IP unavailable" && (
 												<Button
 													type='button'
 													size='sm'
@@ -309,12 +331,15 @@ export default function DomainIPLookup() {
 
 									<div>
 										<Label className='text-sm font-medium text-gray-500'>
-											Routing Type
+											IP Classification
 										</Label>
 										<p className='text-lg mt-0.5'>
-											{ipInfo.isCdnProxy
-												? `CDN / Edge Proxy (${ipInfo.cdnProvider})`
-												: "Direct Authoritative Host"}
+											{ipInfo.ipAddress === "IP unavailable"
+												? "No public A record"
+												: ipInfo.ipRole ||
+													(ipInfo.isCdnProxy
+														? `CDN edge IP — ${ipInfo.cdnProvider}`
+														: "Origin IP (Direct Authoritative Host)")}
 										</p>
 									</div>
 								</div>
@@ -380,14 +405,14 @@ export default function DomainIPLookup() {
 							</div>
 							<div>
 								<h4 className='font-semibold text-gray-900 mb-2'>
-									CDN &amp; Proxy Protection
+									CDN &amp; Edge Proxy Detection
 								</h4>
 								<ul className='space-y-1'>
 									<li>
-										• Domains routed behind CDNs mask origin server IPs
+										• Domains behind CDNs publish edge A records, labelled as CDN edge IP
 									</li>
 									<li>
-										• When no direct origin IP is published, the tool reports IP unavailable
+										• Authoritative nameservers (NS) and all public A records are listed together
 									</li>
 									<li>
 										• Private and loopback IP ranges are blocked for safety
