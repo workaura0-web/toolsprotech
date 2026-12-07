@@ -12,6 +12,12 @@ import { analyzeKeywordDensityText } from "./keyword-density";
 import { calculateDomainAge } from "./domain-age";
 import { generateCreativeUsernames } from "./username-generator";
 import { buildDisclaimerText } from "./disclaimer-generator";
+import { fallbackRewrite } from "./article-rewriter";
+import { analyzeUrlSafety } from "./url-safety";
+import { resolveContinentName } from "./ip-geo";
+import { generateCaptionHashtags } from "./caption-hashtags";
+import { getUnifiedTools, UNIFIED_CATEGORIES } from "./tools-catalog";
+import { analyzePassword } from "./password-strength";
 import {
 	SITE_AUTHOR,
 	SITE_EMAIL,
@@ -202,17 +208,80 @@ test("buildRobotsTxt emits Crawl-delay and Sitemap cleanly", () => {
 	assert.match(output, /^Sitemap: https:\/\/example\.com\/sitemap\.xml/m);
 });
 
-test("analyzeKeywordDensityText exposes accurate wordShareCount and totalWords denominator", () => {
-	const sample =
-		"coffee is warm coffee is rich coffee is fresh coffee is great morning brew today";
-	const report = analyzeKeywordDensityText(sample, "coffee is", true);
+test("analyzeKeywordDensityText computes 2-word bigram and 3-word trigram density accurately", () => {
+	const coffeeSample =
+		"Coffee is great, coffee is warm, coffee is fresh, coffee is rich, coffee is best";
+	const report = analyzeKeywordDensityText(coffeeSample, "coffee is", true);
 	assert.ok(report);
 	assert.equal(report.totalWords, 15);
+	assert.equal(report.totalBigrams, 14);
+	assert.equal(report.totalTrigrams, 13);
+
 	const coffeeIs = report.twoWordPhrases.find((p) => p.word === "coffee is");
 	assert.ok(coffeeIs);
-	assert.equal(coffeeIs.count, 4);
-	assert.equal(coffeeIs.wordShareCount, 8);
-	assert.equal(coffeeIs.density, "53.33");
+	assert.equal(coffeeIs.count, 5);
+	assert.equal(coffeeIs.density, "35.71");
+	assert.ok(report.threeWordPhrases.length > 0, "3-word phrases should populate for >= 3 words");
+	assert.equal(report.targetAnalysis?.density, "35.71");
+	assert.equal(report.targetAnalysis?.denominator, 14);
+});
+
+test("fallbackRewrite produces grammatical paraphrases without broken literal word swaps", () => {
+	const input = "Fast websites keep visitors engaged and help lower bounce rates.";
+	for (const mode of ["standard", "formal", "simple", "creative"]) {
+		const out = fallbackRewrite(input, mode);
+		assert.notEqual(out, input);
+		assert.doesNotMatch(out, /assist lower|maintain visitors engaged|quick platforms/i);
+	}
+});
+
+test("analyzeUrlSafety flags credential keywords and raw IP hosts accurately without TLD false positive", () => {
+	const result = analyzeUrlSafety("http://192.0.2.45/login-verify-account.php");
+	assert.equal(result.status, "dangerous");
+	assert.equal(result.checks.noSuspiciousKeywords, false);
+	assert.ok(result.matchedKeywords.includes("login"));
+	assert.ok(result.matchedKeywords.includes("verify"));
+	assert.ok(result.matchedKeywords.includes("account"));
+	assert.equal(result.isIPHost, true);
+	assert.equal(
+		result.warnings.some((w) => /top-level domain/i.test(w)),
+		false
+	);
+});
+
+test("resolveContinentName maps continent codes and country codes without falling back to Global", () => {
+	assert.equal(resolveContinentName("NA", "US"), "North America");
+	assert.equal(resolveContinentName(undefined, "US"), "North America");
+	assert.equal(resolveContinentName("Global", "US"), "North America");
+	assert.equal(resolveContinentName("Global", "DE"), "Europe");
+	assert.equal(resolveContinentName(undefined, "ZZ"), "Unknown");
+});
+
+test("generateCaptionHashtags derives topic-first hashtags for multi-word topics", () => {
+	const tags = generateCaptionHashtags("remote work", "professional");
+	assert.ok(tags.includes("#remotework"));
+	assert.ok(tags.length >= 4);
+});
+
+test("unified tools catalog matches toolsData categories, totals 50, and password example aligns", () => {
+	const unified = getUnifiedTools();
+	assert.equal(unified.length, 50);
+	assert.equal(UNIFIED_CATEGORIES.length, 8);
+	assert.equal(unified.find((t) => t.slug === "password-generator")?.category, "Security");
+	assert.equal(unified.find((t) => t.slug === "slug-generator")?.name, "URL Slug Generator");
+
+	const imagePost = blogPosts.find((p) => p.slug === "image-optimization-tips-for-websites");
+	assert.equal(imagePost?.category, "Image");
+
+	const readTimes = new Set(blogPosts.map((p) => p.readTime));
+	assert.ok(readTimes.size >= 3, `Expected varied read times, got: ${Array.from(readTimes).join(", ")}`);
+
+	const weakPw = analyzePassword("password1");
+	const strongPw = analyzePassword("G7!mQ9#vR2$kL5");
+	assert.equal(weakPw.strength, "Very Weak");
+	assert.equal(weakPw.score, 15);
+	assert.equal(strongPw.strength, "Very Strong");
+	assert.equal(strongPw.score, 100);
 });
 
 test("calculateDomainAge counts completed UTC months only without rounding up", () => {

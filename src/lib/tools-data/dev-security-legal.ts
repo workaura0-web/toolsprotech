@@ -287,7 +287,7 @@ export const devSecurityLegalToolsData: Record<string, ToolSEOData> = {
 		workedExample: {
 			title: "Auditing a weak 8-letter word vs a 14-char mixed string",
 			inputSummary: "Sample A: 'password1' (9 chars, common dictionary root) vs Sample B: 'G7!mQ9#vR2$kL5' (14 chars, mixed pools)",
-			outputSummary: "Sample A scores Weak (flagged for common pattern & missing uppercase/symbols) | Sample B scores Strong across all Security Checks",
+			outputSummary: "Sample A scores Very Weak (15/100 — flagged as a common breached password & missing uppercase/symbols) | Sample B scores Very Strong (100/100 across all Security Checks)",
 			explanation: "Even 9 characters remain trivial to crack if built around dictionary words, whereas 14+ non-dictionary random characters dramatically expand search space.",
 		},
 		screenPreview: {

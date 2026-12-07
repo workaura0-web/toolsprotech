@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isPrivateIPv4, isPrivateIPv6, isValidIP } from "@/lib/security";
+import { resolveContinentName } from "@/lib/ip-geo";
 
 export async function GET(request: NextRequest) {
 	try {
@@ -113,6 +114,12 @@ export async function GET(request: NextRequest) {
 							typeof data.timezone === "string"
 								? data.timezone
 								: data.timezone?.id || data.time_zone || "UTC";
+						const countryCode = String(data.country_code || data.countryCode || "UN");
+						const rawContinent =
+							data.continent_name ||
+							data.continent ||
+							data.continent_code ||
+							data.continentCode;
 						geoData = {
 							country: String(data.country_name || data.country || "Unknown"),
 							region: String(data.region_name || data.region || "Unknown"),
@@ -123,10 +130,13 @@ export async function GET(request: NextRequest) {
 							isp: String(data.org || data.isp || data.connection?.isp || "Standard ISP"),
 							organization: String(data.org || data.organization || "Internet Provider"),
 							asn: String(data.asn || data.connection?.asn || "Unknown"),
-							countryCode: String(data.country_code || data.countryCode || "UN"),
+							countryCode,
 							regionCode: String(data.region_code || data.regionCode || ""),
 							zip: String(data.postal || data.zip || ""),
-							continent: data.continent_name || data.continent ? String(data.continent_name || data.continent) : undefined,
+							continent: resolveContinentName(
+								rawContinent ? String(rawContinent) : undefined,
+								countryCode
+							),
 						};
 						break;
 					}
@@ -166,7 +176,7 @@ export async function GET(request: NextRequest) {
 			isp: resolvedGeo.isp,
 			organization: resolvedGeo.organization,
 			asn: resolvedGeo.asn,
-			continent: resolvedGeo.continent || "Global",
+			continent: resolvedGeo.continent || resolveContinentName(undefined, resolvedGeo.countryCode),
 			countryCode: resolvedGeo.countryCode,
 			regionCode: resolvedGeo.regionCode,
 			zip: resolvedGeo.zip,

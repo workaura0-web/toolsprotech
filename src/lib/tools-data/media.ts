@@ -243,21 +243,22 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 			headerTitle: "PNG to WebP Converter",
 			fields: [
 				{ label: "Source PNG", value: "feature-card.png (600 KB)" },
-				{ label: "WebP Quality", value: "80%" },
+				{ label: "WebP Quality", value: "80% (slider)" },
 			],
-			actionLabel: "Download WebP Image",
+			actionLabel: "Convert to WebP",
 			resultLabel: "Transparent WebP output",
-			resultValue: "feature-card.webp • Alpha transparency preserved",
+			resultValue: "feature-card.webp • Alpha transparency preserved • Download WebP Image",
 		},
 		keyFeatures: [
 			"Preserves alpha-channel transparency from PNG overlays and icons",
-			"Interactive WebP Quality percentage slider",
+			"Interactive WebP Quality percentage slider visible before upload",
 			"Displays before/after byte sizes locally in browser",
-			"Instant Download WebP Image button",
+			"Two-step Convert to WebP and Download WebP Image actions",
 		],
 		howToSteps: [
 			{ title: "Upload a PNG Graphic", text: "Select or drop the .png file you want to convert." },
 			{ title: "Adjust WebP Quality", text: "Move the WebP Quality slider (75%–85% works well for most site assets)." },
+			{ title: "Click Convert to WebP", text: "Press Convert to WebP to encode the image locally in your browser." },
 			{ title: "Click Download WebP Image", text: "Check the file size reduction and click Download WebP Image." },
 		],
 		faqs: [

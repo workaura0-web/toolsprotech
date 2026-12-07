@@ -202,12 +202,13 @@ export default function KeywordDensityChecker() {
 												</div>
 												<div>
 													<p className='text-sm text-yellow-600'>
-														Word-Share Density
+														{analysis.targetAnalysis.isPhrase ? "Phrase Density" : "Density"}
 													</p>
 													<p className='text-lg font-bold text-yellow-800'>
 														{analysis.targetAnalysis.density}%{" "}
 														<span className='text-xs font-normal text-yellow-700'>
-															({analysis.targetAnalysis.wordShareCount}/{analysis.totalWords} words)
+															({analysis.targetAnalysis.count}/{analysis.targetAnalysis.denominator}{" "}
+															{analysis.targetAnalysis.isPhrase ? "n-grams" : "words"})
 														</span>
 													</p>
 												</div>
@@ -266,7 +267,7 @@ export default function KeywordDensityChecker() {
 														2-Word Phrases
 													</h4>
 													<p className='text-[11px] text-gray-500 mb-2'>
-														Word share: (count × 2) ÷ {analysis.totalWords} total words
+														Density: occurrences ÷ {analysis.totalBigrams} total bigrams
 													</p>
 													<div className='space-y-1.5 max-h-40 overflow-y-auto'>
 														{analysis.twoWordPhrases.map((p, idx) => (
@@ -275,7 +276,7 @@ export default function KeywordDensityChecker() {
 																className='flex items-center justify-between text-xs p-2 bg-gray-50 rounded'>
 																<span className='font-medium text-gray-700 truncate mr-2'>{p.word}</span>
 																<span className='text-blue-600 font-semibold whitespace-nowrap'>
-																	{p.count}x ({p.wordShareCount}/{analysis.totalWords} words = {p.density}%)
+																	{p.count} of {analysis.totalBigrams} bigrams ({p.density}%)
 																</span>
 															</div>
 														))}
@@ -288,7 +289,7 @@ export default function KeywordDensityChecker() {
 														3-Word Phrases
 													</h4>
 													<p className='text-[11px] text-gray-500 mb-2'>
-														Word share: (count × 3) ÷ {analysis.totalWords} total words
+														Density: occurrences ÷ {analysis.totalTrigrams} total trigrams
 													</p>
 													<div className='space-y-1.5 max-h-40 overflow-y-auto'>
 														{analysis.threeWordPhrases.map((p, idx) => (
@@ -297,7 +298,7 @@ export default function KeywordDensityChecker() {
 																className='flex items-center justify-between text-xs p-2 bg-gray-50 rounded'>
 																<span className='font-medium text-gray-700 truncate mr-2'>{p.word}</span>
 																<span className='text-blue-600 font-semibold whitespace-nowrap'>
-																	{p.count}x ({p.wordShareCount}/{analysis.totalWords} words = {p.density}%)
+																	{p.count} of {analysis.totalTrigrams} trigrams ({p.density}%)
 																</span>
 															</div>
 														))}

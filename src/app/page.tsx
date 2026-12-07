@@ -40,333 +40,67 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { getUnifiedTools, UNIFIED_CATEGORIES } from "@/lib/tools-catalog";
 
-const allTools = [
-	// SEO Tools
-	{
-		name: "Meta Tag Generator",
-		icon: Code,
-		category: "SEO",
-		href: "/tools/meta-tag-generator",
-	},
-	{
-		name: "Favicon Generator",
-		icon: ImageIcon,
-		category: "SEO",
-		href: "/tools/favicon-generator",
-	},
-	{
-		name: "Domain Age Checker",
-		icon: Calendar,
-		category: "SEO",
-		href: "/tools/domain-age-checker",
-	},
-	{
-		name: "Domain IP Lookup",
-		icon: Globe,
-		category: "SEO",
-		href: "/tools/domain-ip-lookup",
-	},
-	{
-		name: "WordPress Detector",
-		icon: Search,
-		category: "SEO",
-		href: "/tools/wordpress-detector",
-	},
-	{
-		name: "My IP Address",
-		icon: Globe,
-		category: "SEO",
-		href: "/tools/my-ip-address",
-	},
-	{
-		name: "Keyword Density Checker",
-		icon: TrendingUp,
-		category: "SEO",
-		href: "/tools/keyword-density-checker",
-	},
-	{
-		name: "Robots.txt Generator",
-		icon: Shield,
-		category: "SEO",
-		href: "/tools/robots-generator",
-	},
-	{
-		name: "Sitemap Generator",
-		icon: Sitemap,
-		category: "SEO",
-		href: "/tools/sitemap-generator",
-	},
-	{
-		name: "Hashtag Generator",
-		icon: Hash,
-		category: "SEO",
-		href: "/tools/hashtag-generator",
-	},
-	{
-		name: "WhatsApp Chat Link Generator",
-		icon: MessageCircle,
-		category: "SEO",
-		href: "/tools/whatsapp-link-generator",
-	},
+const iconMap: Record<string, typeof Globe> = {
+	"robots-generator": Shield,
+	"sitemap-generator": Sitemap,
+	"meta-tag-generator": Code,
+	"keyword-density-checker": TrendingUp,
+	"domain-age-checker": Calendar,
+	"domain-ip-lookup": Globe,
+	"my-ip-address": Globe,
+	"wordpress-detector": Search,
+	"adsense-calculator": DollarSign,
+	"age-calculator": Calendar,
+	"bmi-calculator": Calculator,
+	"emi-calculator": DollarSign,
+	"gpa-converter": GraduationCap,
+	"percentage-calculator": Calculator,
+	"currency-converter": DollarSign,
+	"unit-converter": Ruler,
+	"word-counter": Type,
+	"case-converter": Type,
+	"article-rewriter": Repeat,
+	"text-originality-analyzer": Eye,
+	"text-diff-checker": FileText,
+	"typing-test": Keyboard,
+	"caption-generator": MessageSquare,
+	"lorem-generator": Type,
+	"slug-generator": Hash,
+	"image-compressor": Compress,
+	"image-resizer": Scissors,
+	"jpg-to-png": ArrowUpDown,
+	"png-to-jpg": ArrowUpDown,
+	"png-to-webp": ArrowUpDown,
+	"favicon-generator": ImageIcon,
+	"color-generator": LucideImageIcon,
+	"pdf-merger": FileText,
+	"pdf-splitter": Scissors,
+	"pdf-compressor": Compress,
+	"base64": Code,
+	"json-formatter": Code,
+	"uuid-generator": Hash,
+	"fake-data-generator": Database,
+	"url-encoder-decoder": Globe,
+	"password-generator": Shield,
+	"password-strength-checker": Lock,
+	"url-safety-checker": Shield,
+	"privacy-policy-generator": Shield,
+	"terms-conditions-generator": FileText,
+	"disclaimer-generator": FileText,
+	"qr-generator": Code,
+	"username-generator": User,
+	"hashtag-generator": Hash,
+	"whatsapp-link-generator": MessageCircle,
+};
 
-	// Calculators
-	{
-		name: "Percentage Calculator",
-		icon: Calculator,
-		category: "Calculator",
-		href: "/tools/percentage-calculator",
-	},
-	{
-		name: "BMI Calculator",
-		icon: Calculator,
-		category: "Calculator",
-		href: "/tools/bmi-calculator",
-	},
-	{
-		name: "EMI Calculator",
-		icon: DollarSign,
-		category: "Calculator",
-		href: "/tools/emi-calculator",
-	},
-	{
-		name: "Age Calculator",
-		icon: Calendar,
-		category: "Calculator",
-		href: "/tools/age-calculator",
-	},
-	{
-		name: "Unit Converter",
-		icon: Ruler,
-		category: "Calculator",
-		href: "/tools/unit-converter",
-	},
-	{
-		name: "GPA Converter",
-		icon: GraduationCap,
-		category: "Calculator",
-		href: "/tools/gpa-converter",
-	},
-	{
-		name: "Currency Converter",
-		icon: DollarSign,
-		category: "Calculator",
-		href: "/tools/currency-converter",
-	},
-	{
-		name: "AdSense Revenue Calculator",
-		icon: DollarSign,
-		category: "Calculator",
-		href: "/tools/adsense-calculator",
-	},
+const allTools = getUnifiedTools().map((tool) => ({
+	...tool,
+	icon: iconMap[tool.slug] || Zap,
+}));
 
-	// Generators
-	{
-		name: "Password Generator",
-		icon: Shield,
-		category: "Generator",
-		href: "/tools/password-generator",
-	},
-	{
-		name: "QR Code Generator",
-		icon: Code,
-		category: "Generator",
-		href: "/tools/qr-generator",
-	},
-	{
-		name: "Username Generator",
-		icon: User,
-		category: "Generator",
-		href: "/tools/username-generator",
-	},
-	{
-		name: "Lorem Ipsum Generator",
-		icon: Type,
-		category: "Generator",
-		href: "/tools/lorem-generator",
-	},
-	{
-		name: "UUID Generator",
-		icon: Hash,
-		category: "Generator",
-		href: "/tools/uuid-generator",
-	},
-	{
-		name: "Fake Data Generator",
-		icon: Database,
-		category: "Generator",
-		href: "/tools/fake-data-generator",
-	},
-	{
-		name: "Caption Generator",
-		icon: MessageSquare,
-		category: "Generator",
-		href: "/tools/caption-generator",
-	},
-	{
-		name: "Color Palette Generator",
-		icon: LucideImageIcon,
-		category: "Generator",
-		href: "/tools/color-generator",
-	},
-	{
-		name: "Privacy Policy Generator",
-		icon: Shield,
-		category: "Generator",
-		href: "/tools/privacy-policy-generator",
-	},
-	{
-		name: "Terms & Conditions Generator",
-		icon: FileText,
-		category: "Generator",
-		href: "/tools/terms-conditions-generator",
-	},
-	{
-		name: "Disclaimer Generator",
-		icon: FileText,
-		category: "Generator",
-		href: "/tools/disclaimer-generator",
-	},
-
-	// Text Tools
-	{
-		name: "Word Counter",
-		icon: Type,
-		category: "Text",
-		href: "/tools/word-counter",
-	},
-	{
-		name: "Article Rewriter",
-		icon: Repeat,
-		category: "Text",
-		href: "/tools/article-rewriter",
-	},
-	{
-		name: "Text Originality Analyzer",
-		icon: Eye,
-		category: "Text",
-		href: "/tools/text-originality-analyzer",
-	},
-	{
-		name: "Case Converter",
-		icon: Type,
-		category: "Text",
-		href: "/tools/case-converter",
-	},
-	{
-		name: "Text Diff Checker",
-		icon: FileText,
-		category: "Text",
-		href: "/tools/text-diff-checker",
-	},
-	{
-		name: "Password Strength Checker",
-		icon: Lock,
-		category: "Text",
-		href: "/tools/password-strength-checker",
-	},
-	{
-		name: "Typing Speed Test",
-		icon: Keyboard,
-		category: "Text",
-		href: "/tools/typing-test",
-	},
-	{
-		name: "URL Safety Checker",
-		icon: Shield,
-		category: "Text",
-		href: "/tools/url-safety-checker",
-	},
-	{
-		name: "Slug Generator",
-		icon: Hash,
-		category: "Text",
-		href: "/tools/slug-generator",
-	},
-
-	// Image Tools
-	{
-		name: "Image Compressor",
-		icon: Compress,
-		category: "Image",
-		href: "/tools/image-compressor",
-	},
-	{
-		name: "Image Resizer",
-		icon: Scissors,
-		category: "Image",
-		href: "/tools/image-resizer",
-	},
-	{
-		name: "JPG to PNG Converter",
-		icon: ArrowUpDown,
-		category: "Image",
-		href: "/tools/jpg-to-png",
-	},
-	{
-		name: "PNG to JPG Converter",
-		icon: ArrowUpDown,
-		category: "Image",
-		href: "/tools/png-to-jpg",
-	},
-	{
-		name: "PNG to WebP Converter",
-		icon: ArrowUpDown,
-		category: "Image",
-		href: "/tools/png-to-webp",
-	},
-
-	// Developer Tools
-	{
-		name: "JSON Formatter",
-		icon: Code,
-		category: "Developer",
-		href: "/tools/json-formatter",
-	},
-	{
-		name: "Base64 Encoder/Decoder",
-		icon: Code,
-		category: "Developer",
-		href: "/tools/base64",
-	},
-	{
-		name: "URL Encoder & Decoder",
-		icon: Globe,
-		category: "Developer",
-		href: "/tools/url-encoder-decoder",
-	},
-
-	// PDF Tools
-	{
-		name: "PDF Compressor",
-		icon: Compress,
-		category: "PDF",
-		href: "/tools/pdf-compressor",
-	},
-	{
-		name: "PDF Merger",
-		icon: FileText,
-		category: "PDF",
-		href: "/tools/pdf-merger",
-	},
-	{
-		name: "PDF Splitter",
-		icon: Scissors,
-		category: "PDF",
-		href: "/tools/pdf-splitter",
-	},
-];
-
-const categories = [
-	"All",
-	"SEO",
-	"Calculator",
-	"Generator",
-	"Text",
-	"Image",
-	"Developer",
-	"PDF",
-];
+const categories = ["All", ...UNIFIED_CATEGORIES];
 
 export default function HomePage() {
 	const [searchQuery, setSearchQuery] = useState("");
@@ -493,7 +227,7 @@ export default function HomePage() {
 						<div className='grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4'>
 							{[
 								{ label: 'Free to use', value: '100%' },
-								{ label: 'Tool categories', value: '7' },
+								{ label: 'Tool categories', value: String(UNIFIED_CATEGORIES.length) },
 								{ label: 'Works on all devices', value: 'Mobile' },
 							].map((item) => (
 								<div key={item.label} className='rounded-2xl border border-blue-100 bg-blue-50 p-5 text-center shadow-sm'>
@@ -578,6 +312,9 @@ export default function HomePage() {
 													)}
 													{category === "PDF" && (
 														<FileText className='w-4 h-4 text-white' />
+													)}
+													{category === "Security" && (
+														<Shield className='w-4 h-4 text-white' />
 													)}
 												</div>
 												<h2 className='text-2xl font-bold text-gray-800'>
@@ -725,7 +462,7 @@ export default function HomePage() {
 													Categories
 												</span>
 												<span className='font-bold text-purple-600'>
-													7
+													{UNIFIED_CATEGORIES.length}
 												</span>
 											</div>
 											<div className='flex justify-between'>

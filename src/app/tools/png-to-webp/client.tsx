@@ -6,7 +6,7 @@ import { useState, useRef } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Slider } from "@/components/ui/slider"
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { Upload, Download, ImageIcon, RefreshCw, AlertCircle } from "lucide-react"
@@ -22,7 +22,7 @@ interface ConversionResult {
 
 export default function PNGToWebP() {
   const [file, setFile] = useState<File | null>(null)
-  const [quality, setQuality] = useState("80")
+  const [quality, setQuality] = useState([80])
   const [isConverting, setIsConverting] = useState(false)
   const [progress, setProgress] = useState(0)
   const [result, setResult] = useState<ConversionResult | null>(null)
@@ -110,7 +110,7 @@ export default function PNGToWebP() {
 
       ctx.drawImage(img, 0, 0)
 
-      const qualityFactor = Number.parseInt(quality, 10) / 100
+      const qualityFactor = quality[0] / 100
       const blob = await new Promise<Blob>((resolve, reject) => {
         canvas.toBlob(
           (encoded) => {
@@ -238,7 +238,7 @@ export default function PNGToWebP() {
                         <p className="font-medium">{file?.name}</p>
                         <p className="text-sm text-muted-foreground">{file && formatFileSize(file.size)}</p>
                       </div>
-                      <Button onClick={clearFile} variant="outline" size="sm">
+                      <Button type="button" onClick={clearFile} variant="outline" size="sm">
                         <RefreshCw className="h-4 w-4" />
                       </Button>
                     </div>
@@ -248,25 +248,28 @@ export default function PNGToWebP() {
                       className="w-full h-32 object-contain bg-white rounded border"
                     />
                   </div>
-
-                  <div>
-                    <Label htmlFor="quality">WebP Quality: {quality}%</Label>
-                    <Select value={quality} onValueChange={setQuality}>
-                      <SelectTrigger>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="100">100% (Lossless)</SelectItem>
-                        <SelectItem value="90">90% (Excellent quality)</SelectItem>
-                        <SelectItem value="80">80% (High quality)</SelectItem>
-                        <SelectItem value="70">70% (Good quality)</SelectItem>
-                        <SelectItem value="60">60% (Medium quality)</SelectItem>
-                        <SelectItem value="50">50% (Lower quality, smaller size)</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
                 </div>
               )}
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="webp-quality">WebP Quality</Label>
+                  <span className="text-sm font-medium">{quality[0]}%</span>
+                </div>
+                <Slider
+                  id="webp-quality"
+                  value={quality}
+                  onValueChange={setQuality}
+                  max={100}
+                  min={10}
+                  step={5}
+                  className="w-full"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Smaller file</span>
+                  <span>Better quality</span>
+                </div>
+              </div>
 
               <Button onClick={convertToWebP} disabled={!file || isConverting} className="w-full">
                 <RefreshCw className="h-4 w-4 mr-2" />

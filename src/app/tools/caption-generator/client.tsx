@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge"
 import { Copy, Sparkles, RefreshCw, Heart } from "lucide-react"
 import { toast } from "sonner"
+import { generateCaptionHashtags } from "@/lib/caption-hashtags"
 
 const captionTemplates = {
   motivational: [
@@ -56,20 +57,13 @@ const captionTemplates = {
   ],
 }
 
-const hashtagSuggestions = {
-  motivational: ["#motivation", "#inspiration", "#success", "#goals", "#mindset", "#growth"],
-  funny: ["#funny", "#humor", "#meme", "#lol", "#comedy", "#relatable"],
-  professional: ["#business", "#professional", "#career", "#networking", "#leadership", "#innovation"],
-  lifestyle: ["#lifestyle", "#wellness", "#selfcare", "#mindfulness", "#happiness", "#positivity"],
-  travel: ["#travel", "#wanderlust", "#adventure", "#explore", "#vacation", "#journey"],
-  food: ["#food", "#foodie", "#delicious", "#yummy", "#cooking", "#recipe"],
-}
-
 export default function CaptionGenerator() {
   const [topic, setTopic] = useState("")
   const [tone, setTone] = useState("motivational")
   const [generatedCaptions, setGeneratedCaptions] = useState<string[]>([])
   const [selectedCaption, setSelectedCaption] = useState("")
+
+  const suggestedHashtags = generateCaptionHashtags(topic, tone)
 
   const generateCaptions = () => {
     if (!topic.trim()) {
@@ -85,7 +79,7 @@ export default function CaptionGenerator() {
   }
 
   const copyCaption = (caption: string) => {
-    const hashtags = hashtagSuggestions[tone as keyof typeof hashtagSuggestions].join(" ")
+    const hashtags = suggestedHashtags.join(" ")
     const fullCaption = `${caption}\n\n${hashtags}`
     navigator.clipboard.writeText(fullCaption)
     toast.success("Caption copied with hashtags!")
@@ -108,7 +102,7 @@ export default function CaptionGenerator() {
       toast.error("No caption to copy")
       return
     }
-    const hashtags = hashtagSuggestions[tone as keyof typeof hashtagSuggestions].join(" ")
+    const hashtags = suggestedHashtags.join(" ")
     const fullCaption = `${selectedCaption}\n\n${hashtags}`
     navigator.clipboard.writeText(fullCaption)
     toast.success("Custom caption copied with hashtags!")
@@ -173,7 +167,7 @@ export default function CaptionGenerator() {
               <div>
                 <Label className="text-sm">Suggested Hashtags</Label>
                 <div className="flex flex-wrap gap-1 mt-2">
-                  {hashtagSuggestions[tone as keyof typeof hashtagSuggestions].map((hashtag, index) => (
+                  {suggestedHashtags.map((hashtag, index) => (
                     <Badge key={index} variant="secondary" className="text-xs">
                       {hashtag}
                     </Badge>

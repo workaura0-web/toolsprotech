@@ -114,6 +114,12 @@ export default function RobotsGenerator() {
 						disallow: ["/admin/", "/private/", "/wp-admin/"],
 					},
 				]);
+				if (!crawlDelay.trim()) {
+					setCrawlDelay("10");
+				}
+				if (!sitemap.trim()) {
+					setSitemap("https://example.com/sitemap.xml");
+				}
 				break;
 		}
 	};
@@ -337,7 +343,7 @@ export default function RobotsGenerator() {
 										id='crawl-delay'
 										type='number'
 										min='0'
-										placeholder='10'
+										placeholder='e.g., 10 (optional)'
 										value={crawlDelay}
 										onChange={(e) =>
 											setCrawlDelay(e.target.value)
@@ -350,7 +356,7 @@ export default function RobotsGenerator() {
 									</Label>
 									<Input
 										id='sitemap-url'
-										placeholder='https://example.com/sitemap.xml'
+										placeholder='e.g., https://example.com/sitemap.xml (optional)'
 										value={sitemap}
 										onChange={(e) =>
 											setSitemap(e.target.value)

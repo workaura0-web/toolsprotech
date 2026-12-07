@@ -181,14 +181,14 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		keywords: ["keyword density checker", "keyword frequency analyzer", "seo content optimizer", "keyword ratio tool", "keyword stuffing checker"],
 		category: "SEO",
 		quickDefinition: "A keyword density checker counts how frequently individual words and short phrases appear in your text relative to total word count so you can spot awkward repetition.",
-		specificationSummary: "Density percentages divide term occurrences by the active token count (excluding stop words when checked):",
-		formulaTitle: "Keyword Density Formula",
-		syntaxOrFormula: "Keyword Density (%) = (Count of Specific Keyword ÷ Total Word Count in Text) × 100",
+		specificationSummary: "Single-word density divides occurrences by total words, while 2-word and 3-word phrase density divides occurrences by total bigrams (Total Words - 1) or trigrams (Total Words - 2):",
+		formulaTitle: "Keyword Density Formulas",
+		syntaxOrFormula: "Single-Word Density (%) = (Count ÷ Total Words) × 100\nPhrase Density (%) = (Phrase Count ÷ Total N-Grams) × 100\n(Total Bigrams = Total Words - 1, Total Trigrams = Total Words - 2)",
 		workedExample: {
 			title: "22-word email copy density check",
 			inputSummary: "Target Keyword: 'email marketing'; Content Text (22 words): 'Good email marketing depends on clear subject lines. Consistent email marketing also builds reader trust when every weekly message delivers useful advice.' (stop-word filter unchecked)",
-			outputSummary: "Total words: 22 | Target phrase 'email marketing': 2 occurrences | Single token 'email': 2 occurrences (9.09%) | Single token 'marketing': 2 occurrences (9.09%)",
-			explanation: "In a short 22-word sample, repeating a two-word phrase twice raises individual token density above 9%, signaling you should expand context before publishing.",
+			outputSummary: "Total words: 22 (21 bigrams) | Target phrase 'email marketing': 2 of 21 bigrams (9.52%) | Single token 'email': 2 of 22 words (9.09%) | Single token 'marketing': 2 of 22 words (9.09%)",
+			explanation: "In a short 22-word sample, repeating a two-word phrase twice gives 9.52% bigram density and 9.09% single-word density, signaling you should expand context before publishing.",
 		},
 		screenPreview: {
 			caption: "Static interface preview — Keyword Density Checker (sample input and output)",
@@ -200,7 +200,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			],
 			actionLabel: "Analyze Keyword Density",
 			resultLabel: "Density breakdown",
-			resultValue: "22 words • 'email marketing' (2 matches) • Top 1-word & 2-word frequencies",
+			resultValue: "22 words • 'email marketing' (9.52% of bigrams) • Top 1-word, 2-word & 3-word frequencies",
 		},
 		keyFeatures: [
 			"Optional Target Keyword or Phrase lookup alongside full-text frequency tables",
@@ -217,7 +217,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		faqs: [
 			{ question: "Is there a strict ideal keyword density percentage for Google?", answer: "No fixed ratio guarantees rankings, but keeping primary terms roughly around 1%–2% naturally in long articles avoids repetitive phrasing that hurts readability." },
 			{ question: "Why should I exclude stop words during analysis?", answer: "Common words like 'the', 'and', and 'for' normally top raw frequency lists; filtering them highlights the actual topics your draft emphasizes." },
-			{ question: "What is the difference between 1-word and 2-word/3-word frequency?", answer: "1-word counts track isolated terms such as 'email', while 2-word and 3-word counts spot multi-word queries such as 'email marketing' or 'subject line tips'." },
+			{ question: "What is the difference between 1-word and 2-word/3-word frequency?", answer: "1-word density divides word count by total words, while 2-word and 3-word phrase densities divide phrase occurrences by total bigrams (words - 1) or trigrams (words - 2)." },
 		],
 		industryUseCases: [
 			"Editors catching repeated phrases in long-form tutorials before publishing",

@@ -76,6 +76,7 @@ const rawBlogPosts: RawBlogPost[] = [
         text: [
           "Strong technical setup only succeeds when the article itself reads naturally and loads fast on mobile devices. Before hitting publish, paste your finished draft into the Word & Character Counter to review total word count, sentence balance, and estimated reading time, then run it through the Keyword Density Checker with 'Exclude common English stop words' enabled. If a single target phrase climbs past 3%–4% density in a short post, rewrite repetitive sentences with clearer explanations or real worked examples rather than forcing exact-match repetition.",
           "Finally, inspect every screenshot and header graphic before uploading. An unoptimized 2.5 MB PNG screenshot stalls Largest Contentful Paint on 4G mobile networks. Resize oversized photos with the Image Resizer to match your article column width, and convert heavy transparent PNG graphics to WebP with the PNG to WebP Converter or compress large JPEGs in the Image Compressor. If you distribute campaign URLs across newsletters or social posts, build clean discovery helpers using the Hashtag Generator or WhatsApp Chat Link Generator for reader inquiries. Pairing clean HTML semantics, honest metadata, verified domain health, and fast image delivery puts small independent blogs on solid technical footing without spending a dollar on software subscriptions.",
+          "To make sure these technical checks stick as your archive grows, schedule a quarterly maintenance pass across your ten highest-traffic posts. Confirm canonical tags point cleanly to preferred HTTPS URLs, check internal category links for any retired slugs, verify mobile viewport wrapping on tables and code snippets, and re-run DNS and registration checks whenever switching hosts or renewing domain names. Consistent upkeep prevents minor configuration drift from compounding into lost search visibility over time.",
         ],
       },
     ],
@@ -135,6 +136,9 @@ const rawBlogPosts: RawBlogPost[] = [
         text: [
           "Long-term domain strength grows naturally when technical cleanliness supports genuinely useful content. Start by verifying that your root robots.txt (built with the Robots.txt Generator) leaves public guides crawlable and links directly to a clean XML sitemap (built or audited with the XML Sitemap Generator) containing only live HTTP 200 canonical URLs with accurate lastmod dates.",
           "Pair crawl hygiene with disciplined page optimization: craft distinct titles and descriptions in the Meta Tag Generator, resize and convert heavy visuals using Image Resizer and PNG to WebP Converter so Core Web Vitals stay fast on mobile networks, and track what improves each quarter—broken links repaired, orphaned articles linked cleanly from category hubs, and outdated tutorials refreshed with verified numbers. Consistent craftsmanship across infrastructure and content compounds steadily into lasting search and advertiser trust.",
+          "Beyond technical DNS and registration hygiene, document clear ownership and editorial accountability directly on your domain. Visitors and platform reviewers look for an accessible About page explaining who maintains the property, a Contact route with a real monitored email address, transparent Privacy Policy and Terms pages without placeholder brackets, and consistent HTTPS redirects across apex and www subdomains. Checking whether both http://yourdomain.com and https://www.yourdomain.com settle onto one single canonical HTTPS URL prevents split indexing and mixed-content browser warnings.",
+          "Finally, keep an ongoing DNS change log whenever you edit MX records, SPF or DMARC email authentication TXT strings, nameserver delegations, or CDN proxy rules. Recording the previous values, TTL settings, and verification results from Domain IP Lookup makes troubleshooting fast if an email delivery drop or routing glitch ever appears days later. Reliable infrastructure paired with honest, verifiable editorial pages turns a newly registered domain into a durable digital asset that sustains search traffic and partner confidence year after year.",
+          "Another worthwhile habit before switching hosting providers or launching a subdomain is comparing authoritative nameserver propagation across multiple record types. A domain's web server may already answer on the new IPv4 address via its A record while MX mail routing or SPF TXT records remain tied to legacy third-party email providers. Checking A, AAAA, MX, NS, and TXT outputs together in Domain IP Lookup confirms that publishing changes will not accidentally disrupt transactional contact-form messages, domain verification records, or TLS certificate renewals during cutover. Documenting each verification check also gives site maintainers an auditable baseline whenever troubleshooting unexpected CDN edge IP shifts or temporary registry hold statuses.",
         ],
       },
     ],
@@ -198,7 +202,7 @@ const rawBlogPosts: RawBlogPost[] = [
     title: "Image Optimization Tips for Websites: Formats, Resizing & Core Web Vitals",
     description:
       "Practical image optimization workflow covering pixel sizing, JPEG vs PNG vs WebP trade-offs, transparency handling, and reducing Largest Contentful Paint.",
-    category: "SEO",
+    category: "Image",
     publishedAt: "July 14, 2026",
     content: [
       {
@@ -333,7 +337,7 @@ const rawBlogPosts: RawBlogPost[] = [
       {
         heading: "3. Eliminate exaggerated claims and unverified social proof",
         text: [
-          "Reviewers spot fabricated credibility immediately. Audit every headline, About blurb, FAQ, structured data block, and meta description for unsupported claims. Remove vague audience boasts if you cannot document them, avoid blanket privacy promises on pages that forward domain or currency queries to server API routes, state exact real counts (such as 50 tools across 7 categories rather than fuzzy plus signs or inflated totals), and describe every utility strictly as what its code actually performs.",
+          "Reviewers spot fabricated credibility immediately. Audit every headline, About blurb, FAQ, structured data block, and meta description for unsupported claims. Remove vague audience boasts if you cannot document them, avoid blanket privacy promises on pages that forward domain or currency queries to server API routes, state exact real counts (such as 50 tools across 8 categories rather than fuzzy plus signs or inflated totals), and describe every utility strictly as what its code actually performs.",
           "Be especially careful on About and Contact pages. Replace invented company personas, fictional engineering teams, unreachable mailboxes, or simulated contact forms claiming a guaranteed 24-hour team reply when no mail backend exists. Stating clearly who operates the site, how tools run, when the site launched, and when content was last updated gives reviewers concrete trust signals without pretending to be larger than reality.",
         ],
       },
@@ -344,7 +348,10 @@ const rawBlogPosts: RawBlogPost[] = [
           "Walk through a final pre-submission verification pass just like a site reliability check: open your homepage, every category page, at least ten individual tool pages, your About and Contact pages, all four legal documents, and every article on your blog. Confirm zero placeholder template strings remain where real facts belong, check that Search Console indexes your canonical HTTPS URLs cleanly without redirect chains, and verify your robots.txt and XML sitemap match live routes one-for-one.",
           "Also check your public site navigation and mobile experience on real small viewports before applying. Reviewers frequently open sites on phone-sized screens where overlapping floating buttons, broken dropdowns, clipped horizontal tables, or slow unresponsive interactive cards create an immediate poor impression even when desktop pages render cleanly. Verify that header menus, footer legal links, non-obstructive cookie notices, and dark-on-light text contrast behave reliably across both phones and desktop monitors.",
           "Inspect your generated XML sitemap directly as well: confirm that every listed URL resolves cleanly with HTTP 200, reflects genuine per-page update timestamps rather than identical placeholder dates, and excludes retired or redirected routes completely.",
+          "Check category taxonomy and internal linking consistency as a final polish step: make sure every tool's category badge matches your homepage tabs, directory filters, and breadcrumb links without conflicting labels, and confirm every blog post links to genuinely relevant utilities inside the matching topic area rather than dumping unrelated SEO links onto image or PDF tutorials.",
           "After completing content, functional, and policy cleanup, verify every URL in your XML sitemap returns HTTP 200 cleanly, confirm zero links point to deleted pages, give search engines time to recrawl updated pages, and only then submit your site for review. Patience combined with visible craftsmanship—real working utilities, distinct technical documentation, transparent ownership, and consistent legal disclosures—builds a publication worth approving and worth visiting long after review completes.",
+          "Once approved, keep measuring real user behavior rather than relying solely on automated scores: track which utilities visitors actually finish using, monitor server logs or API error rates for upstream DNS and geolocation edge cases, and keep worked examples synchronized whenever a tool's scoring scale or output formatting evolves. Treating post-approval quality as an ongoing discipline safeguards both user satisfaction and long-term ad monetization stability.",
+          "Just as importantly, make sure your site maintains a clear visual hierarchy between helpful content and any future ad placements. Reserve comfortable spacing above and below interactive tool controls, never mimic download or calculate buttons with promotional banners, keep legal footer links and cookie-preference controls easy to tap on narrow phone screens, and maintain crisp dark-on-light contrast across forms, labels, and tables. A calm, uncluttered reading and tool-execution experience consistently lowers bounce rates, encourages repeat visits from bookmarks, and keeps your publication aligned with publisher quality policies over the long run.",
         ],
       },
     ],
@@ -353,7 +360,7 @@ const rawBlogPosts: RawBlogPost[] = [
 
 export const blogPosts: BlogPost[] = rawBlogPosts.map((post) => {
   const words = countBlogWords(post);
-  const minutes = Math.max(1, Math.ceil(words / 200));
+  const minutes = Math.max(1, Math.round(words / 200));
   return {
     ...post,
     author: post.author || SITE_AUTHOR,

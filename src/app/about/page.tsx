@@ -21,11 +21,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
 	title: `About ${SITE_NAME} – Tools, Architecture & Operator Details`,
-	description: `Learn what ${SITE_NAME} offers across 50 free online tools in 7 categories, how tools process data, and who operates the site.`,
+	description: `Learn what ${SITE_NAME} offers across 50 free online tools in 8 categories, how tools process data, and who operates the site.`,
 	alternates: { canonical: `${SITE_URL}/about` },
 	openGraph: {
 		title: `About ${SITE_NAME} – Tools, Architecture & Operator Details`,
-		description: `Learn what ${SITE_NAME} offers across 50 free online tools in 7 categories, how tools process data, and who operates the site.`,
+		description: `Learn what ${SITE_NAME} offers across 50 free online tools in 8 categories, how tools process data, and who operates the site.`,
 		url: `${SITE_URL}/about`,
 		siteName: SITE_NAME,
 		type: "website",
@@ -46,7 +46,7 @@ export default function AboutPage() {
 				name: SITE_OWNER,
 			},
 			description:
-				"ToolsProTech provides 50 free online utilities across 7 categories with no account registration required.",
+				"ToolsProTech provides 50 free online utilities across 8 categories with no account registration required.",
 			contactPoint: {
 				"@type": "ContactPoint",
 				email: SITE_EMAIL,
@@ -69,9 +69,9 @@ export default function AboutPage() {
 					</h1>
 					<p className='text-lg md:text-xl text-slate-600 leading-relaxed'>
 						{SITE_NAME} is a collection of 50 free web utilities
-						organized across 7 categories—SEO, Calculators,
-						Generators, Text, Image, PDF, and Developer tools—with
-						no registration required.
+						organized across 8 categories—SEO, Calculators,
+						Text, Image, PDF, Security, Developer, and Generator
+						tools—with no registration required.
 					</p>
 				</div>
 
@@ -185,7 +185,7 @@ export default function AboutPage() {
 							<Layers className='w-6 h-6' />
 						</div>
 						<h2 className='text-lg font-bold text-slate-900 mb-2'>
-							50 Tools, 7 Categories
+							50 Tools, 8 Categories
 						</h2>
 						<p className='text-sm text-slate-600 leading-relaxed'>
 							Covers SEO checks, calculators, generators, text

@@ -25,12 +25,17 @@ export type TargetKeywordAnalysis = {
 	keyword: string;
 	count: number;
 	wordShareCount: number;
+	denominator: number;
+	isPhrase: boolean;
+	phraseLength: number;
 	density: string;
 	recommendation: { text: string; color: string };
 };
 
 export type KeywordDensityReport = {
 	totalWords: number;
+	totalBigrams: number;
+	totalTrigrams: number;
 	uniqueWords: number;
 	keywordDensities: KeywordDensityItem[];
 	twoWordPhrases: KeywordDensityItem[];
@@ -58,6 +63,9 @@ export function analyzeKeywordDensityText(
 	const totalWords = allWords.length;
 	if (totalWords === 0) return null;
 
+	const totalBigrams = Math.max(0, totalWords - 1);
+	const totalTrigrams = Math.max(0, totalWords - 2);
+
 	const filteredWords = filterStopWords
 		? allWords.filter((w) => !STOP_WORDS.has(w) && w.length > 1)
 		: allWords;
@@ -78,32 +86,45 @@ export function analyzeKeywordDensityText(
 		}));
 
 	const twoWordMap: Record<string, number> = {};
+	const twoWordRawMap: Record<string, number> = {};
 	for (let i = 0; i < allWords.length - 1; i++) {
 		const w1 = allWords[i];
 		const w2 = allWords[i + 1];
-		if (filterStopWords && STOP_WORDS.has(w1) && STOP_WORDS.has(w2)) continue;
 		const phrase = `${w1} ${w2}`;
+		twoWordRawMap[phrase] = (twoWordRawMap[phrase] || 0) + 1;
+		if (filterStopWords && STOP_WORDS.has(w1) && STOP_WORDS.has(w2)) continue;
 		twoWordMap[phrase] = (twoWordMap[phrase] || 0) + 1;
 	}
-	const twoWordPhrases: KeywordDensityItem[] = Object.entries(twoWordMap)
-		.filter(([, count]) => count > 1)
-		.sort(([, a], [, b]) => b - a)
-		.slice(0, 10)
-		.map(([word, count]) => {
-			const wordShareCount = Math.min(totalWords, count * 2);
-			return {
-				word,
-				count,
-				wordShareCount,
-				density: ((wordShareCount / totalWords) * 100).toFixed(2),
-			};
-		});
+	const twoWordEntries = Object.entries(twoWordMap);
+	const repeatedTwoWord = twoWordEntries.filter(([, count]) => count > 1);
+	const chosenTwoWord =
+		repeatedTwoWord.length > 0
+			? repeatedTwoWord
+			: twoWordEntries.length > 0
+			? twoWordEntries
+			: Object.entries(twoWordRawMap);
+
+	const twoWordPhrases: KeywordDensityItem[] =
+		totalBigrams > 0
+			? chosenTwoWord
+					.sort(([, a], [, b]) => b - a)
+					.slice(0, 10)
+					.map(([word, count]) => ({
+						word,
+						count,
+						wordShareCount: Math.min(totalWords, count * 2),
+						density: ((count / totalBigrams) * 100).toFixed(2),
+					}))
+			: [];
 
 	const threeWordMap: Record<string, number> = {};
+	const threeWordRawMap: Record<string, number> = {};
 	for (let i = 0; i < allWords.length - 2; i++) {
 		const w1 = allWords[i];
 		const w2 = allWords[i + 1];
 		const w3 = allWords[i + 2];
+		const phrase = `${w1} ${w2} ${w3}`;
+		threeWordRawMap[phrase] = (threeWordRawMap[phrase] || 0) + 1;
 		if (
 			filterStopWords &&
 			STOP_WORDS.has(w1) &&
@@ -112,44 +133,53 @@ export function analyzeKeywordDensityText(
 		) {
 			continue;
 		}
-		const phrase = `${w1} ${w2} ${w3}`;
 		threeWordMap[phrase] = (threeWordMap[phrase] || 0) + 1;
 	}
-	const threeWordPhrases: KeywordDensityItem[] = Object.entries(threeWordMap)
-		.filter(([, count]) => count > 1)
-		.sort(([, a], [, b]) => b - a)
-		.slice(0, 10)
-		.map(([word, count]) => {
-			const wordShareCount = Math.min(totalWords, count * 3);
-			return {
-				word,
-				count,
-				wordShareCount,
-				density: ((wordShareCount / totalWords) * 100).toFixed(2),
-			};
-		});
+	const threeWordEntries = Object.entries(threeWordMap);
+	const chosenThreeWord =
+		threeWordEntries.length > 0 ? threeWordEntries : Object.entries(threeWordRawMap);
+
+	// Always return 3-word n-grams when totalWords >= 3 (even if every trigram appears once)
+	const threeWordPhrases: KeywordDensityItem[] =
+		totalTrigrams > 0
+			? chosenThreeWord
+					.sort(([, a], [, b]) => b - a)
+					.slice(0, 10)
+					.map(([word, count]) => ({
+						word,
+						count,
+						wordShareCount: Math.min(totalWords, count * 3),
+						density: ((count / totalTrigrams) * 100).toFixed(2),
+					}))
+			: [];
 
 	let targetAnalysis: TargetKeywordAnalysis | null = null;
 	if (target.trim()) {
 		const targetWords = target.toLowerCase().match(/\b[a-z0-9']+\b/g) || [];
+		const phraseLength = Math.max(1, targetWords.length);
+		const isPhrase = phraseLength > 1;
+		const denominator = Math.max(1, allWords.length - phraseLength + 1);
 		let targetCount = 0;
-		if (targetWords.length === 1) {
+		if (phraseLength === 1 && targetWords.length === 1) {
 			targetCount = allWords.filter((w) => w === targetWords[0]).length;
-		} else if (targetWords.length > 1) {
-			for (let i = 0; i <= allWords.length - targetWords.length; i++) {
+		} else if (isPhrase && allWords.length >= phraseLength) {
+			for (let i = 0; i <= allWords.length - phraseLength; i++) {
 				if (targetWords.every((tw, offset) => allWords[i + offset] === tw)) {
 					targetCount++;
 				}
 			}
 		}
 
-		const wordShareCount = Math.min(totalWords, targetCount * Math.max(1, targetWords.length));
-		const targetDensity = ((wordShareCount / totalWords) * 100).toFixed(2);
+		const wordShareCount = Math.min(totalWords, targetCount * phraseLength);
+		const targetDensity = ((targetCount / denominator) * 100).toFixed(2);
 
 		targetAnalysis = {
 			keyword: target.trim(),
 			count: targetCount,
 			wordShareCount,
+			denominator,
+			isPhrase,
+			phraseLength,
 			density: targetDensity,
 			recommendation: getKeywordRecommendation(Number.parseFloat(targetDensity)),
 		};
@@ -162,6 +192,8 @@ export function analyzeKeywordDensityText(
 
 	return {
 		totalWords,
+		totalBigrams,
+		totalTrigrams,
 		uniqueWords: new Set(allWords).size,
 		keywordDensities,
 		twoWordPhrases,

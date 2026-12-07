@@ -21,65 +21,7 @@ import {
 	Globe,
 } from "lucide-react";
 import { toast } from "sonner";
-
-interface SafetyResult {
-	url: string;
-	status: "safe" | "suspicious" | "dangerous" | "unknown";
-	score: number;
-	checks: {
-		https: boolean;
-		validDomain: boolean;
-		noSuspiciousKeywords: boolean;
-		notBlacklisted: boolean;
-		validTLD: boolean;
-		noPhishing: boolean;
-	};
-	details: {
-		domain: string;
-		protocol: string;
-		tld: string;
-		isShortened: boolean;
-		redirects: string[];
-	};
-	warnings: string[];
-	recommendations: string[];
-}
-
-const suspiciousKeywords = [
-	"free-money",
-	"click-here",
-	"urgent",
-	"limited-time",
-	"act-now",
-	"congratulations",
-	"winner",
-	"prize",
-	"lottery",
-	"inheritance",
-];
-
-const commonTLDs = [
-	"com",
-	"org",
-	"net",
-	"edu",
-	"gov",
-	"mil",
-	"int",
-	"co",
-	"io",
-	"ly",
-	"me",
-];
-
-const shorteners = [
-	"bit.ly",
-	"tinyurl.com",
-	"t.co",
-	"goo.gl",
-	"ow.ly",
-	"short.link",
-];
+import { analyzeUrlSafety, type SafetyResult } from "@/lib/url-safety";
 
 export default function URLSafetyChecker() {
 	const [url, setUrl] = useState("");
@@ -92,167 +34,16 @@ export default function URLSafetyChecker() {
 			return;
 		}
 
-		// Basic URL validation
+		setIsChecking(true);
 		try {
-			new URL(url.startsWith("http") ? url : `https://${url}`);
+			const nextResult = analyzeUrlSafety(url);
+			setResult(nextResult);
+			toast.success("URL safety check completed!");
 		} catch {
 			toast.error("Please enter a valid URL");
-			return;
-		}
-
-		setIsChecking(true);
-
-		// Simulate checking process
-		await new Promise((resolve) => setTimeout(resolve, 2000));
-
-		try {
-			const urlObj = new URL(
-				url.startsWith("http") ? url : `https://${url}`
-			);
-
-			const checks = {
-				https: urlObj.protocol === "https:",
-				validDomain: isValidDomain(urlObj.hostname),
-				noSuspiciousKeywords: !hasSuspiciousKeywords(url),
-				notBlacklisted: !isBlacklisted(urlObj.hostname),
-				validTLD: hasValidTLD(urlObj.hostname),
-				noPhishing: !isPhishingPattern(url),
-			};
-
-			let score = 0;
-			if (checks.https) score += 20;
-			if (checks.validDomain) score += 15;
-			if (checks.noSuspiciousKeywords) score += 15;
-			if (checks.notBlacklisted) score += 25;
-			if (checks.validTLD) score += 10;
-			if (checks.noPhishing) score += 15;
-
-			const status = getStatus(score);
-			const warnings = generateWarnings(checks, urlObj);
-			const recommendations = generateRecommendations(checks, urlObj);
-
-			const details = {
-				domain: urlObj.hostname,
-				protocol: urlObj.protocol,
-				tld: urlObj.hostname.split(".").pop() || "",
-				isShortened: isURLShortener(urlObj.hostname),
-				redirects: [], // Simplified for demo
-			};
-
-			setResult({
-				url: urlObj.toString(),
-				status,
-				score,
-				checks,
-				details,
-				warnings,
-				recommendations,
-			});
-
-			toast.success("URL safety check completed!");
-		} catch (error) {
-			toast.error("Error checking URL. Please try again.");
 		} finally {
 			setIsChecking(false);
 		}
-	};
-
-	const isValidDomain = (domain: string) => {
-		const domainRegex =
-			/^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]\.[a-zA-Z]{2,}$/;
-		return domainRegex.test(domain);
-	};
-
-	const hasSuspiciousKeywords = (url: string) => {
-		return suspiciousKeywords.some((keyword) =>
-			url.toLowerCase().includes(keyword)
-		);
-	};
-
-	const isBlacklisted = (domain: string) => {
-		// Simplified blacklist check
-		const blacklist = ["malicious-site.com", "phishing-example.net"];
-		return blacklist.includes(domain.toLowerCase());
-	};
-
-	const hasValidTLD = (domain: string) => {
-		const tld = domain.split(".").pop()?.toLowerCase();
-		return tld ? commonTLDs.includes(tld) : false;
-	};
-
-	const isPhishingPattern = (url: string) => {
-		// Check for common phishing patterns
-		const phishingPatterns = [
-			/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/, // IP addresses
-			/[a-z]+-[a-z]+-[a-z]+\.(tk|ml|ga|cf)/, // Suspicious free domains
-			/secure.*update.*account/i,
-			/verify.*account.*immediately/i,
-		];
-
-		return phishingPatterns.some((pattern) => pattern.test(url));
-	};
-
-	const isURLShortener = (domain: string) => {
-		return shorteners.includes(domain.toLowerCase());
-	};
-
-	const getStatus = (score: number): SafetyResult["status"] => {
-		if (score >= 80) return "safe";
-		if (score >= 60) return "suspicious";
-		if (score >= 40) return "dangerous";
-		return "unknown";
-	};
-
-	const generateWarnings = (
-		checks: SafetyResult["checks"],
-		urlObj: URL
-	): string[] => {
-		const warnings = [];
-
-		if (!checks.https)
-			warnings.push(
-				"Connection is not encrypted (HTTP instead of HTTPS)"
-			);
-		if (!checks.validDomain) warnings.push("Domain format appears invalid");
-		if (!checks.noSuspiciousKeywords)
-			warnings.push("URL contains suspicious keywords");
-		if (!checks.notBlacklisted)
-			warnings.push("Domain is on security blacklists");
-		if (!checks.validTLD)
-			warnings.push("Unusual or suspicious top-level domain");
-		if (!checks.noPhishing)
-			warnings.push("URL matches known phishing patterns");
-		if (isURLShortener(urlObj.hostname))
-			warnings.push("Shortened URL - destination is hidden");
-
-		return warnings;
-	};
-
-	const generateRecommendations = (
-		checks: SafetyResult["checks"],
-		urlObj: URL
-	): string[] => {
-		const recommendations = [];
-
-		if (!checks.https)
-			recommendations.push(
-				"Only visit HTTPS websites for secure connections"
-			);
-		if (isURLShortener(urlObj.hostname))
-			recommendations.push("Expand shortened URLs before clicking");
-		if (!checks.notBlacklisted)
-			recommendations.push(
-				"Avoid this website - it's flagged as malicious"
-			);
-
-		recommendations.push(
-			"Verify the website's legitimacy before entering personal information"
-		);
-		recommendations.push(
-			"Use updated antivirus software and browser security features"
-		);
-
-		return recommendations;
 	};
 
 	const getStatusColor = (status: string) => {
@@ -322,6 +113,7 @@ export default function URLSafetyChecker() {
 							</div>
 
 							<Button
+								type='button'
 								onClick={checkURL}
 								disabled={isChecking || !url.trim()}
 								className='w-full'>
@@ -409,18 +201,29 @@ export default function URLSafetyChecker() {
 												) : (
 													<AlertTriangle className='h-4 w-4 text-red-600' />
 												)}
-												<span>Valid Domain Format</span>
+												<span>
+													{result.isIPHost
+														? "Uses Raw IP Address (Not a Domain)"
+														: "Valid Domain Format"}
+												</span>
 											</div>
 											<div className='flex items-center gap-2'>
 												{result.checks
 													.noSuspiciousKeywords ? (
-													<CheckCircle className='h-4 w-4 text-green-600' />
+													<>
+														<CheckCircle className='h-4 w-4 text-green-600' />
+														<span>
+															No Suspicious Keywords
+														</span>
+													</>
 												) : (
-													<AlertTriangle className='h-4 w-4 text-red-600' />
+													<>
+														<AlertTriangle className='h-4 w-4 text-red-600' />
+														<span className='text-red-700 font-medium'>
+															Suspicious Keywords Found ({result.matchedKeywords.join(", ")})
+														</span>
+													</>
 												)}
-												<span>
-													No Suspicious Keywords
-												</span>
 											</div>
 											<div className='flex items-center gap-2'>
 												{result.checks
@@ -469,6 +272,7 @@ export default function URLSafetyChecker() {
 											</Button>
 										)}
 										<Button
+											type='button'
 											onClick={() => setResult(null)}
 											variant='outline'
 											className='flex-1'>

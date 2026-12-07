@@ -58,6 +58,14 @@ const categoryToolLinks: Record<string, Array<{ name: string; slug: string }>> =
     { name: "Image Compressor", slug: "image-compressor" },
     { name: "QR Code Generator", slug: "qr-generator" },
   ],
+  Image: [
+    { name: "Image Compressor", slug: "image-compressor" },
+    { name: "Image Resizer", slug: "image-resizer" },
+    { name: "Favicon Generator", slug: "favicon-generator" },
+    { name: "JPG to PNG", slug: "jpg-to-png" },
+    { name: "PNG to JPG", slug: "png-to-jpg" },
+    { name: "PNG to WebP", slug: "png-to-webp" },
+  ],
   Productivity: [
     { name: "Word Counter", slug: "word-counter" },
     { name: "Text Diff Checker", slug: "text-diff-checker" },
