@@ -26,11 +26,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title: post.title,
             description: post.description,
             siteName: SITE_NAME,
+            images: [{ url: `${SITE_URL}${post.image.src}`, width: post.image.width, height: post.image.height, alt: post.image.alt }],
           },
           twitter: {
             card: "summary_large_image",
             title: post.title,
             description: post.description,
+            images: [`${SITE_URL}${post.image.src}`],
           },
         }
     : { title: `Blog Post | ${SITE_NAME}` };
@@ -57,6 +59,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               "@type": "Article",
               headline: post.title,
               description: post.description,
+              image: `${SITE_URL}${post.image.src}`,
               datePublished: post.publishedAt,
               dateModified: post.updatedAt || post.publishedAt,
               author: { "@type": "Organization", name: post.author },
@@ -91,6 +94,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span>•</span>
             <span>{post.readTime}</span>
           </div>
+
+          <figure className='mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50'>
+            <img
+              src={post.image.src}
+              alt={post.image.alt}
+              width={post.image.width}
+              height={post.image.height}
+              className='block h-auto w-full object-cover'
+            />
+          </figure>
 
           <p className='mt-6 text-base leading-7 text-slate-600 font-medium'>{post.description}</p>
 

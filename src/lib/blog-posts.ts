@@ -1,5 +1,12 @@
 import { SITE_AUTHOR } from "@/lib/constant";
 
+export type BlogPostImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -9,6 +16,7 @@ export type BlogPost = {
   readTime: string;
   publishedAt: string;
   updatedAt?: string;
+  image: BlogPostImage;
   relatedTools?: Array<{ name: string; slug: string }>;
   content: Array<{ heading: string; text: string[] }>;
 };
@@ -41,6 +49,12 @@ const rawBlogPosts: RawBlogPost[] = [
     category: "SEO",
     publishedAt: "February 18, 2026",
     updatedAt: "December 16, 2026",
+    image: {
+      src: "/images/blog/best-free-seo-tools-for-bloggers.webp",
+      alt: "SEO analytics dashboard illustration showing search ranking metrics, traffic trend charts, and a magnifying glass inspecting a webpage",
+      width: 1200,
+      height: 675,
+    },
     relatedTools: [
       { name: "Robots.txt Generator", slug: "robots-generator" },
       { name: "XML Sitemap Generator", slug: "sitemap-generator" },
@@ -100,6 +114,12 @@ const rawBlogPosts: RawBlogPost[] = [
     category: "SEO",
     publishedAt: "April 6, 2026",
     updatedAt: "December 16, 2026",
+    image: {
+      src: "/images/blog/how-to-audit-domain-quality-and-dns.webp",
+      alt: "Domain and DNS audit illustration showing a connected globe, server rack with A, MX, NS, and TXT records, and a verified health-check shield",
+      width: 1200,
+      height: 675,
+    },
     relatedTools: [
       { name: "Domain Age Checker", slug: "domain-age-checker" },
       { name: "Domain IP Lookup", slug: "domain-ip-lookup" },
@@ -170,6 +190,12 @@ const rawBlogPosts: RawBlogPost[] = [
     category: "SEO",
     publishedAt: "May 22, 2026",
     updatedAt: "December 16, 2026",
+    image: {
+      src: "/images/blog/how-to-use-a-keyword-density-checker.webp",
+      alt: "Text analysis illustration depicting an article document with highlighted key phrases paired with a keyword density chart",
+      width: 1200,
+      height: 675,
+    },
     relatedTools: [
       { name: "Keyword Density Checker", slug: "keyword-density-checker" },
       { name: "Word Counter", slug: "word-counter" },
@@ -232,6 +258,12 @@ const rawBlogPosts: RawBlogPost[] = [
     category: "Image",
     publishedAt: "July 14, 2026",
     updatedAt: "December 16, 2026",
+    image: {
+      src: "/images/blog/image-optimization-tips-for-websites.webp",
+      alt: "Image compression illustration showing a large 4.2 MB photo shrinking into a faster 92 KB WebP image",
+      width: 1200,
+      height: 675,
+    },
     relatedTools: [
       { name: "Image Resizer", slug: "image-resizer" },
       { name: "Image Compressor", slug: "image-compressor" },
@@ -294,6 +326,12 @@ const rawBlogPosts: RawBlogPost[] = [
     category: "Productivity",
     publishedAt: "September 9, 2026",
     updatedAt: "December 16, 2026",
+    image: {
+      src: "/images/blog/top-free-website-tools-for-students.webp",
+      alt: "Student study workspace illustration featuring a laptop with essay writing, study checklist notes, and a GPA calculator",
+      width: 1200,
+      height: 675,
+    },
     relatedTools: [
       { name: "Word Counter", slug: "word-counter" },
       { name: "Text Diff Checker", slug: "text-diff-checker" },
@@ -355,6 +393,12 @@ const rawBlogPosts: RawBlogPost[] = [
       "A clear engineering guide to browser caching, CDNs, conditional requests with ETag and If-None-Match, immutable hashed bundles, and stale-while-revalidate headers.",
     category: "Web Performance",
     publishedAt: "December 10, 2026",
+    image: {
+      src: "/images/blog/http-cache-control-etag-guide.webp",
+      alt: "Web caching architecture illustration showing a browser and server exchanging cached HTTP 304 responses around an ETag validator and freshness clock",
+      width: 1200,
+      height: 675,
+    },
     content: [
       {
         heading: "Why HTTP caching determines how fast repeat page views actually feel",
@@ -407,6 +451,12 @@ const rawBlogPosts: RawBlogPost[] = [
       "A clear technical explanation of authoritative vs recursive DNS resolvers, why propagation delays happen, how TTL caching behaves, and how Anycast routes edge traffic.",
     category: "Networking",
     publishedAt: "December 12, 2026",
+    image: {
+      src: "/images/blog/dns-propagation-anycast-ttl-explained.webp",
+      alt: "Global DNS network illustration showing interconnected Anycast server nodes distributed across world regions with TTL caching",
+      width: 1200,
+      height: 675,
+    },
     content: [
       {
         heading: "Why DNS propagation is actually distributed cache expiration",
@@ -457,6 +507,12 @@ const rawBlogPosts: RawBlogPost[] = [
       "Practical frontend design principles covering WCAG luminance contrast ratios, fluid type scales, line lengths, keyboard focus order, and error-tolerant form labeling.",
     category: "Web Design",
     publishedAt: "December 15, 2026",
+    image: {
+      src: "/images/blog/accessible-typography-contrast-forms.webp",
+      alt: "Accessible typography and UI design illustration displaying readable Aa letterforms, WCAG color contrast swatches, and clear focused form fields",
+      width: 1200,
+      height: 675,
+    },
     content: [
       {
         heading: "Why visual clarity and accessibility reinforce each other on every screen",

@@ -160,19 +160,31 @@ export default function HomePage() {
 								<Link
 									key={post.slug}
 									href={`/blog/${post.slug}`}
-									className='group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-5 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all'>
+									className='group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all'>
 									<div>
-										<span className='inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2'>
-											{post.category}
-										</span>
-										<h3 className='font-bold text-slate-900 text-base leading-snug group-hover:text-blue-700'>
-											{post.title}
-										</h3>
-										<p className='mt-2 text-xs leading-5 text-slate-600 line-clamp-3'>
-											{post.description}
-										</p>
+										<div className='aspect-[16/9] w-full overflow-hidden border-b border-slate-200/70 bg-slate-100'>
+											<img
+												src={post.image.src}
+												alt={post.image.alt}
+												width={post.image.width}
+												height={post.image.height}
+												className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]'
+												loading='lazy'
+											/>
+										</div>
+										<div className='p-5 pb-0'>
+											<span className='inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2'>
+												{post.category}
+											</span>
+											<h3 className='font-bold text-slate-900 text-base leading-snug group-hover:text-blue-700'>
+												{post.title}
+											</h3>
+											<p className='mt-2 text-xs leading-5 text-slate-600 line-clamp-3'>
+												{post.description}
+											</p>
+										</div>
 									</div>
-									<div className='mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500'>
+									<div className='mx-5 mb-5 mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500'>
 										<span>{post.updatedAt || post.publishedAt}</span>
 										<span className='font-medium text-blue-600 group-hover:translate-x-0.5 transition-transform'>
 											Read &rarr;

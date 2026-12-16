@@ -201,7 +201,7 @@ export const devSecurityLegalToolsData: Record<string, ToolSEOData> = {
 		],
 		howToSteps: [
 			{ title: "Set Number of Records and Output Format", text: "Choose how many rows to synthesize in Number of Records and select your Output Format." },
-			{ title: "Check Desired Data Fields", text: "Toggle which Data Fields (such as names, emails, or addresses) should appear in each record." },
+			{ title: "Check Desired Data Fields", text: "Toggle which Data Fields (such as names, emails, or job titles) should appear in each record." },
 			{ title: "Click Regenerate, Copy, or Download", text: "Press Regenerate if you want a fresh batch, then click Copy or Download to export." },
 		],
 		faqs: [

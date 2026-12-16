@@ -561,4 +561,22 @@ test("Prompt 10: password strength enforces short/pattern caps, sequential Terms
 	assert.doesNotMatch(genLine, /caption|sample test/i);
 });
 
+test("Prompt 11: all 8 blog posts have valid WebP header images under 150 KB and fake-data-generator omits unsupported addresses", () => {
+	assert.equal(blogPosts.length, 8);
+	for (const post of blogPosts) {
+		assert.match(post.image.src, /^\/images\/blog\/[a-z0-9-]+\.webp$/);
+		assert.equal(post.image.width, 1200);
+		assert.equal(post.image.height, 675);
+		assert.ok(post.image.alt.trim().length >= 20, `Missing descriptive alt on ${post.slug}`);
 
+		const filePath = path.join(process.cwd(), "public", post.image.src.replace(/^\//, ""));
+		assert.equal(fs.existsSync(filePath), true, `Missing WebP asset for ${post.slug}: ${filePath}`);
+		const stat = fs.statSync(filePath);
+		assert.ok(stat.size > 0 && stat.size < 150 * 1024, `${post.slug} WebP exceeds 150 KB: ${stat.size} bytes`);
+	}
+
+	const fakeDataTool = toolsData["fake-data-generator"];
+	assert.ok(fakeDataTool);
+	const serialized = JSON.stringify(fakeDataTool);
+	assert.doesNotMatch(serialized, /\baddresses?\b/i);
+});

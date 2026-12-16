@@ -29,17 +29,29 @@ export default function BlogPage() {
         <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6'>
           {blogPosts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className='group block h-full'>
-              <article className='flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg'>
+              <article className='flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg'>
                 <div>
-                  <div className='mb-4 inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-blue-700'>
-                    {post.category}
+                  <div className='aspect-[16/9] w-full overflow-hidden border-b border-slate-100 bg-slate-50'>
+                    <img
+                      src={post.image.src}
+                      alt={post.image.alt}
+                      width={post.image.width}
+                      height={post.image.height}
+                      className='h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]'
+                      loading='lazy'
+                    />
                   </div>
-                  <h2 className='text-xl font-bold text-slate-900 group-hover:text-blue-700'>
-                    {post.title}
-                  </h2>
-                  <p className='mt-3 text-sm leading-6 text-slate-600'>{post.description}</p>
+                  <div className='p-6 pb-0'>
+                    <div className='mb-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-blue-700'>
+                      {post.category}
+                    </div>
+                    <h2 className='text-xl font-bold text-slate-900 group-hover:text-blue-700'>
+                      {post.title}
+                    </h2>
+                    <p className='mt-3 text-sm leading-6 text-slate-600'>{post.description}</p>
+                  </div>
                 </div>
-                <div className='mt-5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500 space-y-1'>
+                <div className='mx-6 mb-6 mt-5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500 space-y-1'>
                   <div>By {post.author}</div>
                   <div className='flex items-center justify-between'>
                     <span>{post.updatedAt ? `Updated ${post.updatedAt}` : post.publishedAt}</span>
