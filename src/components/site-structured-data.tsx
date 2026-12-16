@@ -19,7 +19,7 @@ export default function SiteStructuredData() {
 				caption: SITE_NAME,
 			},
 			founder: {
-				"@type": "Person",
+				"@type": "Organization",
 				name: SITE_OWNER,
 			},
 			contactPoint: [

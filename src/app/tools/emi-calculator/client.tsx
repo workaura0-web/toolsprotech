@@ -1,46 +1,41 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useMemo, useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { DollarSign, Calculator, PieChart } from "lucide-react"
 
+function computeEMIBreakdown(principal: number, annualRate: number, years: number) {
+  const rate = annualRate / 12 / 100
+  const tenure = years * 12
+
+  if (principal <= 0 || tenure <= 0) {
+    return { emi: 0, totalAmount: 0, totalInterest: 0 }
+  }
+  if (rate === 0) {
+    return { emi: principal / tenure, totalAmount: principal, totalInterest: 0 }
+  }
+  const calculatedEMI = (principal * rate * Math.pow(1 + rate, tenure)) / (Math.pow(1 + rate, tenure) - 1)
+  const calculatedTotalAmount = calculatedEMI * tenure
+  const calculatedTotalInterest = calculatedTotalAmount - principal
+  return {
+    emi: calculatedEMI,
+    totalAmount: calculatedTotalAmount,
+    totalInterest: calculatedTotalInterest,
+  }
+}
+
 export default function EMICalculator() {
   const [loanAmount, setLoanAmount] = useState([500000])
   const [interestRate, setInterestRate] = useState([10])
   const [loanTenure, setLoanTenure] = useState([20])
-  const [emi, setEmi] = useState(0)
-  const [totalAmount, setTotalAmount] = useState(0)
-  const [totalInterest, setTotalInterest] = useState(0)
 
-  const calculateEMI = () => {
-    const principal = loanAmount[0]
-    const rate = interestRate[0] / 12 / 100 // Monthly interest rate
-    const tenure = loanTenure[0] * 12 // Total months
-
-    if (rate === 0) {
-      // If interest rate is 0, EMI is simply principal/tenure
-      const calculatedEMI = principal / tenure
-      setEmi(calculatedEMI)
-      setTotalAmount(principal)
-      setTotalInterest(0)
-    } else {
-      // EMI formula: P * r * (1 + r)^n / ((1 + r)^n - 1)
-      const calculatedEMI = (principal * rate * Math.pow(1 + rate, tenure)) / (Math.pow(1 + rate, tenure) - 1)
-      const calculatedTotalAmount = calculatedEMI * tenure
-      const calculatedTotalInterest = calculatedTotalAmount - principal
-
-      setEmi(calculatedEMI)
-      setTotalAmount(calculatedTotalAmount)
-      setTotalInterest(calculatedTotalInterest)
-    }
-  }
-
-  useEffect(() => {
-    calculateEMI()
-  }, [loanAmount, interestRate, loanTenure])
+  const { emi, totalAmount, totalInterest } = useMemo(
+    () => computeEMIBreakdown(loanAmount[0], interestRate[0], loanTenure[0]),
+    [loanAmount, interestRate, loanTenure]
+  )
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {

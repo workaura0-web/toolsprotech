@@ -36,44 +36,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : { title: `Blog Post | ${SITE_NAME}` };
 }
 
-const categoryToolLinks: Record<string, Array<{ name: string; slug: string }>> = {
-  SEO: [
-    { name: "Domain IP Lookup", slug: "domain-ip-lookup" },
-    { name: "WordPress Detector", slug: "wordpress-detector" },
-    { name: "Robots.txt Generator", slug: "robots-generator" },
-    { name: "XML Sitemap Generator", slug: "sitemap-generator" },
-    { name: "Domain Age Checker", slug: "domain-age-checker" },
-    { name: "Keyword Density Checker", slug: "keyword-density-checker" },
-    { name: "Meta Tag Generator", slug: "meta-tag-generator" },
-  ],
-  Adsense: [
-    { name: "AdSense Revenue Calculator", slug: "adsense-calculator" },
-    { name: "Percentage Calculator", slug: "percentage-calculator" },
-    { name: "Word Counter", slug: "word-counter" },
-    { name: "Privacy Policy Generator", slug: "privacy-policy-generator" },
-  ],
-  UX: [
-    { name: "Favicon Generator", slug: "favicon-generator" },
-    { name: "Color Palette Generator", slug: "color-generator" },
-    { name: "Image Compressor", slug: "image-compressor" },
-    { name: "QR Code Generator", slug: "qr-generator" },
-  ],
-  Image: [
-    { name: "Image Compressor", slug: "image-compressor" },
-    { name: "Image Resizer", slug: "image-resizer" },
-    { name: "Favicon Generator", slug: "favicon-generator" },
-    { name: "JPG to PNG", slug: "jpg-to-png" },
-    { name: "PNG to JPG", slug: "png-to-jpg" },
-    { name: "PNG to WebP", slug: "png-to-webp" },
-  ],
-  Productivity: [
-    { name: "Word Counter", slug: "word-counter" },
-    { name: "Text Diff Checker", slug: "text-diff-checker" },
-    { name: "GPA Converter & Calculator", slug: "gpa-converter" },
-    { name: "PDF Merger", slug: "pdf-merger" },
-  ],
-};
-
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
@@ -82,7 +44,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     permanentRedirect("/blog");
   }
 
-  const suggestedTools = categoryToolLinks[post.category] || categoryToolLinks.SEO;
+  const suggestedTools = post.relatedTools ?? [];
 
   return (
     <div className='min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-10 px-4'>
@@ -96,7 +58,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               headline: post.title,
               description: post.description,
               datePublished: post.publishedAt,
-              author: { "@type": "Person", name: post.author },
+              dateModified: post.updatedAt || post.publishedAt,
+              author: { "@type": "Organization", name: post.author },
               publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
               mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
             }),
@@ -119,6 +82,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span>By {post.author}</span>
             <span>•</span>
             <span>Published {post.publishedAt}</span>
+            {post.updatedAt && (
+              <>
+                <span>•</span>
+                <span>Updated {post.updatedAt}</span>
+              </>
+            )}
             <span>•</span>
             <span>{post.readTime}</span>
           </div>
@@ -138,27 +107,47 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             ))}
           </div>
 
-          <div className='mt-10 border-t border-slate-200 pt-8'>
-            <div className='flex items-center gap-2 mb-4'>
-              <Wrench className='h-4 w-4 text-blue-600' />
-              <h3 className='text-lg font-bold text-slate-900'>
-                Tools Referenced in This Guide
-              </h3>
+          <aside className='mt-10 rounded-2xl border border-slate-200 bg-slate-50/80 p-5'>
+            <p className='text-xs font-semibold uppercase tracking-wider text-slate-500'>
+              Editorial &amp; Publishing Info
+            </p>
+            <p className='mt-1.5 text-base font-bold text-slate-900'>{post.author}</p>
+            <p className='mt-1 text-sm leading-6 text-slate-600'>
+              {post.author} operates {SITE_NAME} and maintains its browser-based utilities and technical guides. Every walkthrough is reviewed against current web standards and live site tools.
+            </p>
+            <div className='mt-3 flex flex-wrap gap-4 text-xs font-semibold text-blue-700'>
+              <Link href='/about' className='hover:underline'>
+                About {SITE_NAME} →
+              </Link>
+              <Link href='/contact' className='hover:underline'>
+                Contact Editorial Desk →
+              </Link>
             </div>
-            <div className='grid sm:grid-cols-2 gap-3'>
-              {suggestedTools.map((tool) => (
-                <Link
-                  key={tool.slug}
-                  href={`/tools/${tool.slug}`}
-                  className='group flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all'>
-                  <span className='text-sm font-medium text-slate-800 group-hover:text-blue-600'>
-                    {tool.name}
-                  </span>
-                  <ArrowRight className='h-4 w-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all' />
-                </Link>
-              ))}
+          </aside>
+
+          {suggestedTools.length > 0 && (
+            <div className='mt-10 border-t border-slate-200 pt-8'>
+              <div className='flex items-center gap-2 mb-4'>
+                <Wrench className='h-4 w-4 text-blue-600' />
+                <h3 className='text-lg font-bold text-slate-900'>
+                  Tools Referenced in This Guide
+                </h3>
+              </div>
+              <div className='grid sm:grid-cols-2 gap-3'>
+                {suggestedTools.map((tool) => (
+                  <Link
+                    key={tool.slug}
+                    href={`/tools/${tool.slug}`}
+                    className='group flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-blue-300 hover:shadow-xs transition-all'>
+                    <span className='text-sm font-medium text-slate-800 group-hover:text-blue-600'>
+                      {tool.name}
+                    </span>
+                    <ArrowRight className='h-4 w-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all' />
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </article>
       </div>
     </div>

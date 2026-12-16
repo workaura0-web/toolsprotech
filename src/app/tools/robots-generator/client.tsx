@@ -415,18 +415,18 @@ export default function RobotsGenerator() {
 								<h3 className='font-semibold text-blue-800 mb-2'>
 									📝 Usage Instructions:
 								</h3>
-								<ol className='text-sm text-blue-700 space-y-1'>
+								<ol className='list-decimal list-inside text-sm text-blue-700 space-y-1'>
 									<li>
-										1. Upload the robots.txt file to your
+										Upload the robots.txt file to your
 										website&apos;s root directory
 									</li>
 									<li>
-										2. Make it accessible at:
+										Make it accessible at:
 										https://yoursite.com/robots.txt
 									</li>
-									<li>3. Test using Google Search Console</li>
+									<li>Test using Google Search Console</li>
 									<li>
-										4. Monitor crawl behavior and adjust as
+										Monitor crawl behavior and adjust as
 										needed
 									</li>
 								</ol>

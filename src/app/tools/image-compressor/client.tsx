@@ -211,8 +211,11 @@ export default function ImageCompressor() {
 
 							{/* Output Format */}
 							<div className='space-y-2'>
-								<Label>Output Format</Label>
+								<Label htmlFor='image-output-format'>
+									Output Format ({outputFormat.toUpperCase()})
+								</Label>
 								<select
+									id='image-output-format'
 									value={outputFormat}
 									onChange={(e) =>
 										setOutputFormat(e.target.value)

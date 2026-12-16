@@ -151,7 +151,7 @@ export default function ArticleRewriter() {
 						<CardContent className='space-y-4'>
 							<div>
 								<Label htmlFor='rewrite-mode' className='text-xs font-semibold uppercase tracking-wider text-muted-foreground'>
-									Rewriting Tone / Mode
+									Rewriting Tone / Mode ({rewriteMode.charAt(0).toUpperCase() + rewriteMode.slice(1)})
 								</Label>
 								<Select
 									value={rewriteMode}
@@ -284,9 +284,9 @@ export default function ArticleRewriter() {
 
 				<div className='mt-8 grid md:grid-cols-2 gap-4 text-xs text-slate-600 bg-white p-5 rounded-2xl border border-slate-200'>
 					<div>
-						<h4 className='font-bold text-slate-800 text-sm mb-2'>Quality & Originality Guidelines</h4>
+						<h4 className='font-bold text-slate-800 text-sm mb-2'>Quality &amp; Authorized Use Guidelines</h4>
 						<p className='leading-relaxed'>
-							Unlike legacy article spinners that randomly replace keywords with out-of-context synonyms, this rewriter focuses on grammatical continuity and meaning retention.
+							Only submit text you wrote yourself or hold permission to revise. Use phrasing adjustments to improve clarity in your own drafts, never to pass off another author&apos;s work as original.
 						</p>
 					</div>
 					<div>

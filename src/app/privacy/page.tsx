@@ -3,14 +3,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Shield, Eye, Lock, Database } from "lucide-react";
 import {
 	SITE_EMAIL,
-	SITE_LAST_UPDATED,
 	SITE_NAME,
 	SITE_OWNER,
+	SITE_URL,
 } from "@/lib/constant";
 
 export const metadata = {
 	title: `Privacy Policy - ${SITE_NAME}`,
-	description: `Learn how ${SITE_NAME} handles browser-side inputs, server lookup requests, and cookie notice preferences.`,
+	description: `Learn how ${SITE_NAME} handles browser-side inputs, server lookup requests, Google AdSense advertising cookies, and browser preferences.`,
+	alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
 export default function PrivacyPage() {
@@ -86,28 +87,53 @@ export default function PrivacyPage() {
 
 					<Card className='shadow-xl border-0'>
 						<CardHeader>
-							<CardTitle>Advertising Status</CardTitle>
+							<CardTitle>Advertising &amp; Google AdSense Cookies</CardTitle>
 						</CardHeader>
 						<CardContent className='prose prose-gray max-w-none'>
 							<p className='text-gray-600 mb-4'>
-								<strong>
-									Advertisements are not currently displayed
-									on {SITE_NAME}.
-								</strong>{" "}
-								We do not presently serve ad units on our tool
-								or blog pages.
+								{SITE_NAME} uses Google AdSense and third-party
+								advertising partners to support free access to
+								our tools. Third-party vendors, including Google,
+								use cookies—such as the DoubleClick DART cookie—to
+								serve ads based on a user&apos;s prior visits to{" "}
+								{SITE_NAME} or other websites across the web.
+							</p>
+							<p className='text-gray-600 mb-4'>
+								Google&apos;s use of advertising cookies enables
+								it and its partners to serve relevant ads to
+								visitors and measure ad performance. Third-party
+								ad networks may also place or read cookies, web
+								beacons, or similar browser technologies in your
+								browser for ad delivery and measurement;{" "}
+								{SITE_NAME} does not control cookies set by
+								third-party advertisers.
 							</p>
 							<p className='text-gray-600'>
-								If advertising (such as Google AdSense) is
-								enabled in the future, we will update this
-								Privacy Policy and our{" "}
+								You may opt out of personalized advertising at
+								any time through{" "}
+								<a
+									href='https://adssettings.google.com'
+									target='_blank'
+									rel='noopener noreferrer'
+									className='font-medium text-blue-600 underline hover:text-blue-800'>
+									Google Ads Settings
+								</a>
+								, or opt out of third-party vendors&apos; use of
+								cookies for personalized advertising at{" "}
+								<a
+									href='https://www.aboutads.info/choices/'
+									target='_blank'
+									rel='noopener noreferrer'
+									className='font-medium text-blue-600 underline hover:text-blue-800'>
+									www.aboutads.info/choices/
+								</a>
+								. See our{" "}
 								<Link
 									href='/cookies'
 									className='font-medium text-blue-600 underline'>
 									Cookie Policy
 								</Link>{" "}
-								with accurate disclosures and partner links
-								before ads begin serving.
+								for additional browser storage and cookie details.
 							</p>
 						</CardContent>
 					</Card>
@@ -249,8 +275,8 @@ export default function PrivacyPage() {
 									</a>
 								</p>
 								<p>
-									<strong>Last Updated:</strong>{" "}
-									{SITE_LAST_UPDATED}
+									<strong>Last Updated:</strong> December 16,
+									2026
 								</p>
 							</div>
 						</CardContent>

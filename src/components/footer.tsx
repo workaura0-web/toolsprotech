@@ -1,4 +1,4 @@
-import { SITE_EMAIL, SITE_NAME } from "@/lib/constant";
+import { SITE_EMAIL, SITE_NAME, SITE_OWNER } from "@/lib/constant";
 import {
 	Zap,
 	Shield,
@@ -112,7 +112,7 @@ const Footer = () => {
 							</li>
 							<li>
 								<Link href="/tools/emi-calculator" className="hover:text-emerald-400 transition-colors">
-									EMI Loan Calculator
+									EMI Calculator
 								</Link>
 							</li>
 							<li>
@@ -257,6 +257,7 @@ const Footer = () => {
 				{/* Bottom Bar */}
 				<div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
 					<p suppressHydrationWarning>&copy; 2026 {SITE_NAME}. All rights reserved.</p>
+					<p className="text-slate-400 text-center">Developed by {SITE_OWNER}</p>
 					<div className="flex items-center space-x-6">
 						<Link href="/privacy" className="hover:text-slate-400 transition-colors">
 							Privacy Policy

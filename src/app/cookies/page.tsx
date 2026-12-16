@@ -4,14 +4,15 @@ import CookiePreferenceControl from "@/components/cookie-preference-control";
 import { Cookie, Settings, Shield, Info } from "lucide-react";
 import {
 	SITE_EMAIL,
-	SITE_LAST_UPDATED,
 	SITE_NAME,
 	SITE_OWNER,
+	SITE_URL,
 } from "@/lib/constant";
 
 export const metadata = {
 	title: `Cookie Policy | ${SITE_NAME}`,
-	description: `Cookie and browser-storage disclosures and preference controls for ${SITE_NAME}.`,
+	description: `Cookie, Google AdSense advertising cookie, and browser-storage disclosures and preference controls for ${SITE_NAME}.`,
+	alternates: { canonical: `${SITE_URL}/cookies` },
 };
 
 export default function CookiesPage() {
@@ -26,8 +27,8 @@ export default function CookiesPage() {
 						Cookie Policy
 					</h1>
 					<p className='text-xl text-gray-600'>
-						How {SITE_NAME} uses browser storage, current
-						advertising status, and how to manage your preference.
+						How {SITE_NAME} uses browser storage, third-party
+						advertising cookies, and how to manage your preferences.
 					</p>
 				</div>
 
@@ -83,7 +84,7 @@ export default function CookiesPage() {
 					<Card className='shadow-xl border-0'>
 						<CardHeader>
 							<CardTitle>
-								Categories &amp; Current Advertising Status
+								Categories &amp; Advertising Cookies
 							</CardTitle>
 						</CardHeader>
 						<CardContent>
@@ -106,27 +107,45 @@ export default function CookiesPage() {
 										No First-Party Analytics Cookies
 									</h3>
 									<p className='text-gray-600 text-sm'>
-										This site does not currently operate a
-										separate first-party analytics tracking
-										cookie system.
+										This site does not operate a separate
+										first-party analytics tracking cookie
+										system.
 									</p>
 								</div>
 
 								<div className='border-l-4 border-amber-500 pl-4'>
 									<h3 className='font-semibold text-gray-800 mb-2'>
-										Advertising Status
+										Google AdSense &amp; Third-Party Advertising Cookies
 									</h3>
+									<p className='text-gray-600 text-sm mb-2'>
+										Third-party vendors, including Google,
+										use cookies (including the DoubleClick
+										DART cookie) to serve ads based on your
+										prior visits to {SITE_NAME} and other
+										websites. Third-party ad networks may
+										place and read cookies or use web
+										beacons for ad personalization and
+										measurement.
+									</p>
 									<p className='text-gray-600 text-sm'>
-										<strong>
-											Advertisements are not currently
-											displayed on {SITE_NAME}.
-										</strong>{" "}
-										If advertising (such as Google AdSense)
-										is enabled later, this Cookie Policy and
-										our Privacy Policy will be updated
-										before ads serve so any third-party
-										advertising cookies and opt-out controls
-										are documented accurately.
+										You can opt out of personalized
+										advertising by visiting{" "}
+										<a
+											href='https://adssettings.google.com'
+											target='_blank'
+											rel='noopener noreferrer'
+											className='font-medium text-blue-600 underline hover:text-blue-800'>
+											Google Ads Settings
+										</a>{" "}
+										or{" "}
+										<a
+											href='https://www.aboutads.info/choices/'
+											target='_blank'
+											rel='noopener noreferrer'
+											className='font-medium text-blue-600 underline hover:text-blue-800'>
+											www.aboutads.info/choices/
+										</a>
+										.
 									</p>
 								</div>
 							</div>
@@ -191,8 +210,8 @@ export default function CookiesPage() {
 									</a>
 								</p>
 								<p>
-									<strong>Last Updated:</strong>{" "}
-									{SITE_LAST_UPDATED}
+									<strong>Last Updated:</strong> December 16,
+									2026
 								</p>
 							</div>
 						</CardContent>

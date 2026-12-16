@@ -1,4 +1,4 @@
-import { SITE_AUTHOR, SITE_LAST_UPDATED } from "@/lib/constant";
+import { SITE_AUTHOR } from "@/lib/constant";
 import type { ToolSEOData } from "./types";
 
 export const mediaToolsData: Record<string, ToolSEOData> = {
@@ -54,7 +54,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Canvas-based image compression executes completely inside your browser tab; images never travel across the network.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 16, 2026",
 		clientSide: true,
 	},
 	"image-resizer": {
@@ -109,7 +109,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Canvas scaling executes directly inside your browser; your source graphics remain on your own machine.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "September 2, 2026",
 		clientSide: true,
 	},
 	"jpg-to-png": {
@@ -163,7 +163,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Format decoding and PNG serialization take place purely inside your browser via HTML5 Canvas.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "August 4, 2026",
 		clientSide: true,
 	},
 	"png-to-jpg": {
@@ -218,7 +218,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Canvas background compositing and JPEG encoding execute entirely locally in browser memory.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "August 6, 2026",
 		clientSide: true,
 	},
 	"png-to-webp": {
@@ -273,7 +273,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "WebP encoding executes locally in your browser using HTML5 Canvas without server transmission.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "September 22, 2026",
 		clientSide: true,
 	},
 	"favicon-generator": {
@@ -328,12 +328,12 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Canvas icon rendering and packaging run strictly inside your browser; logos and typography never leave your device.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "October 29, 2026",
 		clientSide: true,
 	},
 	"color-generator": {
 		slug: "color-generator",
-		title: "Color Palette & Generator",
+		title: "Color Palette Generator",
 		metaTitle: "Color Palette Generator (HEX, RGB, HSL & CSS Export) – ToolsProTech",
 		metaDescription: "Generate harmonious color palettes from a Base Color, Color Harmony rule, and Number of Colors with HEX, RGB, HSL, Copy All, and Download CSS.",
 		keywords: ["color generator", "color palette generator", "hex to rgb", "color scheme maker", "wcag contrast checker"],
@@ -383,7 +383,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Color wheel rotations, format conversions, and CSS file downloads run locally inside your browser.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "October 15, 2026",
 		clientSide: true,
 	},
 	"pdf-merger": {
@@ -437,7 +437,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "PDF parsing and merging execute locally in browser memory via pdf-lib; your documents never leave your computer.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "November 8, 2026",
 		clientSide: true,
 	},
 	"pdf-splitter": {
@@ -492,7 +492,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Page extraction happens entirely inside your browser tab via pdf-lib without transmitting documents externally.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "October 12, 2026",
 		clientSide: true,
 	},
 	"pdf-compressor": {
@@ -546,7 +546,7 @@ export const mediaToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "PDF structural parsing and object-stream compaction run completely in browser memory via pdf-lib with zero server uploads.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 16, 2026",
 		clientSide: true,
 	},
 };

@@ -65,12 +65,6 @@ export function generateToolJsonLd(slug: string) {
 		operatingSystem: "All",
 		browserRequirements: "Requires modern web browser with JavaScript enabled",
 		isAccessibleForFree: true,
-		offers: {
-			"@type": "Offer",
-			price: "0",
-			priceCurrency: "USD",
-			availability: "https://schema.org/InStock",
-		},
 		publisher: {
 			"@type": "Organization",
 			name: SITE_NAME,

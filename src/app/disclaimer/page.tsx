@@ -5,11 +5,13 @@ import {
 	SITE_LAST_UPDATED,
 	SITE_NAME,
 	SITE_OWNER,
+	SITE_URL,
 } from "@/lib/constant";
 
 export const metadata = {
 	title: `Disclaimer - ${SITE_NAME}`,
-	description: `Important information about the use of tools and reference guides on ${SITE_NAME}.`,
+	description: `Important information about the use of tools, accuracy limits, and reference guides on ${SITE_NAME}.`,
+	alternates: { canonical: `${SITE_URL}/disclaimer` },
 };
 
 export default function DisclaimerPage() {

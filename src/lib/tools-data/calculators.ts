@@ -1,4 +1,4 @@
-import { SITE_AUTHOR, SITE_LAST_UPDATED } from "@/lib/constant";
+import { SITE_AUTHOR } from "@/lib/constant";
 import type { ToolSEOData } from "./types";
 
 export const calculatorToolsData: Record<string, ToolSEOData> = {
@@ -56,7 +56,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "All revenue projections compute strictly inside your browser from the numbers you enter; no AdSense account data is fetched or stored.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "October 8, 2026",
 		clientSide: true,
 	},
 	"age-calculator": {
@@ -110,7 +110,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Date arithmetic executes locally inside your browser using JavaScript calendar dates; your birth date is never uploaded.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "July 18, 2026",
 		clientSide: true,
 	},
 	"bmi-calculator": {
@@ -165,12 +165,12 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "BMI is computed purely client-side inside your browser from Unit System, Height, and Weight inputs; health figures are never stored or transmitted.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "August 11, 2026",
 		clientSide: true,
 	},
 	"emi-calculator": {
 		slug: "emi-calculator",
-		title: "EMI Loan Calculator",
+		title: "EMI Calculator",
 		metaTitle: "EMI Calculator (Home, Car & Personal Loan Schedule) – ToolsProTech",
 		metaDescription: "Calculate Equated Monthly Installment (EMI), total interest payable, and principal-to-interest ratio using Loan Amount, Interest Rate (Annual), and Loan Tenure.",
 		keywords: ["emi calculator", "loan emi calculator", "home loan emi", "car loan calculator", "mortgage emi calculator"],
@@ -186,7 +186,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 			explanation: "With monthly rate r = 0.008333 across 240 months, monthly EMI rounds to ₹4,825, making total interest slightly exceed the original principal over 20 years.",
 		},
 		screenPreview: {
-			caption: "Static interface preview — EMI Loan Calculator (sample input and output)",
+			caption: "Static interface preview — EMI Calculator (sample input and output)",
 			headerTitle: "EMI Calculator",
 			fields: [
 				{ label: "Loan Amount", value: "₹5,00,000" },
@@ -220,12 +220,12 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Amortization math runs completely inside your browser using reducing-balance formulas; no financial inputs leave your device.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 16, 2026",
 		clientSide: true,
 	},
 	"gpa-converter": {
 		slug: "gpa-converter",
-		title: "GPA Converter & Calculator",
+		title: "GPA Converter",
 		metaTitle: "GPA Converter & Calculator (4.0 Scale, 10-Point & Percentage) – ToolsProTech",
 		metaDescription: "Convert between 4.0 Scale, 10 Point Scale, and Percentage grades, or compute weighted semester GPA by adding Courses with credits.",
 		keywords: ["gpa converter", "gpa calculator", "calculate gpa", "percentage to gpa", "4.0 scale gpa calculator", "college gpa converter"],
@@ -241,8 +241,8 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 			explanation: "(3.40 ÷ 4.0) × 100 equals 85.00%. Switching To System to '10' converts that same 85.00% to 8.50 on a 10-point scale.",
 		},
 		screenPreview: {
-			caption: "Static interface preview — GPA Converter & Calculator (sample input and output)",
-			headerTitle: "GPA Converter & Calculator",
+			caption: "Static interface preview — GPA Converter (sample input and output)",
+			headerTitle: "GPA Converter",
 			fields: [
 				{ label: "From System", value: "4.0 Scale" },
 				{ label: "To System", value: "Percentage" },
@@ -275,7 +275,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Grade scaling and course credit math run locally inside your browser; verify institution-specific GPA policies before submitting official forms.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 16, 2026",
 		clientSide: true,
 	},
 	"percentage-calculator": {
@@ -330,7 +330,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "All three percentage formulas run synchronously inside your browser using IEEE floating-point arithmetic.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "July 29, 2026",
 		clientSide: true,
 	},
 	"currency-converter": {
@@ -385,7 +385,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Currency conversions call ToolsProTech's /api/currency route with your Amount, From, and To codes to fetch public reference rates; do not rely on reference rates for guaranteed financial execution.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "November 26, 2026",
 		clientSide: false,
 	},
 	"unit-converter": {
@@ -440,7 +440,7 @@ export const calculatorToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Every category factor table and temperature conversion runs inside your browser with zero external requests.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "September 5, 2026",
 		clientSide: true,
 	},
 };

@@ -1,11 +1,17 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { blogPosts } from "@/lib/blog-posts";
+import { SITE_URL } from "@/lib/constant";
 
 export const revalidate = 60;
 
-export const metadata = {
-  title: "Blog | ToolsProTech",
-  description: "Practical, in-depth guides for SEO audits, image optimization, student productivity, and preparing websites for AdSense review.",
+export const metadata: Metadata = {
+  title: "Blog & Guides | ToolsProTech",
+  description:
+    "Practical technical guides covering SEO diagnostics, HTTP caching, DNS behavior, image optimization, accessible UI design, and student workflows.",
+  alternates: {
+    canonical: `${SITE_URL}/blog`,
+  },
 };
 
 export default function BlogPage() {
@@ -13,10 +19,10 @@ export default function BlogPage() {
     <div className='min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-10 px-4'>
       <div className='container mx-auto max-w-6xl'>
         <div className='mb-10 text-center'>
-          <p className='text-sm font-semibold uppercase tracking-[0.2em] text-blue-600'>Blog & Guides</p>
-          <h1 className='mt-4 text-4xl font-bold text-slate-900'>Practical guides for web utilities and site quality</h1>
+          <p className='text-sm font-semibold uppercase tracking-[0.2em] text-blue-600'>Blog &amp; Guides</p>
+          <h1 className='mt-4 text-4xl font-bold text-slate-900'>Practical guides for web utilities and technical craft</h1>
           <p className='mt-4 mx-auto max-w-2xl text-base leading-7 text-slate-600'>
-            Detailed walkthroughs covering technical SEO workflows, domain checks, image optimization, student utilities, and AdSense readiness.
+            Detailed walkthroughs covering technical SEO workflows, domain checks, HTTP caching, DNS propagation, image optimization, accessible web typography, and student productivity.
           </p>
         </div>
 
@@ -36,7 +42,7 @@ export default function BlogPage() {
                 <div className='mt-5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500 space-y-1'>
                   <div>By {post.author}</div>
                   <div className='flex items-center justify-between'>
-                    <span>{post.publishedAt}</span>
+                    <span>{post.updatedAt ? `Updated ${post.updatedAt}` : post.publishedAt}</span>
                     <span>{post.readTime}</span>
                   </div>
                 </div>

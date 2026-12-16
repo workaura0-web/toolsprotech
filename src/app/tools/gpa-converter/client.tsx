@@ -107,17 +107,21 @@ export default function GPAConverter() {
   const calculateCumulativeGPA = () => {
     let totalPoints = 0
     let totalCredits = 0
+    let validCourses = 0
 
     courses.forEach((course) => {
       const credits = Number.parseFloat(course.credits)
-      if (!isNaN(credits) && course.points !== undefined) {
+      if (course.grade.trim() !== "" && !isNaN(credits) && credits > 0) {
         totalPoints += course.points * credits
         totalCredits += credits
+        validCourses += 1
       }
     })
 
-    return totalCredits > 0 ? (totalPoints / totalCredits).toFixed(2) : "0.00"
+    return validCourses > 0 && totalCredits > 0 ? (totalPoints / totalCredits).toFixed(2) : "—"
   }
+
+  const cumulativeGPA = calculateCumulativeGPA()
 
   const getGradeDescription = (gpa: number) => {
     if (gpa >= 3.7) return { text: "Excellent (A)", color: "text-green-600" }
@@ -149,7 +153,7 @@ export default function GPAConverter() {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>From System</Label>
+                  <Label>From System ({gradeScales[gpaSystem as keyof typeof gradeScales].name})</Label>
                   <Select value={gpaSystem} onValueChange={setGpaSystem}>
                     <SelectTrigger>
                       <SelectValue />
@@ -162,7 +166,7 @@ export default function GPAConverter() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>To System</Label>
+                  <Label>To System ({gradeScales[targetSystem as keyof typeof gradeScales].name})</Label>
                   <Select value={targetSystem} onValueChange={setTargetSystem}>
                     <SelectTrigger>
                       <SelectValue />
@@ -270,12 +274,16 @@ export default function GPAConverter() {
               <div className="bg-blue-50 p-4 rounded-lg">
                 <div className="text-center">
                   <p className="text-sm text-blue-600 mb-2">Cumulative GPA</p>
-                  <p className="text-2xl font-bold text-blue-800">{calculateCumulativeGPA()}</p>
-                  {Number.parseFloat(calculateCumulativeGPA()) > 0 && (
+                  <p className="text-2xl font-bold text-blue-800">{cumulativeGPA}</p>
+                  {cumulativeGPA === "—" ? (
+                    <p className="text-xs text-slate-600 mt-1">
+                      Select a grade and enter credits to calculate GPA
+                    </p>
+                  ) : (
                     <p
-                      className={`text-sm font-medium mt-1 ${getGradeDescription(Number.parseFloat(calculateCumulativeGPA())).color}`}
+                      className={`text-sm font-medium mt-1 ${getGradeDescription(Number.parseFloat(cumulativeGPA)).color}`}
                     >
-                      {getGradeDescription(Number.parseFloat(calculateCumulativeGPA())).text}
+                      {getGradeDescription(Number.parseFloat(cumulativeGPA)).text}
                     </p>
                   )}
                 </div>

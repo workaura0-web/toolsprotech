@@ -47,16 +47,8 @@ const defaultFields: DataField[] = [
 	{ id: "company", name: "Company", type: "company", enabled: false },
 	{ id: "jobTitle", name: "Job Title", type: "jobTitle", enabled: false },
 	{ id: "age", name: "Age", type: "age", enabled: false },
-	{ id: "birthDate", name: "Birth Date", type: "birthDate", enabled: false },
 	{ id: "username", name: "Username", type: "username", enabled: false },
-	{ id: "password", name: "Password", type: "password", enabled: false },
 	{ id: "website", name: "Website", type: "website", enabled: false },
-	{
-		id: "creditCard",
-		name: "Credit Card",
-		type: "creditCard",
-		enabled: false,
-	},
 ];
 
 export default function FakeDataGenerator() {
@@ -171,8 +163,8 @@ export default function FakeDataGenerator() {
 			}
 			case "phone":
 				return `+1-${Math.floor(
-					Math.random() * 900 + 100
-				)}-555-${Math.floor(Math.random() * 9000 + 1000)}`;
+					Math.random() * 800 + 200
+				)}-500-${Math.floor(Math.random() * 9000 + 1000)}`;
 			case "department":
 				return departments[Math.floor(Math.random() * departments.length)];
 			case "workspace":
@@ -185,30 +177,9 @@ export default function FakeDataGenerator() {
 				return jobTitles[Math.floor(Math.random() * jobTitles.length)];
 			case "age":
 				return Math.floor(Math.random() * 50 + 18);
-			case "birthDate": {
-				const year = Math.floor(Math.random() * 50 + 1970);
-				const month = Math.floor(Math.random() * 12 + 1)
-					.toString()
-					.padStart(2, "0");
-				const day = Math.floor(Math.random() * 28 + 1)
-					.toString()
-					.padStart(2, "0");
-				return `${year}-${month}-${day}`;
-			}
 			case "username": {
 				const num = Math.floor(Math.random() * 99 + 1);
 				return `${persona.firstName.toLowerCase().charAt(0)}${persona.lastName.toLowerCase()}${num}`;
-			}
-			case "password": {
-				const chars =
-					"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
-				let password = "";
-				for (let i = 0; i < 12; i++) {
-					password += chars.charAt(
-						Math.floor(Math.random() * chars.length)
-					);
-				}
-				return password;
 			}
 			case "website": {
 				const sites = [
@@ -222,10 +193,6 @@ export default function FakeDataGenerator() {
 					sites[Math.floor(Math.random() * sites.length)]
 				}`;
 			}
-			case "creditCard":
-				return `4000${Math.floor(Math.random() * 1000000000000)
-					.toString()
-					.padStart(12, "0")}`;
 			default:
 				return "N/A";
 		}
@@ -371,9 +338,9 @@ export default function FakeDataGenerator() {
 				<div className='mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 flex items-center gap-2.5'>
 					<Info className='h-4 w-4 text-amber-600 flex-shrink-0' />
 					<span>
-						<strong>Note:</strong> All generated data is completely
-						fictional sample data for testing and does not belong to
-						any real person.
+						<strong>Synthetic Test Data Only:</strong> All generated values
+						are fictional placeholders for software QA and UI seeding—never
+						real people or valid payment or identity credentials.
 					</span>
 				</div>
 
@@ -411,12 +378,15 @@ export default function FakeDataGenerator() {
 
 							<div>
 								<Label htmlFor='outputFormat'>
-									Output Format
+									Output Format:{" "}
+									<span className='font-semibold text-slate-900'>
+										{outputFormat.toUpperCase()}
+									</span>
 								</Label>
 								<Select
 									value={outputFormat}
 									onValueChange={setOutputFormat}>
-									<SelectTrigger>
+									<SelectTrigger id='outputFormat'>
 										<SelectValue />
 									</SelectTrigger>
 									<SelectContent>

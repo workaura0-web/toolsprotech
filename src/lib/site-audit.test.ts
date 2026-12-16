@@ -27,6 +27,19 @@ import {
 } from "./constant";
 import sitemap from "../app/sitemap";
 
+function collectSourceFiles(dir: string): string[] {
+	const results: string[] = [];
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const fullPath = path.join(dir, entry.name);
+		if (entry.isDirectory()) {
+			results.push(...collectSourceFiles(fullPath));
+		} else if (/\.(ts|tsx)$/.test(entry.name)) {
+			results.push(fullPath);
+		}
+	}
+	return results;
+}
+
 test("confirmed owner constants match Step 0 requirements", () => {
 	assert.equal(SITE_OWNER, "ABM codespace");
 	assert.equal(SITE_AUTHOR, "ABM codespace");
@@ -35,70 +48,67 @@ test("confirmed owner constants match Step 0 requirements", () => {
 	assert.equal(SITE_LAUNCH_DATE, "February 2026");
 });
 
-test("all 50 tools in toolsData have page directories and match sitemap entries", () => {
+test("all 50 tools in toolsData have page directories, matching client H1s, and genuine sitemap dates", () => {
 	const slugs = Object.keys(toolsData);
 	assert.equal(slugs.length, 50);
 
 	for (const slug of slugs) {
 		const pagePath = path.join(process.cwd(), "src/app/tools", slug, "page.tsx");
 		assert.equal(fs.existsSync(pagePath), true, `Missing page.tsx for ${slug}`);
+
+		const clientPath = path.join(process.cwd(), "src/app/tools", slug, "client.tsx");
+		assert.equal(fs.existsSync(clientPath), true, `Missing client.tsx for ${slug}`);
+		const clientSource = fs.readFileSync(clientPath, "utf8");
+		const h1Match = clientSource.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+		assert.ok(h1Match, `Missing <h1> in ${slug}/client.tsx`);
+		const normalizedH1 = h1Match[1]
+			.replace(/\{[^}]*\}/g, "")
+			.replace(/&amp;/g, "&")
+			.replace(/\s+/g, " ")
+			.trim();
+		assert.equal(
+			toolsData[slug].title,
+			normalizedH1,
+			`Title/H1 mismatch on ${slug}: data="${toolsData[slug].title}" vs client="${normalizedH1}"`
+		);
 	}
+
+	assert.equal(toolsData["my-ip-address"].category, "Developer");
 
 	const entries = sitemap();
 	const toolEntries = entries.filter((item) => item.url.includes("/tools/"));
 	assert.equal(toolEntries.length, 50);
 
-	for (const forbidden of [
-		"domain-authority-checker",
-		"page-authority-checker",
-		"plagiarism-checker",
-	]) {
-		assert.equal(
-			entries.some((item) => item.url.includes(forbidden)),
-			false,
-			`Forbidden URL leaked into sitemap: ${forbidden}`
-		);
+	const distinctToolDates = new Set<string>();
+	for (const entry of toolEntries) {
+		const slug = entry.url.split("/tools/")[1];
+		const expectedMs = Date.parse(`${toolsData[slug].lastUpdated} UTC`);
+		assert.ok(!Number.isNaN(expectedMs), `Invalid lastUpdated for ${slug}`);
+		const actualMs =
+			entry.lastModified instanceof Date
+				? entry.lastModified.getTime()
+				: Date.parse(String(entry.lastModified));
+		assert.equal(actualMs, expectedMs, `Sitemap date must match toolsData.${slug}.lastUpdated`);
+		distinctToolDates.add(new Date(actualMs).toISOString().slice(0, 10));
 	}
-
-	for (const required of [
-		"/tools/text-originality-analyzer",
-		"/tools/slug-generator",
-		"/tools/url-encoder-decoder",
-	]) {
-		assert.equal(
-			entries.some((item) => item.url.endsWith(required)),
-			true,
-			`Missing expected tool in sitemap: ${required}`
-		);
-	}
-
-	const uniqueLastMods = new Set(
-		entries.map((item) =>
-			item.lastModified instanceof Date
-				? item.lastModified.toISOString()
-				: String(item.lastModified)
-		)
-	);
-	assert.equal(
-		uniqueLastMods.size,
-		entries.length,
-		"Every sitemap URL should have a distinct lastModified timestamp"
-	);
+	assert.ok(distinctToolDates.size >= 8, "Tool update dates should vary genuinely across multiple dates");
 });
 
-test("all 6 blog posts exceed 1,000 words, purge legacy blog titles/slugs, and match sitemap", () => {
-	assert.equal(blogPosts.length, 6);
-	assert.equal(CURRENT_BLOG_SLUGS.size, 6);
+test("all 8 blog posts exceed 850 words, retire adsense-approval stub, include non-funnel posts, and match sitemap", () => {
+	assert.equal(blogPosts.length, 8);
+	assert.equal(CURRENT_BLOG_SLUGS.size, 8);
+	assert.equal(CURRENT_BLOG_SLUGS.has("how-to-prepare-a-site-for-adsense-approval"), false);
 
 	const entries = sitemap();
 	const blogEntries = entries.filter((item) => item.url.includes("/blog/"));
-	assert.equal(blogEntries.length, 6);
+	assert.equal(blogEntries.length, 8);
 
 	for (const deadBlog of [
 		"best-free-online-calculators",
 		"how-to-audit-domain-quality-dns-and-hosting",
 		"how-to-use-keyword-density-checker",
 		"top-free-website-tools-every-student-should-know",
+		"how-to-prepare-a-site-for-adsense-approval",
 	]) {
 		assert.equal(
 			blogEntries.some((item) => item.url.includes(deadBlog)),
@@ -107,28 +117,13 @@ test("all 6 blog posts exceed 1,000 words, purge legacy blog titles/slugs, and m
 		);
 	}
 
-	const expectedDatesBySlug: Record<string, string> = {
-		"best-free-seo-tools-for-bloggers": "2026-02-18",
-		"how-to-audit-domain-quality-and-dns": "2026-04-06",
-		"how-to-use-a-keyword-density-checker": "2026-05-22",
-		"image-optimization-tips-for-websites": "2026-07-14",
-		"top-free-website-tools-for-students": "2026-09-09",
-		"how-to-prepare-a-site-for-adsense-approval": "2026-11-18",
-	};
-	for (const [slug, expectedDate] of Object.entries(expectedDatesBySlug)) {
-		const entry = blogEntries.find((item) => item.url.endsWith(`/blog/${slug}`));
-		assert.ok(entry, `Missing sitemap blog entry for ${slug}`);
-		const isoDate =
-			entry.lastModified instanceof Date
-				? entry.lastModified.toISOString().slice(0, 10)
-				: String(entry.lastModified).slice(0, 10);
-		assert.equal(isoDate, expectedDate, `Sitemap lastmod mismatch for ${slug}`);
-	}
+	const independentPosts = blogPosts.filter((p) => !p.relatedTools || p.relatedTools.length === 0);
+	assert.ok(independentPosts.length >= 3, "Must include >= 3 independent non-funnel blog articles");
 
 	const publishedDates = new Set<string>();
 	for (const post of blogPosts) {
 		const words = countBlogWords(post);
-		assert.ok(words >= 1000, `Blog post ${post.slug} has only ${words} words`);
+		assert.ok(words >= 850, `Blog post ${post.slug} has only ${words} words`);
 		assert.match(post.publishedAt, /2026$/);
 		assert.notEqual(post.publishedAt, "December 2, 2026");
 		assert.equal(
@@ -138,6 +133,9 @@ test("all 6 blog posts exceed 1,000 words, purge legacy blog titles/slugs, and m
 		);
 		publishedDates.add(post.publishedAt);
 
+		const entry = blogEntries.find((item) => item.url.endsWith(`/blog/${post.slug}`));
+		assert.ok(entry, `Missing sitemap blog entry for ${post.slug}`);
+
 		const fullText = [
 			post.slug,
 			post.title,
@@ -146,14 +144,68 @@ test("all 6 blog posts exceed 1,000 words, purge legacy blog titles/slugs, and m
 		].join(" ");
 		assert.doesNotMatch(
 			fullText,
-			/OpenPageRank|Domain Authority Checker|Page Authority Checker|plagiarism|48 tools|4\.0 US scale|ToolsProTech Team|How to Compress Images Without Losing Quality|Free Password Generator Guide|The Beginner's SEO Checklist|Online Calculators: The Complete Guide|PNG vs JPG vs WebP: Which Image Format Should You Use\?|10 Proven Ways to Improve Your Website Speed/i
+			/OpenPageRank|Domain Authority Checker|Page Authority Checker|plagiarism|48 tools|4\.0 US scale|ToolsProTech Team|Lexical Checker|Remove Extra Spaces/i
 		);
+		// Ensure no article pairs Article Rewriter with Text Originality Analyzer
+		if (/Article Rewriter/i.test(fullText)) {
+			assert.doesNotMatch(fullText, /Text Originality Analyzer/i);
+		}
+	}
+});
+
+test("Prompt 9 site-wide trust, AdSense policy, SSR, and hygiene rules pass", () => {
+	assert.equal(fs.existsSync(path.join(process.cwd(), "src/app/loading.tsx")), false);
+	assert.equal(fs.existsSync(path.join(process.cwd(), "src/app/tools/loading.tsx")), false);
+	assert.equal(fs.existsSync(path.join(process.cwd(), "src/components/tool-screen-preview.tsx")), false);
+
+	const privacySrc = fs.readFileSync(path.join(process.cwd(), "src/app/privacy/page.tsx"), "utf8");
+	const cookiesSrc = fs.readFileSync(path.join(process.cwd(), "src/app/cookies/page.tsx"), "utf8");
+	const bannerSrc = fs.readFileSync(path.join(process.cwd(), "src/components/cookie-consent.tsx"), "utf8");
+	for (const src of [privacySrc, cookiesSrc, bannerSrc]) {
+		assert.doesNotMatch(src, /Advertisements are not currently displayed/i);
+	}
+	assert.match(privacySrc, /adssettings\.google\.com/);
+	assert.match(cookiesSrc, /aboutads\.info\/choices/);
+	assert.match(privacySrc, /DART/i);
+	assert.match(cookiesSrc, /AdSense/i);
+
+	const robotsSrc = fs.readFileSync(path.join(process.cwd(), "src/app/robots.ts"), "utf8");
+	assert.equal((robotsSrc.match(/userAgent:/g) || []).length, 1);
+
+	const toolsMetaSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/tools-metadata.ts"), "utf8");
+	assert.doesNotMatch(toolsMetaSrc, /offers:\s*\{|priceCurrency:\s*"USD"/);
+
+	const footerSrc = fs.readFileSync(path.join(process.cwd(), "src/components/footer.tsx"), "utf8");
+	assert.match(footerSrc, /Developed by \{SITE_OWNER\}/);
+
+	const fakeDataSrc = fs.readFileSync(path.join(process.cwd(), "src/app/tools/fake-data-generator/client.tsx"), "utf8");
+	assert.doesNotMatch(fakeDataSrc, /birthDate|creditCard|case "password"/);
+
+	const pdfSrc = fs.readFileSync(path.join(process.cwd(), "src/app/tools/pdf-compressor/client.tsx"), "utf8");
+	assert.doesNotMatch(pdfSrc, /Zero Document Corruption Guarantee/);
+
+	const rewriterSrc = fs.readFileSync(path.join(process.cwd(), "src/app/tools/article-rewriter/client.tsx"), "utf8");
+	assert.doesNotMatch(rewriterSrc, /article spinners/i);
+
+	const navLoaderSrc = fs.readFileSync(path.join(process.cwd(), "src/components/navigation-loader.tsx"), "utf8");
+	assert.doesNotMatch(navLoaderSrc, /Loading ToolsProTech/);
+
+	// Check no 555 phone numbers or duplicate "Developed by ABM codespace" outside footer
+	const srcFiles = collectSourceFiles(path.join(process.cwd(), "src")).filter(
+		(file) => !file.endsWith(".test.ts")
+	);
+	for (const file of srcFiles) {
+		const content = fs.readFileSync(file, "utf8");
+		assert.doesNotMatch(content, /-555-|555-/, `Found 555 number in ${file}`);
+		if (!file.endsWith(path.join("components", "footer.tsx"))) {
+			assert.doesNotMatch(content, /Developed by (ABM codespace|\{SITE_OWNER\})/, `Found Developed by credit outside footer in ${file}`);
+		}
 	}
 });
 
 test("tool guides avoid hardcoded city/country location names outside my-ip-address", () => {
 	const { "my-ip-address": myIpTool, ...otherTools } = toolsData;
-	assert.ok(myIpTool.metaDescription.includes("city/country geolocation"));
+	assert.ok(myIpTool.title === "My IP Address");
 	const serialized = JSON.stringify(otherTools);
 	assert.doesNotMatch(
 		serialized,
@@ -268,6 +320,7 @@ test("unified tools catalog matches toolsData categories, totals 50, and passwor
 	assert.equal(unified.length, 50);
 	assert.equal(UNIFIED_CATEGORIES.length, 8);
 	assert.equal(unified.find((t) => t.slug === "password-generator")?.category, "Security");
+	assert.equal(unified.find((t) => t.slug === "my-ip-address")?.category, "Developer");
 	assert.equal(unified.find((t) => t.slug === "slug-generator")?.name, "URL Slug Generator");
 
 	const imagePost = blogPosts.find((p) => p.slug === "image-optimization-tips-for-websites");

@@ -4,12 +4,14 @@ import {
 	SITE_LAST_UPDATED,
 	SITE_NAME,
 	SITE_OWNER,
+	SITE_URL,
 } from "@/lib/constant";
 import { FileText, Scale, AlertTriangle, Users } from "lucide-react";
 
 export const metadata = {
 	title: `Terms of Service - ${SITE_NAME}`,
-	description: "Terms of Service governing your use of ToolsProTech.",
+	description: `Terms of Service governing personal, educational, and commercial use of ${SITE_NAME} web utilities and guides.`,
+	alternates: { canonical: `${SITE_URL}/terms` },
 };
 
 export default function TermsPage() {

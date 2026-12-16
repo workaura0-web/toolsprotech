@@ -61,9 +61,10 @@ export default function CookieConsent() {
 						</button>
 					</div>
 					<p className='mt-0.5 text-xs leading-relaxed text-slate-600'>
-						We save your cookie preference locally in your browser so this
-						notice stays dismissed. Advertisements are not currently displayed on
-						this site. Review or reset your choice anytime on our{" "}
+						We store your cookie preference locally in your browser. Third-party
+						advertising partners such as Google AdSense may use cookies (including
+						the DoubleClick DART cookie) to serve and measure ads based on visits to
+						this site and others. Manage personalization or review choices on our{" "}
 						<Link href='/cookies' className='font-medium text-blue-700 underline hover:text-blue-800'>
 							Cookie Policy
 						</Link>{" "}

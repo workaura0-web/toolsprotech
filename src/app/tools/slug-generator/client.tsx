@@ -25,7 +25,7 @@ import { copyTextToClipboard } from "@/lib/clipboard";
 import { generateSlug } from "@/lib/slug-generator";
 
 export default function SlugGeneratorClient() {
-	const [inputText, setInputText] = useState("Fast Website Performance Checklist 2026");
+	const [inputText, setInputText] = useState("");
 	const [separator, setSeparator] = useState<"-" | "_">("-");
 	const [lowercase, setLowercase] = useState(true);
 	const [removeStopWords, setRemoveStopWords] = useState(false);
@@ -57,6 +57,11 @@ export default function SlugGeneratorClient() {
 		} else {
 			toast.error("Failed to copy URL slug");
 		}
+	};
+
+	const loadSample = () => {
+		setInputText("Fast Website Performance Checklist 2026");
+		setCopied(false);
 	};
 
 	const clearInput = () => {
@@ -101,7 +106,9 @@ export default function SlugGeneratorClient() {
 
 							<div className='grid grid-cols-2 gap-4'>
 								<div>
-									<Label htmlFor='slug-separator'>Word Separator</Label>
+									<Label htmlFor='slug-separator'>
+										Word Separator ({separator === "_" ? "Underscore (_)" : "Hyphen (-)"})
+									</Label>
 									<Select
 										value={separator}
 										onValueChange={(val) =>
@@ -164,14 +171,21 @@ export default function SlugGeneratorClient() {
 								</div>
 							</div>
 
-							<Button
-								type='button'
-								variant='outline'
-								onClick={clearInput}
-								className='w-full'>
-								<RotateCcw className='w-4 h-4 mr-2' />
-								Clear Input
-							</Button>
+							<div className='grid grid-cols-2 gap-2'>
+								<Button
+									type='button'
+									variant='outline'
+									onClick={loadSample}>
+									Load Sample
+								</Button>
+								<Button
+									type='button'
+									variant='outline'
+									onClick={clearInput}>
+									<RotateCcw className='w-4 h-4 mr-2' />
+									Clear Input
+								</Button>
+							</div>
 						</CardContent>
 					</Card>
 

@@ -8,24 +8,29 @@ import {
 	User,
 	Calendar,
 	Layers,
+	Phone,
+	Mail,
+	BookOpen,
 } from "lucide-react";
 import {
 	SITE_EMAIL,
-	SITE_LAST_UPDATED,
 	SITE_LAUNCH_DATE,
 	SITE_NAME,
 	SITE_OWNER,
+	SITE_PHONE,
 	SITE_URL,
 } from "@/lib/constant";
 import type { Metadata } from "next";
 
+const ABOUT_UPDATED = "December 16, 2026";
+
 export const metadata: Metadata = {
 	title: `About ${SITE_NAME} – Tools, Architecture & Operator Details`,
-	description: `Learn what ${SITE_NAME} offers across 50 free online tools in 8 categories, how tools process data, and who operates the site.`,
+	description: `Learn what ${SITE_NAME} offers across 50 free online tools in 8 categories, how browser and server routes handle inputs, and who operates the site.`,
 	alternates: { canonical: `${SITE_URL}/about` },
 	openGraph: {
 		title: `About ${SITE_NAME} – Tools, Architecture & Operator Details`,
-		description: `Learn what ${SITE_NAME} offers across 50 free online tools in 8 categories, how tools process data, and who operates the site.`,
+		description: `Learn what ${SITE_NAME} offers across 50 free online tools in 8 categories, how browser and server routes handle inputs, and who operates the site.`,
 		url: `${SITE_URL}/about`,
 		siteName: SITE_NAME,
 		type: "website",
@@ -36,13 +41,13 @@ export default function AboutPage() {
 	const aboutSchema = {
 		"@context": "https://schema.org",
 		"@type": "AboutPage",
-		dateModified: SITE_LAST_UPDATED,
+		dateModified: ABOUT_UPDATED,
 		mainEntity: {
 			"@type": "Organization",
 			name: SITE_NAME,
 			url: SITE_URL,
 			founder: {
-				"@type": "Person",
+				"@type": "Organization",
 				name: SITE_OWNER,
 			},
 			description:
@@ -50,10 +55,13 @@ export default function AboutPage() {
 			contactPoint: {
 				"@type": "ContactPoint",
 				email: SITE_EMAIL,
+				telephone: SITE_PHONE,
 				contactType: "customer support",
 			},
 		},
 	};
+
+	const telHref = `tel:${SITE_PHONE.replace(/[^+\d]/g, "")}`;
 
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20 py-12 px-4'>
@@ -69,9 +77,9 @@ export default function AboutPage() {
 					</h1>
 					<p className='text-lg md:text-xl text-slate-600 leading-relaxed'>
 						{SITE_NAME} is a collection of 50 free web utilities
-						organized across 8 categories—SEO, Calculators,
-						Text, Image, PDF, Security, Developer, and Generator
-						tools—with no registration required.
+						organized across 8 categories—SEO, Calculator, Text,
+						Image, PDF, Security, Developer, and Generator tools—with
+						no registration required.
 					</p>
 				</div>
 
@@ -106,7 +114,7 @@ export default function AboutPage() {
 								<Calendar className='w-3.5 h-3.5' /> Last Updated
 							</p>
 							<p className='mt-1 font-semibold text-slate-900'>
-								{SITE_LAST_UPDATED}
+								{ABOUT_UPDATED}
 							</p>
 						</div>
 					</CardContent>
@@ -127,16 +135,21 @@ export default function AboutPage() {
 						</CardHeader>
 						<CardContent className='text-slate-600 leading-relaxed space-y-3'>
 							<p>
-								Routine tasks such as resizing a photo, merging
-								two PDFs, counting words, or generating a
-								robots.txt file should not require creating an
-								account or installing heavy software.
+								Routine browser tasks such as resizing a photo,
+								merging two PDFs, counting words, converting a
+								semester GPA, formatting JSON, or checking a
+								robots.txt rule should not require creating an
+								account, sitting through a trial paywall, or
+								installing desktop software.
 							</p>
 							<p>
-								{SITE_NAME} brings 50 focused utilities into one
-								organized interface with step-by-step usage
-								notes, worked examples, and clear limitations on
-								each tool page.
+								{SITE_OWNER} launched {SITE_NAME} in{" "}
+								{SITE_LAUNCH_DATE} to gather 50 practical web
+								utilities into a single clean directory. Every
+								utility loads directly in the browser and pairs
+								its controls with clear documentation, worked
+								examples, and honest notes on what the tool
+								does and does not check.
 							</p>
 						</CardContent>
 					</Card>
@@ -154,29 +167,82 @@ export default function AboutPage() {
 						</CardHeader>
 						<CardContent className='text-slate-600 leading-relaxed space-y-3'>
 							<p>
-								Client-side utilities—including calculators,
-								text counters, password and QR generators, HTML5
-								Canvas image converters, and pdf-lib PDF
-								tools—process inputs locally inside your
-								browser.
+								Most tools on {SITE_NAME} execute entirely inside
+								your web browser. Financial and everyday
+								calculators, text counters and diff checkers,
+								cryptographic password generators, QR code
+								generators, HTML5 Canvas image converters, and{" "}
+								<code>pdf-lib</code> PDF utilities run on your
+								own device without transmitting your files to
+								our server.
 							</p>
 							<p>
-								Network and external-lookup utilities (Domain
-								Age, Domain IP Lookup, WordPress Detector, My IP
-								Address, Currency Converter, and Article
-								Rewriter) send your query to a {SITE_NAME} API
-								route so it can reach the upstream lookup
-								source. See our{" "}
+								Utilities that must reach public network
+								services—specifically Domain Age Checker, Domain
+								IP Lookup, WordPress Detector, My IP Address,
+								Currency Converter, and Article Rewriter—send
+								only your submitted query to a dedicated{" "}
+								{SITE_NAME} API route so the server can query
+								authoritative DNS, RDAP/WHOIS, IP/ASN, exchange
+								rate, or text-rewriting providers. Review our{" "}
 								<Link
 									href='/privacy'
 									className='text-blue-600 underline'>
 									Privacy Policy
 								</Link>{" "}
-								for details.
+								for full details.
 							</p>
 						</CardContent>
 					</Card>
 				</div>
+
+				{/* Who Uses ToolsProTech & Editorial Standards */}
+				<Card className='shadow-md border border-slate-200 bg-white'>
+					<CardHeader>
+						<CardTitle className='text-xl flex items-center gap-2 text-slate-900'>
+							<BookOpen className='w-5 h-5 text-indigo-600' />
+							Who Uses {SITE_NAME} &amp; How We Maintain Accuracy
+						</CardTitle>
+					</CardHeader>
+					<CardContent className='text-slate-600 leading-relaxed space-y-4'>
+						<p>
+							{SITE_NAME} is built for website owners, technical
+							SEO specialists, students, writers, designers, and
+							software developers who want fast answers without
+							bloated toolbars. Webmasters use the SEO suite to
+							verify DNS and registration records, inspect keyword
+							ratios, and generate sitemaps or meta tags. Students
+							and authors rely on the word counter, case
+							converter, GPA converter, and PDF tools for daily
+							assignments and publishing prep, while developers
+							use the JSON formatter, Base64 encoder, UUID
+							generator, and synthetic test-data generator during
+							routine debugging.
+						</p>
+						<p>
+							We review formulas, browser libraries, and external
+							lookup resolvers regularly and publish technical
+							reference guides on our{" "}
+							<Link
+								href='/blog'
+								className='text-blue-600 underline hover:text-blue-800'>
+								Blog &amp; Guides
+							</Link>{" "}
+							section. Every tool page states whether calculations
+							are estimates or exact deterministic checks, and we
+							encourage visitors to report edge cases or bugs so
+							{SITE_OWNER} can verify and fix them promptly.
+							Commercial use of the tools and generated outputs is
+							permitted as outlined in our{" "}
+							<Link
+								href='/terms'
+								className='text-blue-600 underline hover:text-blue-800'>
+								Terms of Service
+							</Link>
+							.
+						</p>
+					</CardContent>
+				</Card>
 
 				{/* Practical Scope */}
 				<div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
@@ -190,7 +256,7 @@ export default function AboutPage() {
 						<p className='text-sm text-slate-600 leading-relaxed'>
 							Covers SEO checks, calculators, generators, text
 							formatting, raster image conversions, PDF handling,
-							and developer utilities.
+							security checks, and developer utilities.
 						</p>
 					</div>
 
@@ -217,23 +283,35 @@ export default function AboutPage() {
 						</h2>
 						<p className='text-sm text-slate-600 leading-relaxed'>
 							Every utility opens directly in desktop and mobile
-							browsers without login gates or paid tiers.
+							browsers without login gates, subscriptions, or paid
+							tiers.
 						</p>
 					</div>
 				</div>
 
-				<div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-wrap items-center justify-between gap-4 text-sm'>
-					<span className='text-slate-600'>
-						Found a calculation bug or want to email {SITE_OWNER}?{" "}
-						<a
-							href={`mailto:${SITE_EMAIL}`}
-							className='font-medium text-blue-600 underline hover:text-blue-800'>
-							{SITE_EMAIL}
-						</a>
-					</span>
+				<div className='rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm'>
+					<div className='space-y-1 text-slate-600'>
+						<p className='font-medium text-slate-900'>
+							Direct Operator Contact ({SITE_OWNER})
+						</p>
+						<div className='flex flex-wrap items-center gap-x-5 gap-y-1'>
+							<a
+								href={`mailto:${SITE_EMAIL}`}
+								className='inline-flex items-center gap-1.5 font-medium text-blue-600 underline hover:text-blue-800'>
+								<Mail className='w-4 h-4' />
+								<span>{SITE_EMAIL}</span>
+							</a>
+							<a
+								href={telHref}
+								className='inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-blue-600'>
+								<Phone className='w-4 h-4 text-emerald-600' />
+								<span>{SITE_PHONE}</span>
+							</a>
+						</div>
+					</div>
 					<Link
 						href='/contact'
-						className='inline-flex items-center font-semibold text-blue-600 hover:text-blue-800 transition-colors'>
+						className='inline-flex items-center font-semibold text-blue-600 hover:text-blue-800 transition-colors shrink-0'>
 						Visit Contact Page &rarr;
 					</Link>
 				</div>

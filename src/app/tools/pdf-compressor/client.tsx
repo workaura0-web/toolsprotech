@@ -227,7 +227,7 @@ export default function PDFCompressor() {
 
 							<div>
 								<Label htmlFor='compression-mode' className='text-xs font-semibold text-slate-600 uppercase tracking-wider'>
-									Optimization Method
+									Optimization Method ({compressionLevel === "maximum" ? "Deep Clean" : "Object Stream Compaction"})
 								</Label>
 								<Select
 									value={compressionLevel}
@@ -327,7 +327,7 @@ export default function PDFCompressor() {
 				<div className='mt-8 rounded-xl border border-slate-200 bg-white p-4 flex items-center gap-3 text-xs text-slate-600'>
 					<ShieldCheck className='h-5 w-5 text-emerald-600 shrink-0' />
 					<p>
-						<strong>Zero Document Corruption Guarantee:</strong> Unlike basic tools that truncate files, ToolsProTech parses the PDF document structure using standard binary object streams. Your fonts, pages, and forms remain 100% intact.
+						<strong>Structural Optimization Notice:</strong> ToolsProTech re-serializes PDF object streams locally via <code className='font-mono'>pdf-lib</code> without uploading files or altering page text. Keep an untouched backup copy when processing complex interactive forms, digital signatures, or layered print-ready PDFs.
 					</p>
 				</div>
 			</div>

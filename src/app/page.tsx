@@ -1,490 +1,185 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useState, useMemo } from "react";
+import HomeClient from "./home-client";
+import { blogPosts } from "@/lib/blog-posts";
 import {
-	Search,
-	Calculator,
-	Code,
-	ImageIcon as LucideImageIcon,
-	Type,
-	Shield,
-	Zap,
-	TrendingUp,
-	FileText,
-	Hash,
-	User,
-	Repeat,
-	MessageSquare,
-	Lock,
-	Database,
-	Globe,
-	Ruler,
-	Keyboard,
-	GraduationCap,
-	MessageCircle,
-	FileArchiveIcon as Compress,
-	Scissors,
-	Calendar,
-	DollarSign,
-	MapIcon as Sitemap,
-	ArrowUpDown,
-	ImageIcon,
-	Eye,
-} from "lucide-react";
-import { Input } from "@/components/ui/input";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import { getUnifiedTools, UNIFIED_CATEGORIES } from "@/lib/tools-catalog";
+	SITE_DESCRIPTION,
+	SITE_EMAIL,
+	SITE_LAUNCH_DATE,
+	SITE_NAME,
+	SITE_OWNER,
+	SITE_TITLE,
+	SITE_URL,
+} from "@/lib/constant";
+import { ArrowRight, BookOpen, Cpu, HelpCircle, ShieldCheck } from "lucide-react";
 
-const iconMap: Record<string, typeof Globe> = {
-	"robots-generator": Shield,
-	"sitemap-generator": Sitemap,
-	"meta-tag-generator": Code,
-	"keyword-density-checker": TrendingUp,
-	"domain-age-checker": Calendar,
-	"domain-ip-lookup": Globe,
-	"my-ip-address": Globe,
-	"wordpress-detector": Search,
-	"adsense-calculator": DollarSign,
-	"age-calculator": Calendar,
-	"bmi-calculator": Calculator,
-	"emi-calculator": DollarSign,
-	"gpa-converter": GraduationCap,
-	"percentage-calculator": Calculator,
-	"currency-converter": DollarSign,
-	"unit-converter": Ruler,
-	"word-counter": Type,
-	"case-converter": Type,
-	"article-rewriter": Repeat,
-	"text-originality-analyzer": Eye,
-	"text-diff-checker": FileText,
-	"typing-test": Keyboard,
-	"caption-generator": MessageSquare,
-	"lorem-generator": Type,
-	"slug-generator": Hash,
-	"image-compressor": Compress,
-	"image-resizer": Scissors,
-	"jpg-to-png": ArrowUpDown,
-	"png-to-jpg": ArrowUpDown,
-	"png-to-webp": ArrowUpDown,
-	"favicon-generator": ImageIcon,
-	"color-generator": LucideImageIcon,
-	"pdf-merger": FileText,
-	"pdf-splitter": Scissors,
-	"pdf-compressor": Compress,
-	"base64": Code,
-	"json-formatter": Code,
-	"uuid-generator": Hash,
-	"fake-data-generator": Database,
-	"url-encoder-decoder": Globe,
-	"password-generator": Shield,
-	"password-strength-checker": Lock,
-	"url-safety-checker": Shield,
-	"privacy-policy-generator": Shield,
-	"terms-conditions-generator": FileText,
-	"disclaimer-generator": FileText,
-	"qr-generator": Code,
-	"username-generator": User,
-	"hashtag-generator": Hash,
-	"whatsapp-link-generator": MessageCircle,
+export const metadata: Metadata = {
+	title: SITE_TITLE,
+	description: SITE_DESCRIPTION,
+	alternates: { canonical: SITE_URL },
 };
 
-const allTools = getUnifiedTools().map((tool) => ({
-	...tool,
-	icon: iconMap[tool.slug] || Zap,
-}));
-
-const categories = ["All", ...UNIFIED_CATEGORIES];
+const homeFaqs = [
+	{
+		question: "Do I need an account or subscription to use ToolsProTech?",
+		answer:
+			"No. Every utility on ToolsProTech opens directly in your browser without account sign-ups, login walls, or paid usage tiers.",
+	},
+	{
+		question: "Can I use generated outputs for commercial or client projects?",
+		answer:
+			"Yes. Personal, educational, and commercial use of the tools and the outputs you generate for your own or client projects is allowed under our Terms of Service.",
+	},
+	{
+		question: "Do tools run locally in my browser or on a server?",
+		answer:
+			"Most calculators, text counters, JSON/Base64 formatters, Canvas image converters, and pdf-lib PDF utilities run inside your browser. Only network-dependent tools (Domain Age Checker, Domain IP Lookup, WordPress Detector, My IP Address, Currency Converter, and Article Rewriter) send queries to a dedicated server API route.",
+	},
+	{
+		question: "Should I verify calculator or legal template results independently?",
+		answer:
+			"Yes. Financial, health, GPA, and AdSense calculators use standard mathematical formulas as planning estimates, and policy generators produce starter drafts—not legal or professional advice.",
+	},
+	{
+		question: "How can I report a bug or request a correction?",
+		answer: `Email ${SITE_EMAIL} or visit the Contact page with steps to reproduce the issue so ${SITE_OWNER} can review and fix it.`,
+	},
+];
 
 export default function HomePage() {
-	const [searchQuery, setSearchQuery] = useState("");
-	const [selectedCategory, setSelectedCategory] = useState("All");
-
-	// Filter tools based on search query and selected category
-	const filteredTools = useMemo(() => {
-		let filtered = allTools;
-
-		// Filter by category
-		if (selectedCategory !== "All") {
-			filtered = filtered.filter(
-				(tool) => tool.category === selectedCategory
-			);
-		}
-
-		// Filter by search query
-		if (searchQuery.trim()) {
-			const query = searchQuery.toLowerCase().trim();
-			filtered = filtered.filter(
-				(tool) =>
-					tool.name.toLowerCase().includes(query) ||
-					tool.category.toLowerCase().includes(query)
-			);
-		}
-
-		return filtered;
-	}, [searchQuery, selectedCategory]);
-
-	// Group filtered tools by category
-	const groupedTools = useMemo(() => {
-		const groups: { [key: string]: typeof allTools } = {};
-
-		filteredTools.forEach((tool) => {
-			if (!groups[tool.category]) {
-				groups[tool.category] = [];
-			}
-			groups[tool.category].push(tool);
-		});
-
-		return groups;
-	}, [filteredTools]);
+	const featuredGuides = blogPosts.slice(0, 4);
 
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-gray-50 to-gray-100'>
-			{/* Hero Section */}
-			<section className='py-16 px-4 bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 text-white'>
-				<div className='container mx-auto text-center'>
-					<h1 className='text-4xl md:text-6xl font-bold mb-4'>
-						Free Online Tools
-					</h1>
-					<p className='text-xl text-blue-100 mb-10 max-w-3xl mx-auto'>
-						50 powerful tools to boost your productivity. All free,
-						no registration required.
-					</p>
+			<HomeClient />
 
-					{/* Search Bar */}
-					<div className='max-w-lg mx-auto mb-10'>
-						<div className='relative'>
-							<Search className='absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5' />
-							<Input
-								placeholder='Search tools...'
-								value={searchQuery}
-								onChange={(e) => setSearchQuery(e.target.value)}
-								className='pl-12 py-4 border-0 text-lg shadow-lg rounded-xl focus:ring-2 focus:ring-blue-300'
-							/>
-						</div>
-						{searchQuery && (
-							<div className='mt-3 text-blue-100'>
-								Found {filteredTools.length} tool
-								{filteredTools.length !== 1 ? "s" : ""} matching
-								&quot;{searchQuery}&quot;
+			{/* Editorial Overview, Architecture & FAQ (Server-Rendered Prose) */}
+			<section className='border-t border-slate-200 bg-white py-14 px-4'>
+				<div className='container mx-auto max-w-6xl space-y-12'>
+					<div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
+						<article className='rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-8 space-y-4'>
+							<div className='flex items-center gap-2 text-blue-700 font-semibold text-sm uppercase tracking-wider'>
+								<ShieldCheck className='w-4 h-4' />
+								<span>Platform Overview</span>
 							</div>
-						)}
+							<h2 className='text-2xl font-bold text-slate-900'>
+								Built and Maintained by {SITE_OWNER}
+							</h2>
+							<p className='text-slate-600 leading-7'>
+								{SITE_NAME} launched in {SITE_LAUNCH_DATE} as a focused web toolkit operated by{" "}
+								{SITE_OWNER}. Instead of spreading basic utilities across dozens of ad-heavy
+								single-purpose pages or gating basic exports behind sign-up prompts, all 50 utilities
+								live in one structured directory organized into eight clear categories: SEO,
+								Calculator, Text, Image, PDF, Security, Developer, and Generator tools.
+							</p>
+							<p className='text-slate-600 leading-7'>
+								Each tool page pairs its interactive workspace with explicit controls documentation,
+								worked input-and-output examples, underlying mathematical or formatting rules, and
+								honest notes on technical limits. Visitors can use every utility for personal study,
+								publishing, web maintenance, or commercial client work without registering an account.
+							</p>
+						</article>
+
+						<article className='rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-8 space-y-4'>
+							<div className='flex items-center gap-2 text-purple-700 font-semibold text-sm uppercase tracking-wider'>
+								<Cpu className='w-4 h-4' />
+								<span>Client-Side &amp; Server Route Architecture</span>
+							</div>
+							<h2 className='text-2xl font-bold text-slate-900'>
+								Transparent Processing for Every Utility
+							</h2>
+							<p className='text-slate-600 leading-7'>
+								Client-side utilities run directly inside your browser tab using standard JavaScript,
+								Web Crypto APIs, HTML5 Canvas, and client-side PDF object libraries. That covers word
+								and case formatting, text comparisons, password generation, QR encoding, raster image
+								resizing and format conversions, PDF merging and splitting, JSON validation, and
+								financial or academic calculators—so your local files and draft notes stay on your
+								own device.
+							</p>
+							<p className='text-slate-600 leading-7'>
+								Six tools require live network lookups or external feeds that cannot execute from a
+								browser alone: Domain Age Checker, Domain IP Lookup, WordPress Detector, My IP
+								Address, Currency Converter, and Article Rewriter. When you submit a query on those
+								six pages, the browser calls a {SITE_NAME} API route so the server can query
+								authoritative DNS/RDAP registries, public IP/ASN data, reference exchange rates, or
+								the configured rewriting endpoint. Review our{" "}
+								<Link href='/privacy' className='text-blue-600 underline hover:text-blue-800'>
+									Privacy Policy
+								</Link>{" "}
+								and{" "}
+								<Link href='/about' className='text-blue-600 underline hover:text-blue-800'>
+									About page
+								</Link>{" "}
+								for full details.
+							</p>
+						</article>
 					</div>
 
-					{/* Category Filters */}
-					<div className='flex flex-wrap justify-center gap-3 mb-8'>
-						{categories.map((cat) => (
-							<button
-								key={cat}
-								onClick={() => setSelectedCategory(cat)}
-								className={`px-5 py-2.5 rounded-full transition-all text-base font-medium ${
-									selectedCategory === cat
-										? "bg-white text-blue-600 shadow-lg"
-										: "bg-blue-500/20 hover:bg-blue-500/30 text-white"
-								}`}>
-								{cat}
-								{cat !== "All" && (
-									<span className='ml-1 text-xs opacity-70'>
-										(
-										{
-											allTools.filter(
-												(tool) => tool.category === cat
-											).length
-										}
-										)
-									</span>
-								)}
-							</button>
-						))}
-					</div>
-				</div>
-			</section>
-
-			<section className='py-12 px-4 bg-white'>
-				<div className='container mx-auto max-w-6xl'>
-					<div className='grid grid-cols-1 lg:grid-cols-3 gap-6'>
-						<div className='lg:col-span-2'>
-							<div className='rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm'>
-								<p className='text-sm font-semibold uppercase tracking-[0.2em] text-blue-600'>Why choose ToolsProTech?</p>
-								<h2 className='mt-4 text-3xl font-bold text-slate-900'>Everything you need in one free toolkit</h2>
-								<p className='mt-4 text-base leading-7 text-slate-600'>
-									ToolsProTech helps you work faster with practical online utilities for SEO,
-									content creation, productivity, PDF tasks, and everyday digital work. All tools are
-									built to be simple, fast, and easy to use on desktop, tablet, and mobile.
-								</p>
-								<p className='mt-3 text-base leading-7 text-slate-600'>
-									Whether you need a password generator, image resizer, word counter, domain checker,
-									or calculator, our platform gives you quick results without unnecessary sign-up steps.
-								</p>
-							</div>
+					{/* Frequently Asked Questions */}
+					<div className='rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-xs'>
+						<div className='flex items-center gap-2 mb-6'>
+							<HelpCircle className='w-5 h-5 text-blue-600' />
+							<h2 className='text-2xl font-bold text-slate-900'>
+								Frequently Asked Questions About {SITE_NAME}
+							</h2>
 						</div>
-						<div className='grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4'>
-							{[
-								{ label: 'Free to use', value: '100%' },
-								{ label: 'Tool categories', value: String(UNIFIED_CATEGORIES.length) },
-								{ label: 'Works on all devices', value: 'Mobile' },
-							].map((item) => (
-								<div key={item.label} className='rounded-2xl border border-blue-100 bg-blue-50 p-5 text-center shadow-sm'>
-									<div className='text-2xl font-bold text-blue-700'>{item.value}</div>
-									<div className='mt-2 text-sm font-medium text-slate-600'>{item.label}</div>
+						<dl className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+							{homeFaqs.map((faq) => (
+								<div
+									key={faq.question}
+									className='rounded-xl border border-slate-100 bg-slate-50/70 p-4'>
+									<dt className='font-semibold text-slate-900 text-base'>
+										{faq.question}
+									</dt>
+									<dd className='mt-2 text-sm leading-6 text-slate-600'>
+										{faq.answer}
+									</dd>
 								</div>
 							))}
-						</div>
+						</dl>
 					</div>
 
-					<div className='mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4'>
-						{[
-							{ title: 'SEO tools', text: 'Check domains, keywords, metadata, and search-related tasks faster.' },
-							{ title: 'Text tools', text: 'Format, compare, rewrite, and analyze text with simple tools.' },
-							{ title: 'Image & PDF tools', text: 'Compress, resize, convert, and merge files without complex setup.' },
-							{ title: 'Calculators', text: 'Use smart calculators for finance, health, productivity, and daily tasks.' },
-							].map((item) => (
-							<div key={item.title} className='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm'>
-								<h3 className='text-lg font-semibold text-slate-800'>{item.title}</h3>
-								<p className='mt-2 text-sm leading-6 text-slate-600'>{item.text}</p>
+					{/* Latest Technical Articles */}
+					<div>
+						<div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6'>
+							<div className='flex items-center gap-2'>
+								<BookOpen className='w-5 h-5 text-indigo-600' />
+								<h2 className='text-2xl font-bold text-slate-900'>
+									Technical Guides &amp; Reference Articles
+								</h2>
 							</div>
-						))}
-					</div>
-				</div>
-			</section>
-
-			{/* Tools Section with Sidebar */}
-			<section className='py-8 px-4'>
-				<div className='container mx-auto'>
-					<div className='grid grid-cols-1 lg:grid-cols-4 gap-8'>
-						{/* Main Tools Area */}
-						<div className='lg:col-span-3'>
-							{/* Show message if no tools found */}
-							{filteredTools.length === 0 ? (
-								<div className='text-center py-12'>
-									<div className='w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4'>
-										<Search className='w-8 h-8 text-gray-400' />
-									</div>
-									<h3 className='text-xl font-semibold text-gray-800 mb-2'>
-										No tools found
-									</h3>
-									<p className='text-gray-600 mb-4'>
-										Try adjusting your search or selecting a
-										different category.
-									</p>
-									<button
-										onClick={() => {
-											setSearchQuery("");
-											setSelectedCategory("All");
-										}}
-										className='px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors'>
-										Clear filters
-									</button>
-								</div>
-							) : (
-								/* Category Sections */
-								Object.entries(groupedTools).map(
-									([category, categoryTools]) => (
-										<div key={category} className='mb-12 tool-section-optimize'>
-											<div className='flex items-center gap-3 mb-6'>
-												<div className='w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center'>
-													{category === "SEO" && (
-														<TrendingUp className='w-4 h-4 text-white' />
-													)}
-													{category ===
-														"Calculator" && (
-														<Calculator className='w-4 h-4 text-white' />
-													)}
-													{category ===
-														"Generator" && (
-														<Zap className='w-4 h-4 text-white' />
-													)}
-													{category === "Text" && (
-														<Type className='w-4 h-4 text-white' />
-													)}
-													{category === "Image" && (
-														<LucideImageIcon className='w-4 h-4 text-white' />
-													)}
-													{category ===
-														"Developer" && (
-														<Code className='w-4 h-4 text-white' />
-													)}
-													{category === "PDF" && (
-														<FileText className='w-4 h-4 text-white' />
-													)}
-													{category === "Security" && (
-														<Shield className='w-4 h-4 text-white' />
-													)}
-												</div>
-												<h2 className='text-2xl font-bold text-gray-800'>
-													{category} Tools
-												</h2>
-												<span className='text-sm text-gray-500'>
-													({categoryTools.length}{" "}
-													tools)
-												</span>
-											</div>
-
-											<div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4'>
-												{categoryTools.map(
-													(tool) => {
-														const IconComponent =
-															tool.icon;
-														return (
-															<Link
-																key={tool.href}
-																href={
-																	tool.href
-																}>
-																<div className='group bg-white rounded-xl p-5 hover:shadow-md transition-[transform,box-shadow,border-color] duration-200 border border-gray-200 hover:border-blue-300 hover:-translate-y-0.5'>
-																	<div className='flex flex-col items-center text-center space-y-4'>
-																		<div className='w-14 h-14 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-sm'>
-																			<IconComponent className='w-7 h-7 text-blue-600' />
-																		</div>
-																		<div>
-																			<h3 className='font-semibold text-gray-800 text-sm leading-tight group-hover:text-blue-600 transition-colors'>
-																				{
-																					tool.name
-																				}
-																			</h3>
-																		</div>
-																	</div>
-																</div>
-															</Link>
-														);
-													}
-												)}
-											</div>
-										</div>
-									)
-								)
-							)}
+							<Link
+								href='/blog'
+								className='inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-800'>
+								<span>Read all articles</span>
+								<ArrowRight className='w-4 h-4' />
+							</Link>
 						</div>
-
-						{/* Right Sidebar - Trending Tools */}
-						<div className='lg:col-span-1'>
-							<div className='sticky top-24'>
-								<Card className='shadow-xl border-0 bg-gradient-to-br from-orange-50 to-red-50'>
-									<CardHeader>
-										<CardTitle className='flex items-center gap-2 text-orange-800'>
-											<span className='text-lg'>🔥</span>
-											Featured Tools
-										</CardTitle>
-										<CardDescription>
-											Quick links to commonly used tools
-										</CardDescription>
-									</CardHeader>
-									<CardContent className='space-y-3'>
-										{[
-											{
-												name: "Password Generator",
-												href: "/tools/password-generator",
-												icon: Shield,
-											},
-											{
-												name: "QR Code Generator",
-												href: "/tools/qr-generator",
-												icon: Code,
-											},
-											{
-												name: "Image Compressor",
-												href: "/tools/image-compressor",
-												icon: Compress,
-											},
-											{
-												name: "Username Generator",
-												href: "/tools/username-generator",
-												icon: User,
-											},
-											{
-												name: "EMI Calculator",
-												href: "/tools/emi-calculator",
-												icon: DollarSign,
-											},
-											{
-												name: "Typing Speed Test",
-												href: "/tools/typing-test",
-												icon: Keyboard,
-											},
-											{
-												name: "JPG to PNG Converter",
-												href: "/tools/jpg-to-png",
-												icon: ArrowUpDown,
-											},
-											{
-												name: "Image Resizer",
-												href: "/tools/image-resizer",
-												icon: Scissors,
-											},
-										].map((tool, index) => {
-											const IconComponent = tool.icon;
-											return (
-												<Link
-													key={index}
-													href={tool.href}>
-													<div className='flex items-center gap-3 p-3 bg-white rounded-lg hover:shadow-md transition-all duration-200 border border-orange-200 hover:border-orange-300'>
-														<div className='w-8 h-8 bg-gradient-to-br from-orange-100 to-red-100 rounded-lg flex items-center justify-center'>
-															<IconComponent className='w-4 h-4 text-orange-600' />
-														</div>
-														<div className='flex-1'>
-															<p className='font-medium text-gray-800 text-sm leading-tight'>
-																{tool.name}
-															</p>
-														</div>
-														<div className='text-orange-500 text-xs font-bold'>
-															#{index + 1}
-														</div>
-													</div>
-												</Link>
-											);
-										})}
-									</CardContent>
-								</Card>
-
-								{/* Quick Stats */}
-								<Card className='shadow-xl border-0 mt-6 bg-gradient-to-br from-blue-50 to-purple-50'>
-									<CardContent className='p-4'>
-										<h3 className='font-semibold text-gray-800 mb-3'>
-											📊 Platform Stats
+						<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+							{featuredGuides.map((post) => (
+								<Link
+									key={post.slug}
+									href={`/blog/${post.slug}`}
+									className='group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-5 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all'>
+									<div>
+										<span className='inline-block text-xs font-semibold uppercase tracking-wider text-blue-700 mb-2'>
+											{post.category}
+										</span>
+										<h3 className='font-bold text-slate-900 text-base leading-snug group-hover:text-blue-700'>
+											{post.title}
 										</h3>
-										<div className='space-y-3 text-sm'>
-											<div className='flex justify-between'>
-												<span className='text-gray-600'>
-													Total Tools
-												</span>
-												<span className='font-bold text-blue-600'>
-													50
-												</span>
-											</div>
-											<div className='flex justify-between'>
-												<span className='text-gray-600'>
-													Categories
-												</span>
-												<span className='font-bold text-purple-600'>
-													{UNIFIED_CATEGORIES.length}
-												</span>
-											</div>
-											<div className='flex justify-between'>
-												<span className='text-gray-600'>
-													Registration
-												</span>
-												<span className='font-bold text-green-600'>
-													Not required
-												</span>
-											</div>
-											<div className='flex justify-between'>
-												<span className='text-gray-600'>
-													Processing
-												</span>
-												<span className='font-bold text-orange-600'>
-													Browser-based
-												</span>
-											</div>
-										</div>
-									</CardContent>
-								</Card>
-							</div>
+										<p className='mt-2 text-xs leading-5 text-slate-600 line-clamp-3'>
+											{post.description}
+										</p>
+									</div>
+									<div className='mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500'>
+										<span>{post.updatedAt || post.publishedAt}</span>
+										<span className='font-medium text-blue-600 group-hover:translate-x-0.5 transition-transform'>
+											Read &rarr;
+										</span>
+									</div>
+								</Link>
+							))}
 						</div>
 					</div>
 				</div>

@@ -99,7 +99,7 @@ export default function WhatsAppLinkGenerator() {
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                 />
-                <p className="text-xs text-muted-foreground mt-1">Include country code (e.g., +1 for US, +44 for UK)</p>
+                <p className="text-xs text-muted-foreground mt-1">Include your country calling code and subscriber digits without + or spaces (e.g., 13125000192)</p>
               </div>
 
               <div>

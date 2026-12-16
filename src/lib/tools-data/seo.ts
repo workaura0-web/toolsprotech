@@ -1,4 +1,4 @@
-import { SITE_AUTHOR, SITE_LAST_UPDATED } from "@/lib/constant";
+import { SITE_AUTHOR } from "@/lib/constant";
 import type { ToolSEOData } from "./types";
 
 export const seoToolsData: Record<string, ToolSEOData> = {
@@ -25,12 +25,13 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			fields: [
 				{ label: "Quick Templates", value: "Block Admin selected (customizable)" },
 				{ label: "User Agents", value: "*" },
+				{ label: "Allow Rules", value: "/wp-admin/admin-ajax.php" },
 				{ label: "Disallow Rules", value: "/wp-admin/" },
 				{ label: "Sitemap URL", value: "https://example.com/sitemap.xml" },
 			],
 			actionLabel: "Generate Robots.txt",
 			resultLabel: "Generated robots.txt preview",
-			resultValue: "User-agent: *\nDisallow: /wp-admin/\nSitemap: https://example.com/sitemap.xml",
+			resultValue: "User-agent: *\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-admin/\nSitemap: https://example.com/sitemap.xml",
 		},
 		keyFeatures: [
 			"One-click Quick Templates: Allow All, Block All, and Block Admin",
@@ -56,7 +57,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Robots.txt text is assembled locally in your browser from the User Agents, Allow Rules, Disallow Rules, Crawl Delay, and Sitemap URL fields with no server storage.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 16, 2026",
 		clientSide: true,
 	},
 	"sitemap-generator": {
@@ -113,7 +114,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "XML markup is generated directly in browser memory from the URL, Priority, Change Frequency, and Last Modified inputs without crawling remote servers.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "September 14, 2026",
 		clientSide: true,
 	},
 	"meta-tag-generator": {
@@ -170,7 +171,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "HTML metadata tags are assembled locally in your browser from your inputs without submitting drafts to external servers.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "August 24, 2026",
 		clientSide: true,
 	},
 	"keyword-density-checker": {
@@ -186,7 +187,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		syntaxOrFormula: "Single-Word Density (%) = (Count ÷ Total Words) × 100\nPhrase Density (%) = (Phrase Count ÷ Total N-Grams) × 100\n(Total Bigrams = Total Words - 1, Total Trigrams = Total Words - 2)",
 		workedExample: {
 			title: "22-word email copy density check",
-			inputSummary: "Target Keyword: 'email marketing'; Content Text (22 words): 'Good email marketing depends on clear subject lines. Consistent email marketing also builds reader trust when every weekly message delivers useful advice.' (stop-word filter unchecked)",
+			inputSummary: "Target Keyword: 'email marketing'; Content Text (22 words): 'Good email marketing depends on clear subject lines. Consistent email marketing also builds reader trust when every weekly message delivers useful advice.' (stop-word filter checked)",
 			outputSummary: "Total words: 22 (21 bigrams) | Target phrase 'email marketing': 2 of 21 bigrams (9.52%) | Single token 'email': 2 of 22 words (9.09%) | Single token 'marketing': 2 of 22 words (9.09%)",
 			explanation: "In a short 22-word sample, repeating a two-word phrase twice gives 9.52% bigram density and 9.09% single-word density, signaling you should expand context before publishing.",
 		},
@@ -226,7 +227,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Word tokenization and n-gram counting happen entirely in your browser; your draft text is not transmitted or saved.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 7, 2026",
 		clientSide: true,
 	},
 	"domain-age-checker": {
@@ -279,7 +280,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "Submitting a domain sends that hostname to ToolsProTech's /api/domain-age route, which queries public RDAP/WHOIS servers and displays raw registry timestamps without fabricating missing fields.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "November 19, 2026",
 		clientSide: false,
 	},
 	"domain-ip-lookup": {
@@ -332,17 +333,17 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "The requested Domain Name is sent to /api/ip-lookup, which queries authoritative nameservers and public ASN registries after validating against internal network ranges.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 3, 2026",
 		clientSide: false,
 	},
 	"my-ip-address": {
 		slug: "my-ip-address",
-		title: "What is My IP Address",
-		metaTitle: "What is My IP Address (IPv4, IPv6, ISP & Location) – ToolsProTech",
-		metaDescription: "Inspect the public IP address, ISP, approximate city/country geolocation, coordinates, and timezone seen by the web server.",
+		title: "My IP Address",
+		metaTitle: "My IP Address (IPv4, IPv6, ISP & Network Details) – ToolsProTech",
+		metaDescription: "Inspect the public IP address, ISP, ASN, and approximate network location seen by the web server.",
 		keywords: ["my ip address", "what is my ip", "check my ip", "public ip lookup", "ip location finder", "my ipv4 address"],
-		category: "SEO",
-		quickDefinition: "A 'What is My IP Address' tool reads the incoming request headers seen by the server to display your public IPv4 or IPv6 address and approximate ISP geolocation.",
+		category: "Developer",
+		quickDefinition: "The My IP Address tool reads incoming request headers seen by the server to display your public IPv4 or IPv6 address along with ISP and ASN details.",
 		specificationSummary: "When your browser loads the page, the server inspects standard forwarding headers (x-forwarded-for, cf-connecting-ip) to report your visible network address:",
 		formulaTitle: "IP Protocol Standards",
 		syntaxOrFormula: "IPv4: ddd.ddd.ddd.ddd (32-bit dotted decimal)\nIPv6: xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx:xxxx (128-bit hexadecimal)",
@@ -353,8 +354,8 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			explanation: "Because public IP depends on your actual internet connection, no fake IP is invented when running on a local loopback interface.",
 		},
 		screenPreview: {
-			caption: "Static interface preview — What is My IP Address (sample output layout)",
-			headerTitle: "What is My IP Address",
+			caption: "Static interface preview — My IP Address (sample output layout)",
+			headerTitle: "My IP Address",
 			fields: [
 				{ label: "Country / Region / City", value: "Detected from ISP IP block" },
 				{ label: "Timezone & Coordinates", value: "Approximate regional ISP hub" },
@@ -386,7 +387,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "This page calls /api/my-ip to inspect your request IP headers and look up approximate public IP geolocation; no personal browsing history is stored.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 16, 2026",
 		clientSide: false,
 	},
 	"wordpress-detector": {
@@ -440,7 +441,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		],
 		editorialNote: "The Website URL is fetched server-side with read-only GET requests and SSRF checks; results depend on publicly exposed HTML markers.",
 		author: SITE_AUTHOR,
-		lastUpdated: SITE_LAST_UPDATED,
+		lastUpdated: "December 3, 2026",
 		clientSide: false,
 	},
 };
