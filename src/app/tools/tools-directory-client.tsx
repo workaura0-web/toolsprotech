@@ -67,13 +67,14 @@ export default function ToolsDirectoryClient({ tools, initialCategory }: Props) 
 			{/* Search input & Category Tabs */}
 			<div className="flex flex-col md:flex-row gap-4 items-center justify-between mb-8">
 				<div className="relative w-full md:w-96">
-					<Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+					<Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
 					<input
 						type="text"
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Search any tool (e.g., domain, pdf, adsense)..."
-						className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+						aria-label="Search tools"
+						className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800/90 border border-slate-600 text-white placeholder:text-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
 					/>
 				</div>
 

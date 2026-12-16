@@ -1,18 +1,36 @@
 import { SITE_EMAIL, SITE_NAME, SITE_OWNER } from "@/lib/constant";
+import { getUnifiedTools, UNIFIED_CATEGORIES, type UnifiedCategory } from "@/lib/tools-catalog";
 import {
 	Zap,
 	Shield,
-	FileArchiveIcon as Compress,
 	TrendingUp,
 	Calculator,
 	Globe,
 	Sparkles,
 	ArrowRight,
+	Type,
+	Image as ImageIcon,
+	FileText,
+	Code2,
+	Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 
+const CATEGORY_ICONS: Record<UnifiedCategory, React.ReactNode> = {
+	SEO: <TrendingUp className="w-4 h-4 text-blue-400" />,
+	Calculator: <Calculator className="w-4 h-4 text-emerald-400" />,
+	Text: <Type className="w-4 h-4 text-sky-400" />,
+	Image: <ImageIcon className="w-4 h-4 text-purple-400" />,
+	PDF: <FileText className="w-4 h-4 text-rose-400" />,
+	Security: <Shield className="w-4 h-4 text-cyan-400" />,
+	Developer: <Code2 className="w-4 h-4 text-indigo-400" />,
+	Generator: <Wrench className="w-4 h-4 text-amber-400" />,
+};
+
 const Footer = () => {
+	const allTools = getUnifiedTools();
+
 	return (
 		<footer className="bg-gradient-to-b from-slate-900 to-slate-950 text-white py-14 px-4 mt-16 border-t border-slate-800">
 			<div className="container mx-auto max-w-7xl">
@@ -26,7 +44,7 @@ const Footer = () => {
 							<span className="text-2xl font-black tracking-tight">{SITE_NAME}</span>
 						</Link>
 						<p className="text-sm text-slate-400 max-w-md">
-							A collection of 50 free online utilities for SEO, calculations, text, images, PDFs, and web development.
+							A collection of 50 free online utilities for SEO, calculations, text, images, PDFs, security, and web development.
 						</p>
 						<p className="text-xs text-slate-400 mt-2">
 							Contact:{" "}
@@ -46,173 +64,41 @@ const Footer = () => {
 					</Link>
 				</div>
 
-				{/* 5-Column Navigation Grid with Rich Internal Links */}
-				<div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-sm">
-					{/* Col 1: SEO Tools */}
-					<div>
-						<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
-							<TrendingUp className="w-4 h-4 text-blue-400" />
-							<span>SEO Tools</span>
-						</h4>
-						<ul className="space-y-2 text-slate-400">
-							<li>
-								<Link href="/tools/domain-ip-lookup" className="hover:text-blue-400 transition-colors">
-									Domain IP Lookup
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/robots-generator" className="hover:text-blue-400 transition-colors">
-									Robots.txt Generator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/sitemap-generator" className="hover:text-blue-400 transition-colors">
-									XML Sitemap Generator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/domain-age-checker" className="hover:text-blue-400 transition-colors">
-									Domain Age Checker
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/keyword-density-checker" className="hover:text-blue-400 transition-colors">
-									Keyword Density Checker
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/meta-tag-generator" className="hover:text-blue-400 transition-colors">
-									Meta Tag Generator
-								</Link>
-							</li>
-						</ul>
+				{/* Exact 8 Tool Categories + About & Legal */}
+				<div className="grid grid-cols-1 lg:grid-cols-5 gap-8 text-sm">
+					<div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8">
+						{UNIFIED_CATEGORIES.map((category) => {
+							const categoryTools = allTools.filter(
+								(tool) => tool.category === category
+							);
+							return (
+								<div key={category}>
+									<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
+										{CATEGORY_ICONS[category]}
+										<span>{category}</span>
+									</h4>
+									<ul className="space-y-2 text-slate-400">
+										{categoryTools.map((tool) => (
+											<li key={tool.slug}>
+												<Link
+													href={tool.href}
+													className="hover:text-blue-400 transition-colors"
+												>
+													{tool.name}
+												</Link>
+											</li>
+										))}
+									</ul>
+								</div>
+							);
+						})}
 					</div>
 
-					{/* Col 2: Calculators */}
-					<div>
-						<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
-							<Calculator className="w-4 h-4 text-emerald-400" />
-							<span>Calculators</span>
-						</h4>
-						<ul className="space-y-2 text-slate-400">
-							<li>
-								<Link href="/tools/adsense-calculator" className="hover:text-emerald-400 transition-colors">
-									AdSense Revenue Calculator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/percentage-calculator" className="hover:text-emerald-400 transition-colors">
-									Percentage Calculator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/bmi-calculator" className="hover:text-emerald-400 transition-colors">
-									BMI Calculator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/emi-calculator" className="hover:text-emerald-400 transition-colors">
-									EMI Calculator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/currency-converter" className="hover:text-emerald-400 transition-colors">
-									Currency Converter
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/age-calculator" className="hover:text-emerald-400 transition-colors">
-									Age Calculator
-								</Link>
-							</li>
-						</ul>
-					</div>
-
-					{/* Col 3: PDF & Images */}
-					<div>
-						<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
-							<Compress className="w-4 h-4 text-purple-400" />
-							<span>PDF & Images</span>
-						</h4>
-						<ul className="space-y-2 text-slate-400">
-							<li>
-								<Link href="/tools/pdf-compressor" className="hover:text-purple-400 transition-colors">
-									PDF Compressor
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/pdf-merger" className="hover:text-purple-400 transition-colors">
-									PDF Merger
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/pdf-splitter" className="hover:text-purple-400 transition-colors">
-									PDF Splitter
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/image-compressor" className="hover:text-purple-400 transition-colors">
-									Image Compressor
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/image-resizer" className="hover:text-purple-400 transition-colors">
-									Image Resizer
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/png-to-webp" className="hover:text-purple-400 transition-colors">
-									PNG to WebP Converter
-								</Link>
-							</li>
-						</ul>
-					</div>
-
-					{/* Col 4: Text & Security */}
-					<div>
-						<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
-							<Shield className="w-4 h-4 text-cyan-400" />
-							<span>Text & Security</span>
-						</h4>
-						<ul className="space-y-2 text-slate-400">
-							<li>
-								<Link href="/tools/password-generator" className="hover:text-cyan-400 transition-colors">
-									Password Generator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/word-counter" className="hover:text-cyan-400 transition-colors">
-									Word Counter
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/article-rewriter" className="hover:text-cyan-400 transition-colors">
-									Article Rewriter
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/text-originality-analyzer" className="hover:text-cyan-400 transition-colors">
-									Text Originality Analyzer
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/qr-generator" className="hover:text-cyan-400 transition-colors">
-									QR Code Generator
-								</Link>
-							</li>
-							<li>
-								<Link href="/tools/json-formatter" className="hover:text-cyan-400 transition-colors">
-									JSON Formatter
-								</Link>
-							</li>
-						</ul>
-					</div>
-
-					{/* Col 5: Company & Legal */}
-					<div>
+					{/* About & Legal */}
+					<div className="lg:col-span-1">
 						<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
 							<Globe className="w-4 h-4 text-amber-400" />
-							<span>About & Legal</span>
+							<span>About &amp; Legal</span>
 						</h4>
 						<ul className="space-y-2 text-slate-400">
 							<li>
@@ -222,7 +108,7 @@ const Footer = () => {
 							</li>
 							<li>
 								<Link href="/blog" className="hover:text-amber-400 transition-colors">
-									Blog & Guides
+									Blog &amp; Guides
 								</Link>
 							</li>
 							<li>

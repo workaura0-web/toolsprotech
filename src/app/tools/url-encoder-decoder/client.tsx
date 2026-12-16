@@ -89,16 +89,22 @@ export default function UrlEncoderDecoderClient() {
 							</CardDescription>
 						</CardHeader>
 						<CardContent className='space-y-4'>
-							<div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+							<div className='grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-4'>
 								<div>
-									<Label htmlFor='url-mode'>Mode</Label>
+									<Label htmlFor='url-mode' className='text-slate-900 font-medium'>
+										Mode
+									</Label>
 									<Select
 										value={mode}
 										onValueChange={(v) =>
 											setMode(v === "decode" ? "decode" : "encode")
 										}>
-										<SelectTrigger id='url-mode' className='mt-1.5 w-full'>
-											<SelectValue />
+										<SelectTrigger
+											id='url-mode'
+											className='mt-1.5 w-full bg-white text-slate-900 border-slate-300'>
+											<SelectValue placeholder='Encode'>
+												{mode === "encode" ? "Encode" : "Decode"}
+											</SelectValue>
 										</SelectTrigger>
 										<SelectContent>
 											<SelectItem value='encode'>Encode</SelectItem>
@@ -108,14 +114,22 @@ export default function UrlEncoderDecoderClient() {
 								</div>
 
 								<div>
-									<Label htmlFor='url-scope'>Encoding Scope</Label>
+									<Label htmlFor='url-scope' className='text-slate-900 font-medium'>
+										Encoding Scope
+									</Label>
 									<Select
 										value={scope}
 										onValueChange={(v) =>
 											setScope(v === "uri" ? "uri" : "component")
 										}>
-										<SelectTrigger id='url-scope' className='mt-1.5 w-full'>
-											<SelectValue />
+										<SelectTrigger
+											id='url-scope'
+											className='mt-1.5 w-full bg-white text-slate-900 border-slate-300'>
+											<SelectValue placeholder='Component (encodeURIComponent)'>
+												{scope === "component"
+													? "Component (encodeURIComponent)"
+													: "Full URL (encodeURI)"}
+											</SelectValue>
 										</SelectTrigger>
 										<SelectContent>
 											<SelectItem value='component'>

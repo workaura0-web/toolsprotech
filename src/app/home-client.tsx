@@ -130,11 +130,11 @@ export default function HomeClient() {
 	const groupedTools = useMemo(() => {
 		const groups: { [key: string]: typeof allTools } = {};
 
-		filteredTools.forEach((tool) => {
-			if (!groups[tool.category]) {
-				groups[tool.category] = [];
+		UNIFIED_CATEGORIES.forEach((category) => {
+			const items = filteredTools.filter((tool) => tool.category === category);
+			if (items.length > 0) {
+				groups[category] = items;
 			}
-			groups[tool.category].push(tool);
 		});
 
 		return groups;
@@ -157,12 +157,13 @@ export default function HomeClient() {
 					{/* Search Bar */}
 					<div className='max-w-lg mx-auto mb-10'>
 						<div className='relative'>
-							<Search className='absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5' />
+							<Search className='absolute left-4 top-1/2 transform -translate-y-1/2 text-white/85 w-5 h-5 pointer-events-none' />
 							<Input
 								placeholder='Search tools...'
+								aria-label='Search tools'
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
-								className='pl-12 py-4 border-0 text-lg shadow-lg rounded-xl focus:ring-2 focus:ring-blue-300'
+								className='h-auto pl-12 py-4 bg-white/15 border border-white/30 text-white placeholder:text-white/90 text-lg shadow-lg rounded-xl focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:border-white/60'
 							/>
 						</div>
 						{searchQuery && (
@@ -282,7 +283,7 @@ export default function HomeClient() {
 							) : (
 								Object.entries(groupedTools).map(
 									([category, categoryTools]) => (
-										<div key={category} className='mb-12 tool-section-optimize'>
+										<div key={category} className='mb-12'>
 											<div className='flex items-center gap-3 mb-6'>
 												<div className='w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-500 rounded-lg flex items-center justify-center'>
 													{category === "SEO" && (

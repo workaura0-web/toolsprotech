@@ -30,10 +30,10 @@ const getStrengthColor = (strength: string) => {
 }
 
 const getProgressColor = (score: number) => {
-  if (score < 30) return "[&>div]:bg-red-500"
-  if (score < 50) return "[&>div]:bg-orange-500"
-  if (score < 70) return "[&>div]:bg-yellow-500"
-  if (score < 85) return "[&>div]:bg-blue-500"
+  if (score < 20) return "[&>div]:bg-red-500"
+  if (score < 40) return "[&>div]:bg-orange-500"
+  if (score < 60) return "[&>div]:bg-yellow-500"
+  if (score < 80) return "[&>div]:bg-blue-500"
   return "[&>div]:bg-green-500"
 }
 

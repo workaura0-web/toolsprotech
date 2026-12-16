@@ -40,14 +40,14 @@ export const metadata: Metadata = {
 };
 
 const CATEGORY_SUMMARIES: Record<string, string> = {
-	SEO: "Audit crawl rules, XML sitemaps, metadata, domain registration dates, DNS records, and WordPress footprints.",
+	SEO: "Audit crawl rules, XML sitemaps, metadata, keyword density, domain registration dates, DNS records, and WordPress footprints.",
 	Calculator: "Compute loan EMIs, AdSense earnings, exchange rates, percentages, BMI, exact age, GPAs, and measurement units.",
-	Text: "Measure word counts, rewrite drafts, compare diffs, check lexical variety, convert text cases, and test typing speed.",
-	Image: "Resize dimensions, compress payloads, slice favicons, and convert between PNG, WebP, and JPG locally.",
-	PDF: "Compress oversized PDF packets, merge multiple PDF files, and split custom page ranges directly in browser memory.",
+	Text: "Measure word counts, rewrite drafts, compare diffs, check lexical variety, generate captions and URL slugs, and test typing speed.",
+	Image: "Resize dimensions, compress payloads, slice favicons, build color palettes, and convert between PNG, WebP, and JPG locally.",
+	PDF: "Compress oversized PDF documents, merge multiple PDF files, and split custom page ranges directly in browser memory.",
 	Security: "Generate cryptographic passwords, score passphrase strength, and inspect unfamiliar links before opening them.",
-	Developer: "Format JSON, encode Base64 or URL strings, generate UUIDs and color palettes, and inspect your public IP.",
-	Generator: "Build QR codes, WhatsApp chat links, sample test fixtures, captions, hashtags, usernames, and starter policy drafts.",
+	Developer: "Format JSON, encode Base64 or URL strings, generate UUIDs and sample test data, and inspect your public IP.",
+	Generator: "Build QR codes, WhatsApp chat links, usernames, hashtags, and starter privacy, terms, and disclaimer drafts.",
 };
 
 export default async function ToolsPage({

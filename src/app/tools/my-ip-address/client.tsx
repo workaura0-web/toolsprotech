@@ -470,7 +470,7 @@ export default function MyIPAddress() {
 										<Link href='/tools/wordpress-detector'>
 											<div className='text-left'>
 												<div className='font-semibold'>
-													WordPress Detector
+													WordPress Theme &amp; Plugin Detector
 												</div>
 												<div className='text-sm text-gray-500'>
 													Inspect public site tech stack

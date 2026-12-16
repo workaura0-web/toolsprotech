@@ -393,7 +393,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 	"wordpress-detector": {
 		slug: "wordpress-detector",
 		title: "WordPress Theme & Plugin Detector",
-		metaTitle: "WordPress Detector (Find Theme, Plugins & Version) – ToolsProTech",
+		metaTitle: "WordPress Theme & Plugin Detector (Find Theme, Plugins & Version) – ToolsProTech",
 		metaDescription: "Check whether a public webpage runs WordPress and inspect visible theme directories, plugin asset paths, and server headers.",
 		keywords: ["wordpress detector", "wp theme detector", "wordpress plugin detector", "what theme is that", "check wordpress site"],
 		category: "SEO",
@@ -408,7 +408,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			explanation: "Whenever a site loads stylesheets or scripts from standard /wp-content/ folders, the detector extracts the theme and plugin directory names; heavily customized or cached bundles may hide plugins.",
 		},
 		screenPreview: {
-			caption: "Static interface preview — WordPress Detector (sample input and output)",
+			caption: "Static interface preview — WordPress Theme & Plugin Detector (sample input and output)",
 			headerTitle: "WordPress Theme & Plugin Detector",
 			fields: [
 				{ label: "Website URL", value: "https://wordpress.org/news/" },

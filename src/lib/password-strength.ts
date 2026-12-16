@@ -75,11 +75,15 @@ export function isCommonPasswordVariant(pwd: string): boolean {
   )
 }
 
+export function isWordWithShortDigits(pwd: string): boolean {
+  return /^[a-z]{2,12}\d{1,2}[!@#$%^&*]?$/i.test(pwd)
+}
+
 export function getStrengthLabel(score: number): PasswordStrengthLabel {
-  if (score < 30) return "Very Weak"
-  if (score < 50) return "Weak"
-  if (score < 70) return "Fair"
-  if (score < 85) return "Good"
+  if (score < 20) return "Very Weak"
+  if (score < 40) return "Weak"
+  if (score < 60) return "Fair"
+  if (score < 80) return "Good"
   if (score < 95) return "Strong"
   return "Very Strong"
 }
@@ -149,6 +153,7 @@ export function analyzePassword(password: string): PasswordAnalysis | null {
   const pwd = password
   const isCommon = isCommonPasswordVariant(pwd)
   const hasWeakPattern = hasWeakSequenceOrRepeat(pwd)
+  const wordWithDigits = isWordWithShortDigits(pwd)
 
   const checks = {
     length: pwd.length >= 8,
@@ -159,6 +164,13 @@ export function analyzePassword(password: string): PasswordAnalysis | null {
     noCommon: !isCommon,
     noPersonal: !hasWeakPattern,
   }
+
+  const charClassCount = [
+    checks.lowercase,
+    checks.uppercase,
+    checks.numbers,
+    checks.symbols,
+  ].filter(Boolean).length
 
   let score = 0
   if (checks.length) score += 20
@@ -174,8 +186,28 @@ export function analyzePassword(password: string): PasswordAnalysis | null {
 
   if (!checks.noCommon) {
     score = Math.min(15, score)
+  } else if (wordWithDigits) {
+    score = Math.min(20, score)
   } else if (hasWeakPattern) {
-    score = Math.min(45, Math.max(0, score - 25))
+    score = Math.min(35, Math.max(0, score - 30))
+  }
+
+  // Short passwords (< 8 chars) cannot exceed 20/100; very short (< 6 chars) single-type are Very Weak
+  if (pwd.length < 8) {
+    score = Math.min(20, score)
+    if (pwd.length < 6 && charClassCount <= 1) {
+      score = Math.min(15, score)
+    }
+  }
+
+  // "Fair" requires at least 8 characters with a mix of character types
+  if (pwd.length >= 8 && charClassCount < 2) {
+    score = Math.min(35, score)
+  }
+
+  // "Strong" requires at least 12 characters with upper, lower, number, and symbol
+  if (pwd.length < 12 || charClassCount < 4) {
+    score = Math.min(79, score)
   }
 
   score = Math.max(0, Math.min(100, score))

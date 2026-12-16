@@ -179,8 +179,8 @@ export default function AboutPage() {
 							<p>
 								Utilities that must reach public network
 								services—specifically Domain Age Checker, Domain
-								IP Lookup, WordPress Detector, My IP Address,
-								Currency Converter, and Article Rewriter—send
+								IP Lookup, WordPress Theme &amp; Plugin Detector, My IP Address,
+								Currency Converter, and Article Rewriter &amp; Paraphraser—send
 								only your submitted query to a dedicated{" "}
 								{SITE_NAME} API route so the server can query
 								authoritative DNS, RDAP/WHOIS, IP/ASN, exchange

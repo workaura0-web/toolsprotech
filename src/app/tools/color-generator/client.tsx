@@ -20,143 +20,129 @@ import {
 } from "@/components/ui/select";
 import { Palette, Copy, RefreshCw, Download } from "lucide-react";
 import { toast } from "sonner";
+import {
+	formatHslString,
+	formatRgbString,
+	hexToHslValues,
+	normalizeHexColor,
+} from "@/lib/color-utils";
+
+const hslToHex = (h: number, s: number, l: number) => {
+	h /= 360;
+	s /= 100;
+	l /= 100;
+
+	const hue2rgb = (p: number, q: number, t: number) => {
+		if (t < 0) t += 1;
+		if (t > 1) t -= 1;
+		if (t < 1 / 6) return p + (q - p) * 6 * t;
+		if (t < 1 / 2) return q;
+		if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+		return p;
+	};
+
+	let r, g, b;
+	if (s === 0) {
+		r = g = b = l;
+	} else {
+		const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+		const p = 2 * l - q;
+		r = hue2rgb(p, q, h + 1 / 3);
+		g = hue2rgb(p, q, h);
+		b = hue2rgb(p, q, h - 1 / 3);
+	}
+
+	const toHex = (c: number) => {
+		const hex = Math.round(c * 255).toString(16);
+		return hex.length === 1 ? "0" + hex : hex;
+	};
+
+	return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+};
+
+const createHarmonyPalette = (
+	base: string,
+	harmony: string,
+	count: number
+): string[] => {
+	const safeBase = normalizeHexColor(base);
+	const [h, s, l] = hexToHslValues(safeBase);
+	const colors: string[] = [];
+
+	switch (harmony) {
+		case "monochromatic":
+			for (let i = 0; i < count; i++) {
+				const newL = Math.max(
+					10,
+					Math.min(90, l + (i - Math.floor(count / 2)) * 15)
+				);
+				colors.push(hslToHex(h, s, newL));
+			}
+			break;
+
+		case "analogous":
+			for (let i = 0; i < count; i++) {
+				const newH = (h + (i - Math.floor(count / 2)) * 30) % 360;
+				colors.push(hslToHex(newH < 0 ? newH + 360 : newH, s, l));
+			}
+			break;
+
+		case "complementary":
+			colors.push(safeBase);
+			colors.push(hslToHex((h + 180) % 360, s, l));
+			for (let i = 2; i < count; i++) {
+				const newH = (h + (i - 1) * 60) % 360;
+				colors.push(hslToHex(newH, s * 0.8, l));
+			}
+			break;
+
+		case "triadic":
+			colors.push(safeBase);
+			colors.push(hslToHex((h + 120) % 360, s, l));
+			colors.push(hslToHex((h + 240) % 360, s, l));
+			for (let i = 3; i < count; i++) {
+				const newH = (h + i * 72) % 360;
+				colors.push(hslToHex(newH, s * 0.7, l));
+			}
+			break;
+
+		case "tetradic":
+			colors.push(safeBase);
+			colors.push(hslToHex((h + 90) % 360, s, l));
+			colors.push(hslToHex((h + 180) % 360, s, l));
+			colors.push(hslToHex((h + 270) % 360, s, l));
+			for (let i = 4; i < count; i++) {
+				const newH = (h + i * 45) % 360;
+				colors.push(hslToHex(newH, s * 0.6, l));
+			}
+			break;
+
+		case "random":
+			colors.push(safeBase);
+			for (let i = 1; i < count; i++) {
+				const newH = Math.random() * 360;
+				const newS = 40 + Math.random() * 40;
+				const newL = 30 + Math.random() * 40;
+				colors.push(hslToHex(newH, newS, newL));
+			}
+			break;
+	}
+
+	return colors.slice(0, count);
+};
 
 export default function ColorPaletteGenerator() {
 	const [baseColor, setBaseColor] = useState("#3B82F6");
 	const [paletteType, setPaletteType] = useState("complementary");
 	const [colorCount, setColorCount] = useState("5");
-	const [palette, setPalette] = useState<string[]>([]);
-
-	const hexToHsl = (hex: string) => {
-		const r = Number.parseInt(hex.slice(1, 3), 16) / 255;
-		const g = Number.parseInt(hex.slice(3, 5), 16) / 255;
-		const b = Number.parseInt(hex.slice(5, 7), 16) / 255;
-
-		const max = Math.max(r, g, b);
-		const min = Math.min(r, g, b);
-		let h = 0,
-			s = 0;
-		const l = (max + min) / 2;
-
-		if (max !== min) {
-			const d = max - min;
-			s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-
-			switch (max) {
-				case r:
-					h = (g - b) / d + (g < b ? 6 : 0);
-					break;
-				case g:
-					h = (b - r) / d + 2;
-					break;
-				case b:
-					h = (r - g) / d + 4;
-					break;
-			}
-			h /= 6;
-		}
-
-		return [h * 360, s * 100, l * 100];
-	};
-
-	const hslToHex = (h: number, s: number, l: number) => {
-		h /= 360;
-		s /= 100;
-		l /= 100;
-
-		const hue2rgb = (p: number, q: number, t: number) => {
-			if (t < 0) t += 1;
-			if (t > 1) t -= 1;
-			if (t < 1 / 6) return p + (q - p) * 6 * t;
-			if (t < 1 / 2) return q;
-			if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-			return p;
-		};
-
-		let r, g, b;
-		if (s === 0) {
-			r = g = b = l;
-		} else {
-			const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-			const p = 2 * l - q;
-			r = hue2rgb(p, q, h + 1 / 3);
-			g = hue2rgb(p, q, h);
-			b = hue2rgb(p, q, h - 1 / 3);
-		}
-
-		const toHex = (c: number) => {
-			const hex = Math.round(c * 255).toString(16);
-			return hex.length === 1 ? "0" + hex : hex;
-		};
-
-		return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-	};
+	const [palette, setPalette] = useState<string[]>(() =>
+		createHarmonyPalette("#3B82F6", "complementary", 5)
+	);
 
 	const generatePalette = () => {
-		const [h, s, l] = hexToHsl(baseColor);
 		const count = Number.parseInt(colorCount);
-		const colors: string[] = [];
-
-		switch (paletteType) {
-			case "monochromatic":
-				for (let i = 0; i < count; i++) {
-					const newL = Math.max(
-						10,
-						Math.min(90, l + (i - Math.floor(count / 2)) * 15)
-					);
-					colors.push(hslToHex(h, s, newL));
-				}
-				break;
-
-			case "analogous":
-				for (let i = 0; i < count; i++) {
-					const newH = (h + (i - Math.floor(count / 2)) * 30) % 360;
-					colors.push(hslToHex(newH < 0 ? newH + 360 : newH, s, l));
-				}
-				break;
-
-			case "complementary":
-				colors.push(baseColor);
-				colors.push(hslToHex((h + 180) % 360, s, l));
-				for (let i = 2; i < count; i++) {
-					const newH = (h + (i - 1) * 60) % 360;
-					colors.push(hslToHex(newH, s * 0.8, l));
-				}
-				break;
-
-			case "triadic":
-				colors.push(baseColor);
-				colors.push(hslToHex((h + 120) % 360, s, l));
-				colors.push(hslToHex((h + 240) % 360, s, l));
-				for (let i = 3; i < count; i++) {
-					const newH = (h + i * 72) % 360;
-					colors.push(hslToHex(newH, s * 0.7, l));
-				}
-				break;
-
-			case "tetradic":
-				colors.push(baseColor);
-				colors.push(hslToHex((h + 90) % 360, s, l));
-				colors.push(hslToHex((h + 180) % 360, s, l));
-				colors.push(hslToHex((h + 270) % 360, s, l));
-				for (let i = 4; i < count; i++) {
-					const newH = (h + i * 45) % 360;
-					colors.push(hslToHex(newH, s * 0.6, l));
-				}
-				break;
-
-			case "random":
-				colors.push(baseColor);
-				for (let i = 1; i < count; i++) {
-					const newH = Math.random() * 360;
-					const newS = 40 + Math.random() * 40;
-					const newL = 30 + Math.random() * 40;
-					colors.push(hslToHex(newH, newS, newL));
-				}
-				break;
-		}
-
-		setPalette(colors.slice(0, count));
+		const colors = createHarmonyPalette(baseColor, paletteType, count);
+		setPalette(colors);
 		toast.success("Palette Generated", {
 			description: `Generated ${count} colors using ${paletteType} harmony`,
 		});
@@ -348,51 +334,55 @@ export default function ColorPaletteGenerator() {
 						<CardContent className='space-y-4'>
 							{palette.length > 0 ? (
 								<>
-									<div className='grid grid-cols-1 gap-3'>
-										{palette.map((color, index) => (
-											<div
-												key={index}
-												onClick={() => copyColor(color)}
-												className='flex items-center gap-4 p-4 rounded-lg cursor-pointer hover:shadow-md transition-shadow border'
-												style={{
-													backgroundColor: color,
-												}}>
+									<div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+										{palette.map((color, index) => {
+											const hex = color.toUpperCase();
+											const rgb = formatRgbString(color);
+											const hsl = formatHslString(color);
+											return (
 												<div
-													className='w-16 h-16 rounded-lg border-2 border-white shadow-sm'
-													style={{
-														backgroundColor: color,
+													key={index}
+													role='button'
+													tabIndex={0}
+													onClick={() => copyColor(hex)}
+													onKeyDown={(e) => {
+														if (e.key === "Enter" || e.key === " ") {
+															e.preventDefault();
+															copyColor(hex);
+														}
 													}}
-												/>
-												<div className='flex-1'>
-													<p
-														className='font-mono font-bold text-lg'
+													className='group overflow-hidden rounded-xl border border-slate-200 bg-white cursor-pointer hover:shadow-md hover:border-blue-300 transition-all'>
+													<div
+														className='h-20 w-full flex items-center justify-between px-4'
 														style={{
-															color: getContrastColor(
-																color
-															),
+															backgroundColor: hex,
+															color: getContrastColor(hex),
 														}}>
-														{color.toUpperCase()}
-													</p>
-													<p
-														className='text-sm opacity-75'
-														style={{
-															color: getContrastColor(
-																color
-															),
-														}}>
-														Click to copy
-													</p>
+														<span className='font-mono font-bold text-base'>
+															{hex}
+														</span>
+														<span className='inline-flex items-center gap-1 text-xs font-medium opacity-90'>
+															<Copy className='w-3.5 h-3.5' />
+															Copy HEX
+														</span>
+													</div>
+													<div className='p-3 space-y-1 text-xs font-mono text-slate-700 bg-white'>
+														<div className='flex items-center justify-between'>
+															<span className='font-sans font-semibold text-slate-500'>HEX</span>
+															<span className='font-semibold text-slate-900'>{hex}</span>
+														</div>
+														<div className='flex items-center justify-between'>
+															<span className='font-sans font-semibold text-slate-500'>RGB</span>
+															<span>{rgb}</span>
+														</div>
+														<div className='flex items-center justify-between'>
+															<span className='font-sans font-semibold text-slate-500'>HSL</span>
+															<span>{hsl}</span>
+														</div>
+													</div>
 												</div>
-												<Copy
-													className='w-5 h-5'
-													style={{
-														color: getContrastColor(
-															color
-														),
-													}}
-												/>
-											</div>
-										))}
+											);
+										})}
 									</div>
 
 									<div className='flex gap-2'>

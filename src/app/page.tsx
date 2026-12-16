@@ -33,7 +33,7 @@ const homeFaqs = [
 	{
 		question: "Do tools run locally in my browser or on a server?",
 		answer:
-			"Most calculators, text counters, JSON/Base64 formatters, Canvas image converters, and pdf-lib PDF utilities run inside your browser. Only network-dependent tools (Domain Age Checker, Domain IP Lookup, WordPress Detector, My IP Address, Currency Converter, and Article Rewriter) send queries to a dedicated server API route.",
+			"Most calculators, text counters, JSON/Base64 formatters, Canvas image converters, and pdf-lib PDF utilities run inside your browser. Only network-dependent tools (Domain Age Checker, Domain IP Lookup, WordPress Theme & Plugin Detector, My IP Address, Currency Converter, and Article Rewriter & Paraphraser) send queries to a dedicated server API route.",
 	},
 	{
 		question: "Should I verify calculator or legal template results independently?",
@@ -98,8 +98,8 @@ export default function HomePage() {
 							</p>
 							<p className='text-slate-600 leading-7'>
 								Six tools require live network lookups or external feeds that cannot execute from a
-								browser alone: Domain Age Checker, Domain IP Lookup, WordPress Detector, My IP
-								Address, Currency Converter, and Article Rewriter. When you submit a query on those
+								browser alone: Domain Age Checker, Domain IP Lookup, WordPress Theme &amp; Plugin Detector, My IP
+								Address, Currency Converter, and Article Rewriter &amp; Paraphraser. When you submit a query on those
 								six pages, the browser calls a {SITE_NAME} API route so the server can query
 								authoritative DNS/RDAP registries, public IP/ASN data, reference exchange rates, or
 								the configured rewriting endpoint. Review our{" "}

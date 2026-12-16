@@ -18,6 +18,8 @@ import { resolveContinentName } from "./ip-geo";
 import { generateCaptionHashtags } from "./caption-hashtags";
 import { getUnifiedTools, UNIFIED_CATEGORIES } from "./tools-catalog";
 import { analyzePassword } from "./password-strength";
+import { buildTermsAndConditions } from "./terms-generator";
+import { formatHslString, formatRgbString } from "./color-utils";
 import {
 	DEFAULT_DISPLAY_CURRENCY,
 	DISPLAY_CURRENCIES,
@@ -446,4 +448,117 @@ test("display currency selector defaults to USD, formats all 5 currencies, and i
 		assert.match(clientSrc, /useDisplayCurrency/, `Missing useDisplayCurrency in ${slug}`);
 	}
 });
+
+test("Prompt 10: password strength enforces short/pattern caps, sequential Terms numbering, color formats, canonical names, and footer/directory alignment", () => {
+	// 1. Password strength scoring
+	const pass1 = analyzePassword("pass1");
+	assert.ok(pass1);
+	assert.equal(pass1.strength, "Weak");
+	assert.ok(pass1.score <= 20, `Expected pass1 score <= 20, got ${pass1.score}`);
+
+	const shortAlpha = analyzePassword("abcde");
+	assert.ok(shortAlpha);
+	assert.equal(shortAlpha.strength, "Very Weak");
+	assert.ok(shortAlpha.score <= 20);
+
+	const singleTypeLong = analyzePassword("mxkpqrstvw");
+	assert.ok(singleTypeLong);
+	assert.equal(singleTypeLong.strength, "Weak");
+	assert.ok(singleTypeLong.score < 40);
+
+	const under12StrongAttempt = analyzePassword("Abcd5690!");
+	assert.ok(under12StrongAttempt);
+	assert.ok(under12StrongAttempt.score < 80, "Under-12 password must not be Strong");
+
+	const passphrase = analyzePassword("Tr0ub4dor&3xample!");
+	assert.ok(passphrase);
+	assert.ok(passphrase.score >= 80, `Expected >= 80, got ${passphrase.score}`);
+	assert.ok(["Strong", "Very Strong"].includes(passphrase.strength));
+
+	// 2. Sequential Terms & Conditions numbering with arbitrary optional toggles
+	const cases = [
+		{
+			hasUserAccounts: false,
+			hasPayments: false,
+			hasSubscriptions: false,
+			hasUserContent: false,
+			hasThirdPartyServices: false,
+			hasAnalytics: false,
+			hasCookies: false,
+			hasAgeRestriction: false,
+		},
+		{
+			hasUserAccounts: true,
+			hasPayments: false,
+			hasSubscriptions: false,
+			hasUserContent: false,
+			hasThirdPartyServices: true,
+			hasAnalytics: false,
+			hasCookies: true,
+			hasAgeRestriction: false,
+		},
+		{
+			hasUserAccounts: true,
+			hasPayments: true,
+			hasSubscriptions: true,
+			hasUserContent: true,
+			hasThirdPartyServices: true,
+			hasAnalytics: true,
+			hasCookies: true,
+			hasAgeRestriction: true,
+		},
+	];
+	for (const toggles of cases) {
+		const doc = buildTermsAndConditions(
+			{
+				companyName: "ToolsProTech",
+				websiteUrl: "https://toolsprotech.com",
+				contactEmail: "codeabm71@gmail.com",
+				businessType: "website",
+				minAge: "13",
+				...toggles,
+			},
+			"December 16, 2026"
+		);
+		const numbers = Array.from(doc.matchAll(/^(\d+)\.\s+[A-Z]/gm)).map((m) => Number(m[1]));
+		assert.ok(numbers.length >= 10);
+		assert.deepEqual(
+			numbers,
+			numbers.map((_, idx) => idx + 1),
+			`Non-sequential section numbering detected: ${numbers.join(",")}`
+		);
+	}
+
+	// 3. Color RGB & HSL formatting
+	assert.equal(formatRgbString("#3B82F6"), "rgb(59, 130, 246)");
+	assert.equal(formatHslString("#3B82F6"), "hsl(217, 91%, 60%)");
+
+	// 4. Footer uses exact 8 categories without legacy merged names
+	const footerSrc = fs.readFileSync(path.join(process.cwd(), "src/components/footer.tsx"), "utf8");
+	assert.doesNotMatch(footerSrc, /PDF & Images|Text & Security|Calculators|SEO Tools/);
+	for (const cat of UNIFIED_CATEGORIES) {
+		assert.ok(footerSrc.includes(cat) || footerSrc.includes("UNIFIED_CATEGORIES"), `Missing category ${cat}`);
+	}
+
+	// 5. Canonical tool names in homepage/about/my-ip-address
+	for (const rel of [
+		"src/app/page.tsx",
+		"src/app/about/page.tsx",
+		"src/app/tools/my-ip-address/client.tsx",
+	]) {
+		const content = fs.readFileSync(path.join(process.cwd(), rel), "utf8");
+		assert.doesNotMatch(
+			content,
+			/WordPress Detector(?!\s+(?:Theme|&amp;\s+Theme))|Article Rewriter(?!\s+(?:&|&amp;)\s+Paraphraser)/
+		);
+	}
+
+	// 6. /tools category summaries do not misplace color palettes in Developer or captions/test data in Generator
+	const toolsPageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/tools/page.tsx"), "utf8");
+	const devLine = toolsPageSrc.match(/Developer:\s*"([^"]+)"/)?.[1] || "";
+	const genLine = toolsPageSrc.match(/Generator:\s*"([^"]+)"/)?.[1] || "";
+	assert.doesNotMatch(devLine, /color palette/i);
+	assert.doesNotMatch(genLine, /caption|sample test/i);
+});
+
 
