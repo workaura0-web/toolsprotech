@@ -1,7 +1,6 @@
 import { SITE_EMAIL, SITE_NAME, SITE_OWNER } from "@/lib/constant";
 import { getUnifiedTools, UNIFIED_CATEGORIES, type UnifiedCategory } from "@/lib/tools-catalog";
 import {
-	Zap,
 	Shield,
 	TrendingUp,
 	Calculator,
@@ -14,6 +13,7 @@ import {
 	Code2,
 	Wrench,
 } from "lucide-react";
+import BrandLogo from "@/components/brand-logo";
 import Link from "next/link";
 import React from "react";
 
@@ -37,10 +37,8 @@ const Footer = () => {
 				{/* Top Branding & Fast Directory Link */}
 				<div className="flex flex-col md:flex-row items-start md:items-center justify-between pb-10 mb-10 border-b border-slate-800 gap-6">
 					<div>
-						<Link href="/" className="flex items-center space-x-2.5 mb-2">
-							<div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
-								<Zap className="w-5 h-5 text-white" />
-							</div>
+						<Link href="/" className="inline-flex items-center gap-3 mb-2">
+							<BrandLogo size="md" />
 							<span className="text-2xl font-black tracking-tight">{SITE_NAME}</span>
 						</Link>
 						<p className="text-sm text-slate-400 max-w-md">

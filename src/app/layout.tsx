@@ -1,7 +1,7 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -17,7 +17,10 @@ import SiteStructuredData from "@/components/site-structured-data";
 import CookieConsent from "@/components/cookie-consent";
 import NavigationLoader from "@/components/navigation-loader";
 
-const inter = Inter({ subsets: ["latin"] });
+const plusJakarta = Plus_Jakarta_Sans({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700", "800"],
+});
 
 export const viewport: Viewport = {
 	width: "device-width",
@@ -63,7 +66,7 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang='en' suppressHydrationWarning>
-			<body className={inter.className} suppressHydrationWarning>
+			<body className={plusJakarta.className} suppressHydrationWarning>
 				<Script
 					async
 					src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7588044687720129'

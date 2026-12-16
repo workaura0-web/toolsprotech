@@ -51,7 +51,7 @@ const rawBlogPosts: RawBlogPost[] = [
     updatedAt: "December 16, 2026",
     image: {
       src: "/images/blog/best-free-seo-tools-for-bloggers.webp",
-      alt: "SEO analytics dashboard illustration showing search ranking metrics, traffic trend charts, and a magnifying glass inspecting a webpage",
+      alt: "Futuristic glass analytics display with an optical magnifying lens hovering over glowing blue and indigo search growth curves",
       width: 1200,
       height: 675,
     },
@@ -116,7 +116,7 @@ const rawBlogPosts: RawBlogPost[] = [
     updatedAt: "December 16, 2026",
     image: {
       src: "/images/blog/how-to-audit-domain-quality-and-dns.webp",
-      alt: "Domain and DNS audit illustration showing a connected globe, server rack with A, MX, NS, and TXT records, and a verified health-check shield",
+      alt: "3D studio render of a sapphire glass globe linked via optical fibers to brushed titanium servers under a crystal security shield",
       width: 1200,
       height: 675,
     },
@@ -192,7 +192,7 @@ const rawBlogPosts: RawBlogPost[] = [
     updatedAt: "December 16, 2026",
     image: {
       src: "/images/blog/how-to-use-a-keyword-density-checker.webp",
-      alt: "Text analysis illustration depicting an article document with highlighted key phrases paired with a keyword density chart",
+      alt: "Futuristic layered glass text sheets illuminated by cobalt, violet, and emerald laser telemetry beams measuring phrase density",
       width: 1200,
       height: 675,
     },
@@ -260,7 +260,7 @@ const rawBlogPosts: RawBlogPost[] = [
     updatedAt: "December 16, 2026",
     image: {
       src: "/images/blog/image-optimization-tips-for-websites.webp",
-      alt: "Image compression illustration showing a large 4.2 MB photo shrinking into a faster 92 KB WebP image",
+      alt: "Studio photograph of an optical glass compression prism focusing multi-spectrum light rays along anodized aluminum rails into a compact sapphire frame",
       width: 1200,
       height: 675,
     },
@@ -328,7 +328,7 @@ const rawBlogPosts: RawBlogPost[] = [
     updatedAt: "December 16, 2026",
     image: {
       src: "/images/blog/top-free-website-tools-for-students.webp",
-      alt: "Student study workspace illustration featuring a laptop with essay writing, study checklist notes, and a GPA calculator",
+      alt: "Modern minimalist dark architectural desk featuring a glowing aluminum laptop, matte notebook with metallic stylus, and scientific calculator",
       width: 1200,
       height: 675,
     },
@@ -395,7 +395,7 @@ const rawBlogPosts: RawBlogPost[] = [
     publishedAt: "December 10, 2026",
     image: {
       src: "/images/blog/http-cache-control-etag-guide.webp",
-      alt: "Web caching architecture illustration showing a browser and server exchanging cached HTTP 304 responses around an ETag validator and freshness clock",
+      alt: "Futuristic dark glass architecture showing HTTP/2 304 browser cache state exchanging ETag and stale-while-revalidate directives with an origin server",
       width: 1200,
       height: 675,
     },
@@ -453,7 +453,7 @@ const rawBlogPosts: RawBlogPost[] = [
     publishedAt: "December 12, 2026",
     image: {
       src: "/images/blog/dns-propagation-anycast-ttl-explained.webp",
-      alt: "Global DNS network illustration showing interconnected Anycast server nodes distributed across world regions with TTL caching",
+      alt: "Orbital 3D glass Earth surrounded by glowing electric-blue and emerald Anycast routing paths linking global edge server nodes",
       width: 1200,
       height: 675,
     },
@@ -509,7 +509,7 @@ const rawBlogPosts: RawBlogPost[] = [
     publishedAt: "December 15, 2026",
     image: {
       src: "/images/blog/accessible-typography-contrast-forms.webp",
-      alt: "Accessible typography and UI design illustration displaying readable Aa letterforms, WCAG color contrast swatches, and clear focused form fields",
+      alt: "Modern dark frosted-glass design system showcase displaying Aa typography specimen, WCAG luminance contrast ratios, and a focused accessible input form",
       width: 1200,
       height: 675,
     },
