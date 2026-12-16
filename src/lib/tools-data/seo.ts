@@ -15,8 +15,8 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		syntaxOrFormula: "User-agent: [bot-name or *]\nDisallow: [path-to-block/]\nAllow: [path-to-allow/]\nCrawl-delay: [seconds]\nSitemap: https://yourdomain.com/sitemap.xml",
 		workedExample: {
 			title: "Sample WordPress-style crawl rule output",
-			inputSummary: "User Agents: '*', Disallow Rules: '/wp-admin/', Allow Rules: '/wp-admin/admin-ajax.php', Sitemap URL: 'https://example.com/sitemap.xml'",
-			outputSummary: "User-agent: *\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-admin/\n\nSitemap: https://example.com/sitemap.xml",
+			inputSummary: "User Agents: '*', Disallow Rules: '/wp-admin/', Allow Rules: '/wp-admin/admin-ajax.php', Sitemap URL: 'https://toolsprotech.com/sitemap.xml'",
+			outputSummary: "User-agent: *\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-admin/\n\nSitemap: https://toolsprotech.com/sitemap.xml",
 			explanation: "Wildcard '*' applies the Allow and Disallow paths to all compliant crawlers while pointing them directly to your XML sitemap.",
 		},
 		screenPreview: {
@@ -27,11 +27,11 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 				{ label: "User Agents", value: "*" },
 				{ label: "Allow Rules", value: "/wp-admin/admin-ajax.php" },
 				{ label: "Disallow Rules", value: "/wp-admin/" },
-				{ label: "Sitemap URL", value: "https://example.com/sitemap.xml" },
+				{ label: "Sitemap URL", value: "https://toolsprotech.com/sitemap.xml" },
 			],
 			actionLabel: "Generate Robots.txt",
 			resultLabel: "Generated robots.txt preview",
-			resultValue: "User-agent: *\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-admin/\nSitemap: https://example.com/sitemap.xml",
+			resultValue: "User-agent: *\nAllow: /wp-admin/admin-ajax.php\nDisallow: /wp-admin/\nSitemap: https://toolsprotech.com/sitemap.xml",
 		},
 		keyFeatures: [
 			"One-click Quick Templates: Allow All, Block All, and Block Admin",
@@ -42,7 +42,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		howToSteps: [
 			{ title: "Pick a Quick Template or Add User Agents", text: "Click Allow All, Block All, or Block Admin, or use Add User Agent to target a specific crawler alongside wildcard '*'." },
 			{ title: "Set Allow Rules and Disallow Rules", text: "Enter folder paths such as /admin/ or /private/ under Disallow Rules and explicit exceptions under Allow Rules." },
-			{ title: "Add Crawl Delay and Sitemap URL", text: "Optionally set Crawl Delay (seconds) and enter your full Sitemap URL such as https://example.com/sitemap.xml." },
+			{ title: "Add Crawl Delay and Sitemap URL", text: "Optionally set Crawl Delay (seconds) and enter your full Sitemap URL such as https://toolsprotech.com/sitemap.xml." },
 			{ title: "Click Generate Robots.txt and Copy", text: "Press Generate Robots.txt to build the file, then click Copy and upload the text file to your domain root (/robots.txt)." },
 		],
 		faqs: [
@@ -73,7 +73,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		syntaxOrFormula: "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://yourdomain.com/page</loc>\n    <lastmod>2026-12-02</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n</urlset>",
 		workedExample: {
 			title: "Two-URL XML sitemap output",
-			inputSummary: "URL 1: 'https://example.com/' (Priority: 1.0, Change Frequency: daily, Last Modified: 2026-12-02); URL 2: 'https://example.com/guides/seo' (Priority: 0.8, Change Frequency: weekly, Last Modified: 2026-12-02)",
+			inputSummary: "URL 1: 'https://toolsprotech.com/' (Priority: 1.0, Change Frequency: daily, Last Modified: 2026-12-02); URL 2: 'https://toolsprotech.com/blog/best-free-seo-tools-for-bloggers' (Priority: 0.8, Change Frequency: weekly, Last Modified: 2026-12-02)",
 			outputSummary: "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> containing 2 <url> blocks with matching <loc>, <lastmod>, <changefreq>, and <priority> nodes",
 			explanation: "Each URL row becomes one <url> element inside the root <urlset>, preserving ISO YYYY-MM-DD dates and numeric priority weights.",
 		},
@@ -81,14 +81,14 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			caption: "Static interface preview — XML Sitemap Generator (sample input and output)",
 			headerTitle: "XML Sitemap Generator",
 			fields: [
-				{ label: "URL 1", value: "https://example.com/guides/seo" },
+				{ label: "URL 1", value: "https://toolsprotech.com/blog/best-free-seo-tools-for-bloggers" },
 				{ label: "Priority", value: "0.8" },
 				{ label: "Change Frequency", value: "weekly" },
 				{ label: "Last Modified", value: "2026-12-02" },
 			],
 			actionLabel: "Generate Sitemap",
 			resultLabel: "XML output snippet",
-			resultValue: "<url><loc>https://example.com/guides/seo</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
+			resultValue: "<url><loc>https://toolsprotech.com/blog/best-free-seo-tools-for-bloggers</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>",
 		},
 		keyFeatures: [
 			"Add or remove multiple URL rows dynamically using Add URL",
@@ -242,20 +242,20 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 		formulaTitle: "Domain Age Calculation",
 		syntaxOrFormula: "Domain Age = Current Date – Original Registration Date (from RDAP / WHOIS registry)\nDays Until Expiration = Registry Expiration Date – Current Date",
 		workedExample: {
-			title: "Illustrative RDAP lookup for example.com",
-			inputSummary: "Domain Name: 'example.com'",
-			outputSummary: "Registration Date: August 14, 1995 | Calculated Age (as of Dec 2, 2026): 31 years, 3 months | Registrar: IANA Reserved / Registry RDAP entry",
+			title: "Illustrative RDAP lookup for iana.org",
+			inputSummary: "Domain Name: 'iana.org'",
+			outputSummary: "Registration Date: June 5, 1995 | Calculated Age (as of Dec 2, 2026): 31 years, 5 months | Registrar: IANA / Public Registry RDAP entry",
 			explanation: "When the registry exposes a creation event in RDAP/WHOIS, the server route calculates elapsed years and months directly from that timestamp; privacy-redacted ccTLDs may omit creation dates.",
 		},
 		screenPreview: {
 			caption: "Static interface preview — Domain Age Checker (sample input and output)",
 			headerTitle: "Domain Age Checker",
 			fields: [
-				{ label: "Domain Name", value: "example.com" },
+				{ label: "Domain Name", value: "iana.org" },
 			],
 			actionLabel: "Check Domain Age",
 			resultLabel: "Sample registry output",
-			resultValue: "Registered: 1995-08-14 • Age: 31 years, 3 months • Status: Active",
+			resultValue: "Registered: 1995-06-05 • Age: 31 years, 5 months • Status: Active",
 		},
 		keyFeatures: [
 			"Queries public RDAP and WHOIS registry endpoints via server route",
@@ -264,7 +264,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			"Reports unavailable/redacted fields honestly when registries hide WHOIS dates",
 		],
 		howToSteps: [
-			{ title: "Enter the Domain Name", text: "Type a bare hostname such as example.com into the Domain Name box without https:// or page paths." },
+			{ title: "Enter the Domain Name", text: "Type a bare hostname such as iana.org into the Domain Name box without https:// or page paths." },
 			{ title: "Run the Registry Lookup", text: "Submit the form to send the domain query to /api/domain-age." },
 			{ title: "Inspect Registration Date and Status", text: "Review Registration Date, Domain Age, Registrar, Expiration Date, and registry status codes." },
 		],
@@ -317,7 +317,7 @@ export const seoToolsData: Record<string, ToolSEOData> = {
 			"Blocks localhost and private RFC 1918 addresses to prevent SSRF abuse",
 		],
 		howToSteps: [
-			{ title: "Enter the Target Domain Name", text: "Type a public hostname such as iana.org or example.com into the Domain Name field." },
+			{ title: "Enter the Target Domain Name", text: "Type a public hostname such as iana.org or toolsprotech.com into the Domain Name field." },
 			{ title: "Submit the DNS Lookup", text: "Click Lookup to query authoritative DNS records via /api/ip-lookup." },
 			{ title: "Review Resolved IP Address, ASN, and DNS Records", text: "Inspect the returned Resolved IP Address, Origin or CDN edge IP label, ASN, and DNS Records, and copy the IP if needed." },
 		],

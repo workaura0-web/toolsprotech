@@ -293,7 +293,7 @@ export default function ToolGuide() {
 					<div className='flex flex-wrap items-center gap-4 text-xs text-slate-600'>
 						<span className='inline-flex items-center gap-1.5'>
 							<UserCheck className='h-3.5 w-3.5 text-slate-500' />
-							<span>Maintained by {tool.author}</span>
+							<span>Maintained by: {tool.author}</span>
 						</span>
 						<span className='inline-flex items-center gap-1.5'>
 							<Calendar className='h-3.5 w-3.5 text-slate-500' />

@@ -19,6 +19,13 @@ import { generateCaptionHashtags } from "./caption-hashtags";
 import { getUnifiedTools, UNIFIED_CATEGORIES } from "./tools-catalog";
 import { analyzePassword } from "./password-strength";
 import {
+	DEFAULT_DISPLAY_CURRENCY,
+	DISPLAY_CURRENCIES,
+	formatCurrencyAmount,
+	formatConvertedCurrencyValue,
+	normalizeDisplayCurrency,
+} from "./currency";
+import {
 	SITE_AUTHOR,
 	SITE_EMAIL,
 	SITE_LAUNCH_DATE,
@@ -123,7 +130,7 @@ test("all 8 blog posts exceed 850 words, retire adsense-approval stub, include n
 	const publishedDates = new Set<string>();
 	for (const post of blogPosts) {
 		const words = countBlogWords(post);
-		assert.ok(words >= 850, `Blog post ${post.slug} has only ${words} words`);
+		assert.ok(words >= 900, `Blog post ${post.slug} has only ${words} words (expected >= 900)`);
 		assert.match(post.publishedAt, /2026$/);
 		assert.notEqual(post.publishedAt, "December 2, 2026");
 		assert.equal(
@@ -190,17 +197,34 @@ test("Prompt 9 site-wide trust, AdSense policy, SSR, and hygiene rules pass", ()
 	const navLoaderSrc = fs.readFileSync(path.join(process.cwd(), "src/components/navigation-loader.tsx"), "utf8");
 	assert.doesNotMatch(navLoaderSrc, /Loading ToolsProTech/);
 
-	// Check no 555 phone numbers or duplicate "Developed by ABM codespace" outside footer
+	// Check no 555 phone numbers, synthetic company filler, or duplicate "Developed by ABM codespace" outside footer
 	const srcFiles = collectSourceFiles(path.join(process.cwd(), "src")).filter(
 		(file) => !file.endsWith(".test.ts")
 	);
 	for (const file of srcFiles) {
 		const content = fs.readFileSync(file, "utf8");
 		assert.doesNotMatch(content, /-555-|555-/, `Found 555 number in ${file}`);
+		assert.doesNotMatch(
+			content,
+			/Cedar Notes|Northbridge Journal|Harborleaf Bakery|cedarnotes\.example|northbridge\.example|harborleaf\.example/i,
+			`Found placeholder filler in ${file}`
+		);
 		if (!file.endsWith(path.join("components", "footer.tsx"))) {
 			assert.doesNotMatch(content, /Developed by (ABM codespace|\{SITE_OWNER\})/, `Found Developed by credit outside footer in ${file}`);
 		}
 	}
+
+	const toolsPageSrc = fs.readFileSync(path.join(process.cwd(), "src/app/tools/page.tsx"), "utf8");
+	assert.doesNotMatch(toolsPageSrc, /Complete Tools Index/);
+
+	const toolGuideSrc = fs.readFileSync(path.join(process.cwd(), "src/components/tool-guide.tsx"), "utf8");
+	assert.match(toolGuideSrc, /Maintained by: \{tool\.author\}/);
+
+	const blogSlugSrc = fs.readFileSync(path.join(process.cwd(), "src/app/blog/[slug]/page.tsx"), "utf8");
+	assert.match(blogSlugSrc, /SITE_EMAIL/);
+
+	const gpaSrc = fs.readFileSync(path.join(process.cwd(), "src/app/tools/gpa-converter/client.tsx"), "utf8");
+	assert.match(gpaSrc, /course\.grade \? course\.points\.toFixed\(1\) : "—"/);
 });
 
 test("tool guides avoid hardcoded city/country location names outside my-ip-address", () => {
@@ -360,8 +384,8 @@ test("generateCreativeUsernames adds creative prefix/suffix variations around ba
 test("buildDisclaimerText excludes External Links section when hasExternalLinks is false", () => {
 	const text = buildDisclaimerText(
 		{
-			companyName: "Cedar Notes",
-			websiteUrl: "cedarnotes.example",
+			companyName: "ToolsProTech",
+			websiteUrl: "https://toolsprotech.com",
 			contactEmail: "",
 			disclaimerType: "general",
 			hasAffiliate: false,
@@ -381,3 +405,45 @@ test("buildDisclaimerText excludes External Links section when hasExternalLinks 
 	assert.doesNotMatch(text, /EXTERNAL LINKS/);
 	assert.doesNotMatch(text, /link to other websites/i);
 });
+
+test("display currency selector defaults to USD, formats all 5 currencies, and integrates across all money tools", () => {
+	assert.equal(DEFAULT_DISPLAY_CURRENCY, "USD");
+	assert.deepEqual(
+		DISPLAY_CURRENCIES.map((c) => c.code),
+		["USD", "PKR", "INR", "EUR", "GBP"]
+	);
+
+	assert.equal(normalizeDisplayCurrency("pkr"), "PKR");
+	assert.equal(normalizeDisplayCurrency("unknown"), "USD");
+
+	assert.equal(formatCurrencyAmount(500000, "USD"), "$500,000");
+	assert.equal(formatCurrencyAmount(500000, "PKR"), "Rs 5,00,000");
+	assert.equal(formatCurrencyAmount(500000, "INR"), "₹5,00,000");
+	assert.equal(formatCurrencyAmount(500000, "EUR"), "€500,000");
+	assert.equal(formatCurrencyAmount(500000, "GBP"), "£500,000");
+	assert.equal(
+		formatCurrencyAmount(100, "USD", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+		"$100.00"
+	);
+	assert.equal(
+		formatCurrencyAmount(100, "PKR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+		"Rs 100.00"
+	);
+	assert.equal(formatConvertedCurrencyValue(3000, "PKR", "Rs"), "Rs 3,000.00");
+
+	const calculatorsSrc = fs.readFileSync(
+		path.join(process.cwd(), "src/lib/tools-data/calculators.ts"),
+		"utf8"
+	);
+	assert.doesNotMatch(calculatorsSrc, /formatted in ₹ INR|en-IN INR formatting/);
+
+	for (const slug of ["emi-calculator", "adsense-calculator", "currency-converter"]) {
+		const clientSrc = fs.readFileSync(
+			path.join(process.cwd(), "src/app/tools", slug, "client.tsx"),
+			"utf8"
+		);
+		assert.match(clientSrc, /CurrencySelector/, `Missing CurrencySelector in ${slug}`);
+		assert.match(clientSrc, /useDisplayCurrency/, `Missing useDisplayCurrency in ${slug}`);
+	}
+});
+

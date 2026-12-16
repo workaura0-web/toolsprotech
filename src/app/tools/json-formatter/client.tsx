@@ -101,17 +101,16 @@ export default function JSONFormatter() {
 
 	const loadSampleJSON = () => {
 		const sample = {
-			name: "John Doe",
-			age: 30,
-			email: "john.doe@example.com",
-			profile: {
-				role: "Developer",
-				plan: "Pro",
-				workspaceId: "ws_1042",
+			project: "ToolsProTech",
+			version: "2026.12",
+			website: "https://toolsprotech.com",
+			maintainer: {
+				operator: "ABM codespace",
+				contactEmail: "codeabm71@gmail.com",
 			},
-			hobbies: ["reading", "swimming", "coding"],
-			isActive: true,
-			balance: 1250.5,
+			categories: ["SEO", "Calculator", "Text", "Developer"],
+			clientSideDefault: true,
+			toolCount: 50,
 		};
 		setInputJSON(JSON.stringify(sample));
 	};

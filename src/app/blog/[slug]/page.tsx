@@ -2,7 +2,7 @@ import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { blogPosts, getBlogPostBySlug } from "@/lib/blog-posts";
-import { SITE_NAME, SITE_URL } from "@/lib/constant";
+import { SITE_EMAIL, SITE_NAME, SITE_URL } from "@/lib/constant";
 import { ArrowRight, Wrench } from "lucide-react";
 
 export const revalidate = 60;
@@ -109,18 +109,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           <aside className='mt-10 rounded-2xl border border-slate-200 bg-slate-50/80 p-5'>
             <p className='text-xs font-semibold uppercase tracking-wider text-slate-500'>
-              Editorial &amp; Publishing Info
+              About the Author
             </p>
             <p className='mt-1.5 text-base font-bold text-slate-900'>{post.author}</p>
             <p className='mt-1 text-sm leading-6 text-slate-600'>
-              {post.author} operates {SITE_NAME} and maintains its browser-based utilities and technical guides. Every walkthrough is reviewed against current web standards and live site tools.
+              {post.author} operates {SITE_NAME} and maintains its browser-based utilities and technical documentation. Every guide is written from live tool behavior and standard web specifications.
+            </p>
+            <p className='mt-2 text-xs text-slate-600'>
+              Contact:{" "}
+              <a
+                href={`mailto:${SITE_EMAIL}`}
+                className='font-medium text-blue-700 underline hover:text-blue-800'>
+                {SITE_EMAIL}
+              </a>
             </p>
             <div className='mt-3 flex flex-wrap gap-4 text-xs font-semibold text-blue-700'>
               <Link href='/about' className='hover:underline'>
                 About {SITE_NAME} →
               </Link>
               <Link href='/contact' className='hover:underline'>
-                Contact Editorial Desk →
+                Contact Page →
               </Link>
             </div>
           </aside>

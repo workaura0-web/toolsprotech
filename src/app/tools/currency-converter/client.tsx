@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
 	Card,
 	CardContent,
@@ -26,6 +26,13 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import LogoLoader from "@/components/logo-loader";
+import CurrencySelector from "@/components/currency-selector";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
+import {
+	formatConvertedCurrencyValue,
+	isDisplayCurrencyCode,
+	type DisplayCurrencyCode,
+} from "@/lib/currency";
 
 interface ExchangeRate {
 	from: string;
@@ -40,6 +47,12 @@ interface ExchangeRate {
 }
 
 export default function CurrencyConverter() {
+	const {
+		currency: preferredCurrency,
+		setCurrency: setPreferredCurrency,
+		hydrated,
+	} = useDisplayCurrency();
+	const hasSyncedInitialRef = useRef(false);
 	const [amount, setAmount] = useState("1");
 	const [fromCurrency, setFromCurrency] = useState("USD");
 	const [toCurrency, setToCurrency] = useState("EUR");
@@ -161,9 +174,33 @@ export default function CurrencyConverter() {
 		[amount, fromCurrency, toCurrency]
 	);
 
+	const handleQuickCurrencyChange = (nextCode: DisplayCurrencyCode) => {
+		setPreferredCurrency(nextCode);
+		setFromCurrency(nextCode);
+		if (nextCode === toCurrency) {
+			setToCurrency(nextCode === "USD" ? "EUR" : "USD");
+		}
+	};
+
+	useEffect(() => {
+		if (!hydrated || hasSyncedInitialRef.current) return;
+		hasSyncedInitialRef.current = true;
+		if (preferredCurrency !== fromCurrency) {
+			setFromCurrency(preferredCurrency);
+			if (preferredCurrency === toCurrency) {
+				setToCurrency(preferredCurrency === "USD" ? "EUR" : "USD");
+			}
+		}
+	}, [hydrated, preferredCurrency, fromCurrency, toCurrency]);
+
 	const swapCurrencies = () => {
-		setFromCurrency(toCurrency);
-		setToCurrency(fromCurrency);
+		const nextFrom = toCurrency;
+		const nextTo = fromCurrency;
+		setFromCurrency(nextFrom);
+		setToCurrency(nextTo);
+		if (isDisplayCurrencyCode(nextFrom)) {
+			setPreferredCurrency(nextFrom);
+		}
 	};
 
 	useEffect(() => {
@@ -184,9 +221,9 @@ export default function CurrencyConverter() {
 	const popularPairs = [
 		{ from: "USD", to: "EUR" },
 		{ from: "USD", to: "PKR" },
+		{ from: "USD", to: "INR" },
 		{ from: "USD", to: "GBP" },
 		{ from: "EUR", to: "GBP" },
-		{ from: "USD", to: "JPY" },
 		{ from: "GBP", to: "USD" },
 	];
 
@@ -235,6 +272,16 @@ export default function CurrencyConverter() {
 							</CardDescription>
 						</CardHeader>
 						<CardContent className='space-y-6'>
+							<CurrencySelector
+								value={
+									isDisplayCurrencyCode(fromCurrency)
+										? fromCurrency
+										: preferredCurrency
+								}
+								onChange={handleQuickCurrencyChange}
+								label='Quick Base Currency'
+							/>
+
 							<div className='space-y-2'>
 								<Label htmlFor='currency-amount'>Amount</Label>
 								<Input
@@ -253,7 +300,12 @@ export default function CurrencyConverter() {
 									<Label htmlFor='currency-from'>From</Label>
 									<Select
 										value={fromCurrency}
-										onValueChange={setFromCurrency}>
+										onValueChange={(val) => {
+											setFromCurrency(val);
+											if (isDisplayCurrencyCode(val)) {
+												setPreferredCurrency(val);
+											}
+										}}>
 										<SelectTrigger id='currency-from' className='w-full min-w-0'>
 											<SelectValue />
 										</SelectTrigger>
@@ -346,12 +398,14 @@ export default function CurrencyConverter() {
 											Converted Amount
 										</p>
 										<p className='text-3xl font-bold text-green-600 mb-2'>
-											{
+											{formatConvertedCurrencyValue(
+												Number.parseFloat(result),
+												toCurrency,
 												currencies[
 													toCurrency as keyof typeof currencies
-												].symbol
-											}{" "}
-											{result}
+												].symbol,
+												2
+											)}
 										</p>
 										<p className='text-sm text-gray-600'>
 											{
@@ -360,12 +414,15 @@ export default function CurrencyConverter() {
 												].symbol
 											}
 											{amount} {fromCurrency} ={" "}
-											{
+											{formatConvertedCurrencyValue(
+												Number.parseFloat(result),
+												toCurrency,
 												currencies[
 													toCurrency as keyof typeof currencies
-												].symbol
-											}
-											{result} {toCurrency}
+												].symbol,
+												2
+											)}{" "}
+											{toCurrency}
 										</p>
 										{exchangeRate && (
 											<p className='text-xs text-gray-500 mt-2'>
@@ -412,6 +469,9 @@ export default function CurrencyConverter() {
 										setFromCurrency(pair.from);
 										setToCurrency(pair.to);
 										setAmount((prev) => (prev.trim() ? prev : "1"));
+										if (isDisplayCurrencyCode(pair.from)) {
+											setPreferredCurrency(pair.from);
+										}
 									}}
 									className='w-full text-left flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 rounded-lg cursor-pointer transition-colors'>
 									<div className='flex items-center gap-3'>

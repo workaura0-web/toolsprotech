@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import type { ToolSEOData } from "@/lib/tools-data";
 import {
@@ -18,6 +18,7 @@ import {
 
 interface Props {
 	tools: ToolSEOData[];
+	initialCategory?: string;
 }
 
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -32,9 +33,15 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
 	Generator: Sparkles,
 };
 
-export default function ToolsDirectoryClient({ tools }: Props) {
+export default function ToolsDirectoryClient({ tools, initialCategory }: Props) {
 	const [searchQuery, setSearchQuery] = useState("");
-	const [selectedCategory, setSelectedCategory] = useState("All");
+	const [selectedCategory, setSelectedCategory] = useState(initialCategory || "All");
+
+	useEffect(() => {
+		if (initialCategory) {
+			setSelectedCategory(initialCategory);
+		}
+	}, [initialCategory]);
 
 	const categories = useMemo(() => {
 		const cats = Array.from(new Set(tools.map((t) => t.category)));

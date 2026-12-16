@@ -20,6 +20,9 @@ import {
 } from "@/components/ui/select";
 import { DollarSign, Calculator, TrendingUp, BarChart3 } from "lucide-react";
 import { toast } from "sonner";
+import CurrencySelector from "@/components/currency-selector";
+import { useDisplayCurrency } from "@/hooks/use-display-currency";
+import { formatCurrencyAmount, getDisplayCurrencyMeta } from "@/lib/currency";
 
 interface RevenueCalculation {
 	dailyRevenue: number;
@@ -34,6 +37,8 @@ interface RevenueCalculation {
 }
 
 export default function AdSenseCalculator() {
+	const { currency, setCurrency } = useDisplayCurrency();
+	const currencyMeta = getDisplayCurrencyMeta(currency);
 	const [pageViews, setPageViews] = useState("");
 	const [ctr, setCtr] = useState("");
 	const [cpc, setCpc] = useState("");
@@ -81,7 +86,7 @@ export default function AdSenseCalculator() {
 			costPerClick <= 0
 		) {
 			const msg =
-				"Please enter valid positive numbers for Daily Page Views, CTR (0–100%), and CPC ($).";
+				`Please enter valid positive numbers for Daily Page Views, CTR (0–100%), and CPC (${currencyMeta.symbol}).`;
 			setFormError(msg);
 			setCalculation(null);
 			toast.error("Invalid Input", {
@@ -121,7 +126,11 @@ export default function AdSenseCalculator() {
 
 		setCalculation(result);
 		toast("Revenue calculated!", {
-			description: `Estimated daily revenue: $${dailyRevenue.toFixed(2)}`,
+			description: `Estimated daily revenue: ${formatCurrencyAmount(
+				dailyRevenue,
+				currency,
+				{ minimumFractionDigits: 2, maximumFractionDigits: 2 }
+			)}`,
 		});
 	};
 
@@ -161,6 +170,12 @@ export default function AdSenseCalculator() {
 							</CardDescription>
 						</CardHeader>
 						<CardContent className='space-y-4'>
+							<CurrencySelector
+								value={currency}
+								onChange={setCurrency}
+								label='Currency'
+							/>
+
 							<div>
 								<Label htmlFor='pageviews'>
 									Daily Page Views *
@@ -199,7 +214,7 @@ export default function AdSenseCalculator() {
 
 							<div>
 								<Label htmlFor='cpc'>
-									CPC (Cost Per Click) $ *
+									CPC (Cost Per Click) ({currencyMeta.symbol}) *
 								</Label>
 								<Input
 									id='cpc'
@@ -299,9 +314,13 @@ export default function AdSenseCalculator() {
 									<div className='grid grid-cols-2 gap-4'>
 										<div className='text-center p-4 bg-green-50 rounded-lg'>
 											<div className='text-2xl font-bold text-green-600'>
-												$
-												{calculation.dailyRevenue.toFixed(
-													2
+												{formatCurrencyAmount(
+													calculation.dailyRevenue,
+													currency,
+													{
+														minimumFractionDigits: 2,
+														maximumFractionDigits: 2,
+													}
 												)}
 											</div>
 											<div className='text-sm text-gray-600'>
@@ -310,9 +329,13 @@ export default function AdSenseCalculator() {
 										</div>
 										<div className='text-center p-4 bg-blue-50 rounded-lg'>
 											<div className='text-2xl font-bold text-blue-600'>
-												$
-												{calculation.weeklyRevenue.toFixed(
-													2
+												{formatCurrencyAmount(
+													calculation.weeklyRevenue,
+													currency,
+													{
+														minimumFractionDigits: 2,
+														maximumFractionDigits: 2,
+													}
 												)}
 											</div>
 											<div className='text-sm text-gray-600'>
@@ -321,9 +344,13 @@ export default function AdSenseCalculator() {
 										</div>
 										<div className='text-center p-4 bg-purple-50 rounded-lg'>
 											<div className='text-2xl font-bold text-purple-600'>
-												$
-												{calculation.monthlyRevenue.toFixed(
-													2
+												{formatCurrencyAmount(
+													calculation.monthlyRevenue,
+													currency,
+													{
+														minimumFractionDigits: 2,
+														maximumFractionDigits: 2,
+													}
 												)}
 											</div>
 											<div className='text-sm text-gray-600'>
@@ -332,9 +359,13 @@ export default function AdSenseCalculator() {
 										</div>
 										<div className='text-center p-4 bg-orange-50 rounded-lg'>
 											<div className='text-2xl font-bold text-orange-600'>
-												$
-												{calculation.yearlyRevenue.toFixed(
-													2
+												{formatCurrencyAmount(
+													calculation.yearlyRevenue,
+													currency,
+													{
+														minimumFractionDigits: 2,
+														maximumFractionDigits: 2,
+													}
 												)}
 											</div>
 											<div className='text-sm text-gray-600'>
@@ -374,7 +405,14 @@ export default function AdSenseCalculator() {
 												CPC
 											</Label>
 											<span className='font-semibold'>
-												${calculation.cpc.toFixed(2)}
+												{formatCurrencyAmount(
+													calculation.cpc,
+													currency,
+													{
+														minimumFractionDigits: 2,
+														maximumFractionDigits: 2,
+													}
+												)}
 											</span>
 										</div>
 										<div className='flex justify-between items-center'>
@@ -382,7 +420,14 @@ export default function AdSenseCalculator() {
 												RPM
 											</Label>
 											<span className='font-semibold'>
-												${calculation.rpm.toFixed(2)}
+												{formatCurrencyAmount(
+													calculation.rpm,
+													currency,
+													{
+														minimumFractionDigits: 2,
+														maximumFractionDigits: 2,
+													}
+												)}
 											</span>
 										</div>
 									</div>

@@ -258,7 +258,7 @@ export default function GPAConverter() {
                       />
                     </div>
                     <div className="col-span-3 text-center">
-                      <span className="text-sm font-medium text-gray-600">{course.points.toFixed(1)}</span>
+                      <span className="text-sm font-medium text-gray-600">{course.grade ? course.points.toFixed(1) : "—"}</span>
                     </div>
                     <div className="col-span-2">
                       {courses.length > 1 && (

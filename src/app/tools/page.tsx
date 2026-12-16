@@ -39,8 +39,35 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function ToolsPage() {
+const CATEGORY_SUMMARIES: Record<string, string> = {
+	SEO: "Audit crawl rules, XML sitemaps, metadata, domain registration dates, DNS records, and WordPress footprints.",
+	Calculator: "Compute loan EMIs, AdSense earnings, exchange rates, percentages, BMI, exact age, GPAs, and measurement units.",
+	Text: "Measure word counts, rewrite drafts, compare diffs, check lexical variety, convert text cases, and test typing speed.",
+	Image: "Resize dimensions, compress payloads, slice favicons, and convert between PNG, WebP, and JPG locally.",
+	PDF: "Compress oversized PDF packets, merge multiple PDF files, and split custom page ranges directly in browser memory.",
+	Security: "Generate cryptographic passwords, score passphrase strength, and inspect unfamiliar links before opening them.",
+	Developer: "Format JSON, encode Base64 or URL strings, generate UUIDs and color palettes, and inspect your public IP.",
+	Generator: "Build QR codes, WhatsApp chat links, sample test fixtures, captions, hashtags, usernames, and starter policy drafts.",
+};
+
+export default async function ToolsPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ category?: string }>;
+}) {
+	const { category } = await searchParams;
 	const allTools = Object.values(toolsData);
+	const categoryNames: string[] = Array.from(new Set(allTools.map((t) => t.category)));
+	const validInitialCategory =
+		category && categoryNames.includes(category) ? category : "All";
+
+	const categorySummaries = categoryNames.map((name) => ({
+		name,
+		count: allTools.filter((t) => t.category === name).length,
+		summary:
+			CATEGORY_SUMMARIES[name] ||
+			`Browse free browser-ready ${name.toLowerCase()} utilities.`,
+	}));
 
 	// Structured data for Google indexing (ItemList)
 	const directorySchema = {
@@ -86,33 +113,47 @@ export default function ToolsPage() {
 				</div>
 			</section>
 
-			{/* Interactive Search & Categorized Tool Grid */}
-			<section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-				<ToolsDirectoryClient tools={allTools} />
+			{/* Interactive Search & Categorized Tool Directory (Single Authoritative Grid) */}
+			<section id="tools-directory" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+				<ToolsDirectoryClient tools={allTools} initialCategory={validInitialCategory} />
 			</section>
 
-			{/* Crawlable All-Tools HTML Index (Crucial for Googlebot Crawl Depth & Indexing) */}
+			{/* Browse by Category Summary */}
 			<section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800/80">
-				<h2 className="text-2xl font-bold text-white mb-6">Complete Tools Index</h2>
-				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-					{allTools.map((tool) => (
+				<div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+					<div>
+						<h2 className="text-2xl font-bold text-white">Browse by Tool Category</h2>
+						<p className="text-sm text-slate-400 mt-1">
+							Jump straight to any category above or read implementation walkthroughs on our{" "}
+							<Link href="/blog" className="text-blue-400 hover:underline">
+								guides blog
+							</Link>
+							.
+						</p>
+					</div>
+				</div>
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+					{categorySummaries.map((cat) => (
 						<Link
-							key={tool.slug}
-							href={`/tools/${tool.slug}`}
-							className="group block p-4 rounded-xl bg-slate-800/40 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-800/80 transition-all"
+							key={cat.name}
+							href={`/tools?category=${encodeURIComponent(cat.name)}#tools-directory`}
+							className="group block p-5 rounded-xl bg-slate-800/40 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-800/80 transition-all"
 						>
-							<div className="flex items-center justify-between mb-1">
-								<span className="text-xs font-semibold text-blue-400 uppercase tracking-wider">
-									{tool.category}
+							<div className="flex items-center justify-between mb-2">
+								<h3 className="text-base font-semibold text-white group-hover:text-blue-400 transition-colors">
+									{cat.name}
+								</h3>
+								<span className="text-xs font-medium text-blue-400">
+									{cat.count} tools
 								</span>
-								<ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all" />
 							</div>
-							<h3 className="text-base font-semibold text-slate-200 group-hover:text-white mb-1">
-								{tool.title}
-							</h3>
-							<p className="text-xs text-slate-400 line-clamp-2">
-								{tool.metaDescription}
+							<p className="text-xs text-slate-400 leading-relaxed mb-3">
+								{cat.summary}
 							</p>
+							<span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 group-hover:text-blue-400">
+								<span>Filter {cat.name}</span>
+								<ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+							</span>
 						</Link>
 					))}
 				</div>

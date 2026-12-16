@@ -6,6 +6,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { DollarSign, Calculator, PieChart } from "lucide-react"
+import CurrencySelector from "@/components/currency-selector"
+import { useDisplayCurrency } from "@/hooks/use-display-currency"
+import { formatCurrencyAmount, getDisplayCurrencyMeta } from "@/lib/currency"
 
 function computeEMIBreakdown(principal: number, annualRate: number, years: number) {
   const rate = annualRate / 12 / 100
@@ -28,6 +31,8 @@ function computeEMIBreakdown(principal: number, annualRate: number, years: numbe
 }
 
 export default function EMICalculator() {
+  const { currency, setCurrency } = useDisplayCurrency()
+  const currencyMeta = getDisplayCurrencyMeta(currency)
   const [loanAmount, setLoanAmount] = useState([500000])
   const [interestRate, setInterestRate] = useState([10])
   const [loanTenure, setLoanTenure] = useState([20])
@@ -37,13 +42,8 @@ export default function EMICalculator() {
     [loanAmount, interestRate, loanTenure]
   )
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(amount)
-  }
+  const formatCurrency = (amount: number) =>
+    formatCurrencyAmount(amount, currency, { maximumFractionDigits: 0 })
 
   const interestPercentage = totalAmount > 0 ? (totalInterest / totalAmount) * 100 : 0
   const principalPercentage = 100 - interestPercentage
@@ -70,6 +70,8 @@ export default function EMICalculator() {
               <CardDescription>Enter your loan information to calculate EMI</CardDescription>
             </CardHeader>
             <CardContent className="space-y-8">
+              <CurrencySelector value={currency} onChange={setCurrency} label="Currency" />
+
               {/* Loan Amount */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -93,8 +95,8 @@ export default function EMICalculator() {
                   className="w-full"
                 />
                 <div className="flex justify-between text-xs text-gray-500">
-                  <span>₹1L</span>
-                  <span>₹1Cr</span>
+                  <span>{currencyMeta.emiSliderMinLabel}</span>
+                  <span>{currencyMeta.emiSliderMaxLabel}</span>
                 </div>
               </div>
 
