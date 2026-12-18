@@ -5,6 +5,15 @@ const isProd = process.env.NODE_ENV === "production";
 const nextConfig: NextConfig = {
 	output: "standalone",
 	compress: true,
+	async redirects() {
+		return [
+			{
+				source: "/tools/page-authority-checker",
+				destination: "/tools",
+				statusCode: 301,
+			},
+		];
+	},
 	async headers() {
 		return [
 			{
