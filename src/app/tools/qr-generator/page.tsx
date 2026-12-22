@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getToolMetadata, generateToolJsonLd } from "@/lib/tools-metadata";
+import ToolGuide from "@/components/tool-guide";
 import ToolClient from "./client";
 
 export const metadata: Metadata = getToolMetadata("qr-generator");
@@ -13,6 +14,7 @@ export default function Page() {
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
 			<ToolClient />
+			<ToolGuide slug="qr-generator" />
 		</>
 	);
 }

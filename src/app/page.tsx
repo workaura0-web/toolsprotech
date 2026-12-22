@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import HomeClient from "./home-client";
 import { blogPosts } from "@/lib/blog-posts";
+import { ALL_CATEGORY_HUBS, getCategoryHubPath } from "@/lib/category-hubs";
 import {
 	SITE_DESCRIPTION,
 	SITE_EMAIL,
@@ -11,12 +12,44 @@ import {
 	SITE_TITLE,
 	SITE_URL,
 } from "@/lib/constant";
-import { ArrowRight, BookOpen, Cpu, HelpCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, Cpu, HelpCircle, Layers, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
 	title: SITE_TITLE,
 	description: SITE_DESCRIPTION,
 	alternates: { canonical: SITE_URL },
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-video-preview": -1,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
+	},
+	openGraph: {
+		type: "website",
+		url: SITE_URL,
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
+		siteName: SITE_NAME,
+		images: [
+			{
+				url: `${SITE_URL}/images/blog/best-free-seo-tools-for-bloggers.webp`,
+				width: 1200,
+				height: 675,
+				alt: `${SITE_NAME} — 50 free online web tools`,
+			},
+		],
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: SITE_TITLE,
+		description: SITE_DESCRIPTION,
+		images: [`${SITE_URL}/images/blog/best-free-seo-tools-for-bloggers.webp`],
+	},
 };
 
 const homeFaqs = [
@@ -47,15 +80,73 @@ const homeFaqs = [
 ];
 
 export default function HomePage() {
-	const featuredGuides = blogPosts.slice(0, 4);
+	const featuredGuides = [...blogPosts]
+		.sort((a, b) => Date.parse(`${b.updatedAt || b.publishedAt} UTC`) - Date.parse(`${a.updatedAt || a.publishedAt} UTC`))
+		.slice(0, 4);
+
+	const faqSchema = {
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: homeFaqs.map((faq) => ({
+			"@type": "Question",
+			name: faq.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: faq.answer,
+			},
+		})),
+	};
 
 	return (
 		<div className='min-h-screen bg-gradient-to-br from-gray-50 to-gray-100'>
+			<script
+				type='application/ld+json'
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+			/>
 			<HomeClient />
 
-			{/* Editorial Overview, Architecture & FAQ (Server-Rendered Prose) */}
+			{/* Category Hubs, Editorial Overview, Architecture & FAQ */}
 			<section className='border-t border-slate-200 bg-white py-14 px-4'>
 				<div className='container mx-auto max-w-6xl space-y-12'>
+					{/* 8 Indexable Category Hubs */}
+					<div>
+						<div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6'>
+							<div className='flex items-center gap-2'>
+								<Layers className='w-5 h-5 text-blue-600' />
+								<h2 className='text-2xl font-bold text-slate-900'>
+									Browse All 8 Tool Category Hubs
+								</h2>
+							</div>
+							<Link
+								href='/tools'
+								className='inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-800'>
+								<span>Open full directory</span>
+								<ArrowRight className='w-4 h-4' />
+							</Link>
+						</div>
+						<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'>
+							{ALL_CATEGORY_HUBS.map((hub) => (
+								<Link
+									key={hub.slug}
+									href={getCategoryHubPath(hub.slug)}
+									className='group flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-5 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all'>
+									<div>
+										<h3 className='font-bold text-slate-900 text-base group-hover:text-blue-700'>
+											{hub.category} Tools
+										</h3>
+										<p className='mt-2 text-xs leading-5 text-slate-600 line-clamp-3'>
+											{hub.metaDescription}
+										</p>
+									</div>
+									<span className='mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-700'>
+										<span>Explore {hub.category} hub</span>
+										<ArrowRight className='w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform' />
+									</span>
+								</Link>
+							))}
+						</div>
+					</div>
+
 					<div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
 						<article className='rounded-2xl border border-slate-200 bg-slate-50/70 p-6 md:p-8 space-y-4'>
 							<div className='flex items-center gap-2 text-blue-700 font-semibold text-sm uppercase tracking-wider'>
@@ -145,13 +236,13 @@ export default function HomePage() {
 							<div className='flex items-center gap-2'>
 								<BookOpen className='w-5 h-5 text-indigo-600' />
 								<h2 className='text-2xl font-bold text-slate-900'>
-									Technical Guides &amp; Reference Articles
+									Latest Technical Guides &amp; Reference Articles
 								</h2>
 							</div>
 							<Link
 								href='/blog'
 								className='inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-800'>
-								<span>Read all articles</span>
+								<span>Read all {blogPosts.length} articles</span>
 								<ArrowRight className='w-4 h-4' />
 							</Link>
 						</div>

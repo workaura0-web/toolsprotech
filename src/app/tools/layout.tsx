@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import ToolGuide from "@/components/tool-guide";
 import { SITE_NAME, SITE_URL } from "@/lib/constant";
 
 export const metadata: Metadata = {
-	title: `Free Online Tools Directory – ${SITE_NAME}`,
+	title: `Free Online Tools Directory | ${SITE_NAME}`,
 	description:
-		"Explore 50 free online web tools for SEO, calculations, text formatting, image compression, PDF operations, and web development. No signup required.",
+		"Explore 50 free online web tools for SEO, calculations, text formatting, image compression, PDF operations, security, and web development. No signup required.",
 	alternates: {
 		canonical: `${SITE_URL}/tools`,
 	},
@@ -16,10 +15,5 @@ export default function ToolsLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	return (
-		<>
-			{children}
-			<ToolGuide />
-		</>
-	);
+	return <>{children}</>;
 }

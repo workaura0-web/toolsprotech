@@ -3,6 +3,7 @@ import {
 	SITE_EMAIL,
 	SITE_NAME,
 	SITE_OWNER,
+	SITE_PHONE,
 	SITE_URL,
 } from "@/lib/constant";
 
@@ -15,7 +16,9 @@ export default function SiteStructuredData() {
 			url: SITE_URL,
 			logo: {
 				"@type": "ImageObject",
-				url: `${SITE_URL}/favicon.ico`,
+				url: `${SITE_URL}/images/brand-logo.webp`,
+				width: 512,
+				height: 512,
 				caption: SITE_NAME,
 			},
 			founder: {
@@ -26,6 +29,7 @@ export default function SiteStructuredData() {
 				{
 					"@type": "ContactPoint",
 					email: SITE_EMAIL,
+					telephone: SITE_PHONE.replace(/[^\d+]/g, ""),
 					contactType: "customer support",
 				},
 			],
@@ -42,7 +46,7 @@ export default function SiteStructuredData() {
 				"@type": "SearchAction",
 				target: {
 					"@type": "EntryPoint",
-					urlTemplate: `${SITE_URL}/?q={search_term_string}`,
+					urlTemplate: `${SITE_URL}/tools?q={search_term_string}`,
 				},
 				"query-input": "required name=search_term_string",
 			},

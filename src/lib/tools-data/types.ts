@@ -14,6 +14,34 @@ export interface ToolScreenPreview {
 	resultValue: string;
 }
 
+export interface ToolImageAsset {
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+}
+
+export interface ToolComparisonTable {
+	caption: string;
+	headers: string[];
+	rows: string[][];
+}
+
+export interface ToolEdgeCase {
+	title: string;
+	detail: string;
+}
+
+export interface ToolDeepSection {
+	heading: string;
+	paragraphs: string[];
+}
+
+export interface ToolRelatedGuide {
+	title: string;
+	slug: string;
+}
+
 export interface ToolSEOData {
 	slug: string;
 	title: string;
@@ -22,6 +50,7 @@ export interface ToolSEOData {
 	keywords: string[];
 	category: "SEO" | "Calculator" | "Text" | "Image" | "PDF" | "Security" | "Developer" | "Generator";
 	quickDefinition: string;
+	directAnswer?: string;
 	specificationSummary: string;
 	syntaxOrFormula?: string;
 	formulaTitle?: string;
@@ -35,4 +64,36 @@ export interface ToolSEOData {
 	author: string;
 	lastUpdated: string;
 	clientSide: boolean;
+	image?: ToolImageAsset;
+	edgeCases?: ToolEdgeCase[];
+	comparisonTable?: ToolComparisonTable;
+	deepSections?: ToolDeepSection[];
+	relatedGuides?: ToolRelatedGuide[];
+	relatedToolSlugs?: string[];
 }
+
+export type ToolEnrichment = Partial<
+	Pick<
+		ToolSEOData,
+		| "metaTitle"
+		| "metaDescription"
+		| "quickDefinition"
+		| "directAnswer"
+		| "specificationSummary"
+		| "syntaxOrFormula"
+		| "formulaTitle"
+		| "workedExample"
+		| "keyFeatures"
+		| "howToSteps"
+		| "faqs"
+		| "industryUseCases"
+		| "editorialNote"
+		| "lastUpdated"
+		| "image"
+		| "edgeCases"
+		| "comparisonTable"
+		| "deepSections"
+		| "relatedGuides"
+		| "relatedToolSlugs"
+	>
+>;

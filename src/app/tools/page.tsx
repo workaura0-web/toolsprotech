@@ -9,33 +9,45 @@ import {
 import ToolsDirectoryClient from "./tools-directory-client";
 
 export const metadata: Metadata = {
-	title: `All 50 Free Online Tools Directory – SEO, Calculators & Web Utilities | ${SITE_NAME}`,
+	title: `All 50 Free Online Tools Directory | ${SITE_NAME}`,
 	description:
-		"Browse all 50 free online tools on ToolsProTech. Fast, private, and 100% free SEO audit tools, financial calculators, PDF converters, image tools, and developer utilities.",
-	keywords: [
-		"free online tools directory",
-		"all seo tools",
-		"online calculators",
-		"pdf tools online",
-		"free developer utilities",
-		"image converter online",
-	],
+		"Browse all 50 free online tools for SEO, calculations, text formatting, image compression, PDF editing, security, and web development—no sign-up.",
 	alternates: {
 		canonical: `${SITE_URL}/tools`,
+	},
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-video-preview": -1,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
 	},
 	openGraph: {
 		type: "website",
 		url: `${SITE_URL}/tools`,
-		title: `All 50 Free Online Tools Directory – ${SITE_NAME}`,
+		title: `All 50 Free Online Tools Directory | ${SITE_NAME}`,
 		description:
-			"Browse all 50 free online tools on ToolsProTech. Fast, private, and 100% free SEO audit tools, financial calculators, PDF converters, image tools, and developer utilities.",
+			"Browse all 50 free online tools for SEO, calculations, text formatting, image compression, PDF editing, security, and web development—no sign-up.",
 		siteName: SITE_NAME,
+		images: [
+			{
+				url: `${SITE_URL}/images/blog/best-free-seo-tools-for-bloggers.webp`,
+				width: 1200,
+				height: 675,
+				alt: `${SITE_NAME} directory of 50 free online tools`,
+			},
+		],
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: `All 50 Free Online Tools Directory – ${SITE_NAME}`,
+		title: `All 50 Free Online Tools Directory | ${SITE_NAME}`,
 		description:
-			"Browse all 50 free online tools on ToolsProTech. Fast, private, and 100% free tools.",
+			"Browse all 50 free online tools for SEO, calculations, text formatting, image compression, PDF editing, security, and web development.",
+		images: [`${SITE_URL}/images/blog/best-free-seo-tools-for-bloggers.webp`],
 	},
 };
 
@@ -136,7 +148,7 @@ export default async function ToolsPage({
 					{categorySummaries.map((cat) => (
 						<Link
 							key={cat.name}
-							href={`/tools?category=${encodeURIComponent(cat.name)}#tools-directory`}
+							href={`/tools/category/${cat.name.toLowerCase()}`}
 							className="group block p-5 rounded-xl bg-slate-800/40 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-800/80 transition-all"
 						>
 							<div className="flex items-center justify-between mb-2">
@@ -151,7 +163,7 @@ export default async function ToolsPage({
 								{cat.summary}
 							</p>
 							<span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 group-hover:text-blue-400">
-								<span>Filter {cat.name}</span>
+								<span>Open {cat.name} hub</span>
 								<ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
 							</span>
 						</Link>

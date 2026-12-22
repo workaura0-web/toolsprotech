@@ -1,44 +1,27 @@
 import { SITE_AUTHOR } from "@/lib/constant";
+import {
+  countBlogWords,
+  type BlogFaq,
+  type BlogPost,
+  type BlogPostImage,
+  type BlogSource,
+  type BlogTable,
+  type RawBlogPost,
+} from "./blog-types";
+import { seoBlogPosts } from "./blog-posts/seo-guides";
+import { calculatorBlogPosts } from "./blog-posts/calculators-guides";
+import { textMediaBlogPosts } from "./blog-posts/text-media-guides";
+import { securityDevGenBlogPosts } from "./blog-posts/security-dev-gen-guides";
 
-export type BlogPostImage = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
+export {
+  countBlogWords,
+  type BlogFaq,
+  type BlogPost,
+  type BlogPostImage,
+  type BlogSource,
+  type BlogTable,
+  type RawBlogPost,
 };
-
-export type BlogPost = {
-  slug: string;
-  title: string;
-  description: string;
-  category: string;
-  author: string;
-  readTime: string;
-  publishedAt: string;
-  updatedAt?: string;
-  image: BlogPostImage;
-  relatedTools?: Array<{ name: string; slug: string }>;
-  content: Array<{ heading: string; text: string[] }>;
-};
-
-type RawBlogPost = Omit<BlogPost, "readTime" | "author"> & { author?: string };
-
-export function countBlogWords(post: {
-  title: string;
-  description: string;
-  content: Array<{ heading: string; text: string[] }>;
-}): number {
-  const parts = [
-    post.title,
-    post.description,
-    ...post.content.flatMap((section) => [section.heading, ...section.text]),
-  ];
-  return parts
-    .join(" ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
-}
 
 const rawBlogPosts: RawBlogPost[] = [
   {
@@ -558,15 +541,30 @@ const rawBlogPosts: RawBlogPost[] = [
   },
 ];
 
-export const blogPosts: BlogPost[] = rawBlogPosts.map((post) => {
-  const words = countBlogWords(post);
-  const minutes = Math.max(1, Math.round(words / 200));
-  return {
-    ...post,
-    author: post.author || SITE_AUTHOR,
-    readTime: `${minutes} min read`,
-  };
-});
+const allRawBlogPosts: RawBlogPost[] = [
+  ...rawBlogPosts,
+  ...seoBlogPosts,
+  ...calculatorBlogPosts,
+  ...textMediaBlogPosts,
+  ...securityDevGenBlogPosts,
+];
+
+function parsePublishedTimestamp(dateStr: string): number {
+  const parsed = Date.parse(`${dateStr} UTC`);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+export const blogPosts: BlogPost[] = allRawBlogPosts
+  .map((post) => {
+    const words = countBlogWords(post);
+    const minutes = Math.max(1, Math.round(words / 200));
+    return {
+      ...post,
+      author: post.author || SITE_AUTHOR,
+      readTime: `${minutes} min read`,
+    };
+  })
+  .sort((a, b) => parsePublishedTimestamp(b.publishedAt) - parsePublishedTimestamp(a.publishedAt));
 
 export const CURRENT_BLOG_SLUGS = new Set(blogPosts.map((post) => post.slug));
 

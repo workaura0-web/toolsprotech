@@ -31,14 +31,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
 	title: SITE_TITLE,
 	description: SITE_DESCRIPTION,
-	keywords:
-		"free online tools, SEO tools, calculators, text tools, image tools, PDF tools, developer tools",
 	authors: [{ name: SITE_AUTHOR }],
 	creator: SITE_AUTHOR,
 	publisher: SITE_AUTHOR,
 	metadataBase: new URL(SITE_URL),
 	alternates: { canonical: SITE_URL },
-	robots: "index, follow",
+	robots: {
+		index: true,
+		follow: true,
+		googleBot: {
+			index: true,
+			follow: true,
+			"max-video-preview": -1,
+			"max-image-preview": "large",
+			"max-snippet": -1,
+		},
+	},
 	category: "technology",
 	formatDetection: { telephone: false },
 	openGraph: {
@@ -46,16 +54,22 @@ export const metadata: Metadata = {
 		locale: "en_US",
 		url: SITE_URL,
 		title: SITE_TITLE,
-		description:
-			"Boost your productivity with our collection of powerful, free online tools.",
+		description: SITE_DESCRIPTION,
 		siteName: SITE_NAME,
+		images: [
+			{
+				url: `${SITE_URL}/images/blog/best-free-seo-tools-for-bloggers.webp`,
+				width: 1200,
+				height: 675,
+				alt: `${SITE_NAME} — 50 free online web utilities`,
+			},
+		],
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: SITE_TITLE,
-		description:
-			"Boost your productivity with our collection of powerful, free online tools.",
-		creator: SITE_AUTHOR,
+		description: SITE_DESCRIPTION,
+		images: [`${SITE_URL}/images/blog/best-free-seo-tools-for-bloggers.webp`],
 	},
 };
 

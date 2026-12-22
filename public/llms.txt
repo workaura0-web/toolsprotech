@@ -1,99 +1,112 @@
-# ToolsProTech — Free Online Tools & Utilities
-> High-performance, client-side online tools for SEO, financial and academic calculations, text formatting, image compression, PDF operations, security, and web development.
+# ToolsProTech — Free Online Tools & Technical Guides
+> 50 free, browser-first online utilities across 8 categories plus 42 original technical guides covering SEO, calculators, writing, image optimization, PDF processing, security, web development, and generators. Operated by ABM codespace.
 
 ## Core Website URLs
 - Homepage: https://toolsprotech.com/
-- All Tools Directory: https://toolsprotech.com/tools
-- Blog & Guides: https://toolsprotech.com/blog
-- About Us & Editorial Standards: https://toolsprotech.com/about
-- Contact & Support: https://toolsprotech.com/contact
+- All 50 Tools Directory: https://toolsprotech.com/tools
+- Technical Guides & Blog (42 articles): https://toolsprotech.com/blog
+- About & Editorial Standards: https://toolsprotech.com/about
+- Contact: https://toolsprotech.com/contact (codeabm71@gmail.com | +1 (401) 572-1696)
 - Privacy Policy: https://toolsprotech.com/privacy
 - Terms of Service: https://toolsprotech.com/terms
+- Disclaimer: https://toolsprotech.com/disclaimer
+- Cookie Policy: https://toolsprotech.com/cookies
 - XML Sitemap: https://toolsprotech.com/sitemap.xml
 
-## Tools Directory Index & API Directives
+## 8 Category Hubs
+- SEO Tools: https://toolsprotech.com/tools/category/seo
+- Calculators: https://toolsprotech.com/tools/category/calculator
+- Text Tools: https://toolsprotech.com/tools/category/text
+- Image Tools: https://toolsprotech.com/tools/category/image
+- PDF Tools: https://toolsprotech.com/tools/category/pdf
+- Security Tools: https://toolsprotech.com/tools/category/security
+- Developer Tools: https://toolsprotech.com/tools/category/developer
+- Generator Tools: https://toolsprotech.com/tools/category/generator
 
-### SEO & Webmaster Tools
-- Robots.txt Generator: https://toolsprotech.com/tools/robots-generator
-  - Purpose: Generates standardized, error-free robots.txt files for Googlebot, Bingbot, and AI crawlers with Allow, Disallow, Crawl-delay, and Sitemap directives.
-- Meta Tag Generator: https://toolsprotech.com/tools/meta-tag-generator
-  - Purpose: Generates HTML <title>, <meta description>, OpenGraph, and Twitter Cards for search engine and social feed optimization.
-- XML Sitemap Generator: https://toolsprotech.com/tools/sitemap-generator
-  - Purpose: Compiles URLs into a compliant sitemaps.org XML protocol document.
-- Domain Age Checker: https://toolsprotech.com/tools/domain-age-checker
-  - Purpose: Queries WHOIS registry records for creation date, expiration, and registrar details.
-- Domain Authority Checker: https://toolsprotech.com/tools/domain-authority-checker
-  - Purpose: Inspects page rank and algorithmic authority signals for competitor benchmarking.
-- Keyword Density Checker: https://toolsprotech.com/tools/keyword-density-checker
-  - Purpose: Measures word and phrase frequency percentages to prevent over-optimization.
-- WordPress Detector: https://toolsprotech.com/tools/wordpress-detector
-  - Purpose: Detects WordPress CMS signatures, active themes, and plugins.
-- My IP Address: https://toolsprotech.com/tools/my-ip-address
-  - Purpose: Displays client public IP address, ISP, ASN, and geolocation details.
-- Domain IP Lookup: https://toolsprotech.com/tools/domain-ip-lookup
-  - Purpose: Resolves domain A records to host server IP and ISP provider.
+## Complete 50-Tool Index
 
-### Calculators & Financial Tools
-- Google AdSense Revenue Calculator: https://toolsprotech.com/tools/adsense-calculator
-  - Purpose: Estimates publisher earnings based on page views, CTR, CPC, and commercial content niches (Finance, Tech, Health, Lifestyle).
-- Percentage Calculator: https://toolsprotech.com/tools/percentage-calculator
-  - Purpose: Computes percentage of a number, percentage increase/decrease, and relative percentage.
-- BMI Calculator: https://toolsprotech.com/tools/bmi-calculator
-  - Purpose: Calculates Body Mass Index using Metric and Imperial units according to WHO standards.
-- EMI Calculator: https://toolsprotech.com/tools/emi-calculator
-  - Purpose: Computes monthly loan amortization installments, total interest, and principal breakdown.
-- Live Currency Converter: https://toolsprotech.com/tools/currency-converter
-  - Purpose: Real-time foreign exchange conversions across 25+ global fiat currencies.
-- Age Calculator: https://toolsprotech.com/tools/age-calculator
-  - Purpose: Computes chronological age in years, months, days, hours, and countdown to next birthday.
-- GPA Converter: https://toolsprotech.com/tools/gpa-converter
-  - Purpose: Converts academic grades across 4.0, 10-point, and percentage scales.
-- Unit Converter: https://toolsprotech.com/tools/unit-converter
-  - Purpose: Converts length, mass, temperature, area, speed, and volume units.
+### SEO (7 tools)
+- Robots.txt Generator: https://toolsprotech.com/tools/robots-generator — Build valid robots.txt crawl rules and sitemap directives for search and AI crawlers.
+- XML Sitemap Generator: https://toolsprotech.com/tools/sitemap-generator — Generate compliant sitemaps.org 0.9 XML files with lastmod, priority, and changefreq.
+- Meta Tag Generator: https://toolsprotech.com/tools/meta-tag-generator — Preview and export HTML titles, meta descriptions, Open Graph, and Twitter Card tags.
+- Keyword Density Checker: https://toolsprotech.com/tools/keyword-density-checker — Measure 1-word, 2-word bigram, and 3-word trigram phrase density with stop-word filtering.
+- Domain Age Checker: https://toolsprotech.com/tools/domain-age-checker — Query public RDAP/WHOIS registration creation, update, and expiry dates.
+- Domain IP Lookup: https://toolsprotech.com/tools/domain-ip-lookup — Inspect authoritative DNS A, AAAA, MX, NS, and TXT records plus ASN ownership.
+- WordPress Theme & Plugin Detector: https://toolsprotech.com/tools/wordpress-detector — Detect public WordPress theme, plugin, and generator footprints from live HTML.
 
-### Image & Media Tools
-- Image Compressor: https://toolsprotech.com/tools/image-compressor
-  - Purpose: Client-side compression for JPG, PNG, and WebP images to speed up web pages without server uploads.
-- Image Resizer: https://toolsprotech.com/tools/image-resizer
-  - Purpose: Adjusts image pixel dimensions with aspect ratio preservation.
-- JPG to PNG Converter: https://toolsprotech.com/tools/jpg-to-png
-  - Purpose: Converts JPEG files into transparent-supported PNG images.
-- PNG to JPG Converter: https://toolsprotech.com/tools/png-to-jpg
-  - Purpose: Converts heavy PNG graphics into compressed JPG format.
-- PNG to WebP Converter: https://toolsprotech.com/tools/png-to-webp
-  - Purpose: Modern next-gen WebP image conversion for Core Web Vitals (LCP) optimization.
+### Calculator (8 tools)
+- AdSense Revenue Calculator: https://toolsprotech.com/tools/adsense-calculator — Estimate monthly and annual display ad earnings with multi-currency display (USD, PKR, INR, EUR, GBP).
+- Age Calculator: https://toolsprotech.com/tools/age-calculator — Compute exact chronological age in years, months, days, and next birthday countdown.
+- BMI Calculator: https://toolsprotech.com/tools/bmi-calculator — Calculate Body Mass Index in metric or imperial units with WHO reference ranges.
+- EMI Calculator: https://toolsprotech.com/tools/emi-calculator — Compute monthly loan EMI, total interest, and amortization schedule across USD, PKR, INR, EUR, and GBP.
+- GPA Converter: https://toolsprotech.com/tools/gpa-converter — Convert grades across 4.0, 10-point, and percentage scales with credit-weighted modeling.
+- Percentage Calculator: https://toolsprotech.com/tools/percentage-calculator — Solve percent of a number, percentage share, and percentage increase/decrease.
+- Currency Converter: https://toolsprotech.com/tools/currency-converter — Convert between major global fiat currencies with quick display toggles.
+- Unit Converter: https://toolsprotech.com/tools/unit-converter — Translate length, weight, temperature, volume, area, and speed units accurately.
 
-### PDF Utilities
-- PDF Merger: https://toolsprotech.com/tools/pdf-merger
-  - Purpose: Combines multiple PDF files into one ordered document in browser memory.
-- PDF Compressor: https://toolsprotech.com/tools/pdf-compressor
-  - Purpose: Compresses PDF file size for email and portal submissions.
-- PDF Splitter: https://toolsprotech.com/tools/pdf-splitter
-  - Purpose: Splits PDFs into single pages or custom page ranges.
+### Text (9 tools)
+- Word Counter: https://toolsprotech.com/tools/word-counter — Live word, character, sentence, paragraph, reading time, and speaking time counter.
+- Case Converter: https://toolsprotech.com/tools/case-converter — Convert between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, and kebab-case.
+- Article Rewriter & Paraphraser: https://toolsprotech.com/tools/article-rewriter — Rephrase short drafts locally in standard, formal, simple, or creative tone.
+- Text Originality Analyzer: https://toolsprotech.com/tools/text-originality-analyzer — Measure local Type-Token Ratio, repeated phrases, and two-document overlap without uploads.
+- Text Diff Checker: https://toolsprotech.com/tools/text-diff-checker — Compare text versions in Side-by-Side or Unified diff views locally.
+- Typing Speed Test: https://toolsprotech.com/tools/typing-test — Measure normalized WPM and typing accuracy inside the browser.
+- Caption Generator: https://toolsprotech.com/tools/caption-generator — Draft social captions and focused topic hashtags cleanly.
+- Lorem Ipsum Generator: https://toolsprotech.com/tools/lorem-generator — Create customizable placeholder paragraphs, sentences, or words for UI mockups.
+- URL Slug Generator: https://toolsprotech.com/tools/slug-generator — Transform titles into clean lowercase hyphenated URL slugs with diacritic folding.
 
-### Security & Developer Tools
-- Password Generator: https://toolsprotech.com/tools/password-generator
-  - Purpose: Generates cryptographically secure, high-entropy random passwords using Web Crypto API.
-- Password Strength Checker: https://toolsprotech.com/tools/password-strength-checker
-  - Purpose: Evaluates password entropy locally without saving or sending data.
-- JSON Formatter & Validator: https://toolsprotech.com/tools/json-formatter
-  - Purpose: Validates, beautifies, and minifies JSON structures for API debugging.
-- Base64 Encoder/Decoder: https://toolsprotech.com/tools/base64
-  - Purpose: Converts text to Base64 and decodes Base64 strings.
-- UUID Generator: https://toolsprotech.com/tools/uuid-generator
-  - Purpose: Creates RFC 4122 compliant UUID v4 identifier strings.
-- QR Code Generator: https://toolsprotech.com/tools/qr-generator
-  - Purpose: Creates static 2D QR matrix barcodes for URLs, text, and Wi-Fi credentials.
+### Image (7 tools)
+- Image Compressor: https://toolsprotech.com/tools/image-compressor — Compress JPEG, PNG, and WebP images client-side via HTML5 Canvas.
+- Image Resizer: https://toolsprotech.com/tools/image-resizer — Resize pixel dimensions with locked aspect ratio locally in browser RAM.
+- JPG to PNG Converter: https://toolsprotech.com/tools/jpg-to-png — Convert JPEG assets into lossless PNG files locally.
+- PNG to JPG Converter: https://toolsprotech.com/tools/png-to-jpg — Convert PNG images to compressed JPEG with custom background fill.
+- PNG to WebP Converter: https://toolsprotech.com/tools/png-to-webp — Convert PNG images to modern lightweight WebP while preserving alpha transparency.
+- Favicon Generator: https://toolsprotech.com/tools/favicon-generator — Generate 16x16, 32x32, 180x180, and manifest icons client-side.
+- Color Palette Generator: https://toolsprotech.com/tools/color-generator — Build harmonious HEX, RGB, and HSL palettes for accessible UI design.
 
-### Text & Writing Utilities
-- Word Counter: https://toolsprotech.com/tools/word-counter
-  - Purpose: Real-time word, character, sentence, paragraph, and reading time counter.
-- Case Converter: https://toolsprotech.com/tools/case-converter
-  - Purpose: Transforms text between UPPERCASE, lowercase, Title Case, camelCase, snake_case, and kebab-case.
-- Text Diff Checker: https://toolsprotech.com/tools/text-diff-checker
-  - Purpose: Side-by-side comparison of text versions showing additions and deletions.
+### PDF (3 tools)
+- PDF Merger: https://toolsprotech.com/tools/pdf-merger — Combine multiple PDF files locally via pdf-lib without server uploads.
+- PDF Splitter: https://toolsprotech.com/tools/pdf-splitter — Extract single pages or custom page ranges right in browser memory.
+- PDF Compressor & Optimizer: https://toolsprotech.com/tools/pdf-compressor — Compact PDF object streams locally while preserving selectable vector text.
 
-## Trust & Privacy Guarantee
-- 100% Client-side sandbox execution for image, PDF, text, password, and math utilities.
-- Zero tracking or retention of sensitive user documents, files, or passwords.
-- Free, non-commercial educational utilities maintained by ToolsProTech.
+### Security (3 tools)
+- Password Generator: https://toolsprotech.com/tools/password-generator — Generate cryptographically random passwords using Web Crypto API.
+- Password Strength Checker: https://toolsprotech.com/tools/password-strength-checker — Evaluate password length, patterns, entropy, and realistic strength tiers locally.
+- URL Safety Checker: https://toolsprotech.com/tools/url-safety-checker — Inspect suspicious URLs as plain text for raw IPs, lookalikes, and risk patterns without fetching them.
+
+### Developer (6 tools)
+- My IP Address: https://toolsprotech.com/tools/my-ip-address — View public IP address, ISP, ASN, and approximate routing region.
+- Base64 Encoder/Decoder: https://toolsprotech.com/tools/base64 — Encode and decode UTF-8 text safely in Base64 locally.
+- JSON Formatter: https://toolsprotech.com/tools/json-formatter — Validate, pretty-print, and minify RFC 8259 JSON payloads inside your browser.
+- UUID Generator: https://toolsprotech.com/tools/uuid-generator — Generate RFC 4122 Version 4 UUID batches via Web Crypto.
+- Fake Data Generator: https://toolsprotech.com/tools/fake-data-generator — Export synthetic JSON/CSV mock profiles with reserved example domains for QA testing.
+- URL Encoder & Decoder: https://toolsprotech.com/tools/url-encoder-decoder — Encode and decode full URIs or individual query parameters with RFC 3986 validation.
+
+### Generator (7 tools)
+- Privacy Policy Generator: https://toolsprotech.com/tools/privacy-policy-generator — Draft structured website privacy policy templates customized for cookies and ad disclosures.
+- Terms & Conditions Generator: https://toolsprotech.com/tools/terms-conditions-generator — Build sequentially numbered Terms of Service starter drafts.
+- Disclaimer Generator: https://toolsprotech.com/tools/disclaimer-generator — Create modular website disclaimers for general, health, finance, or affiliate scope.
+- QR Code Generator: https://toolsprotech.com/tools/qr-generator — Generate permanent static QR codes for URLs, plain text, or Wi-Fi credentials.
+- Username Generator: https://toolsprotech.com/tools/username-generator — Create varied username ideas around a base keyword.
+- Hashtag Generator: https://toolsprotech.com/tools/hashtag-generator — Generate focused niche hashtags for social posts.
+- WhatsApp Link Generator: https://toolsprotech.com/tools/whatsapp-link-generator — Build formatted wa.me click-to-chat links with pre-filled messages.
+
+## Featured Technical Guides
+- How to Check Domain Authority Honestly: https://toolsprotech.com/blog/how-to-check-domain-authority
+- Robots.txt & AI Crawlers Guide: https://toolsprotech.com/blog/robots-txt-ai-crawlers-guide
+- Best Free SEO Tools for Bloggers: https://toolsprotech.com/blog/best-free-seo-tools-for-bloggers
+- How to Audit Domain Quality, DNS Records, and Hosting Health: https://toolsprotech.com/blog/how-to-audit-domain-quality-and-dns
+- How to Use a Keyword Density Checker: https://toolsprotech.com/blog/how-to-use-a-keyword-density-checker
+- How Loan EMI Amortization Works: https://toolsprotech.com/blog/how-loan-emi-amortization-works
+- WebP vs PNG vs JPEG for Core Web Vitals: https://toolsprotech.com/blog/webp-vs-png-vs-jpeg-core-web-vitals
+- How to Reduce PDF File Size Safely: https://toolsprotech.com/blog/how-to-reduce-pdf-file-size-safely
+- Password Entropy & Passphrases Guide: https://toolsprotech.com/blog/password-entropy-passphrases-guide
+- JSON Formatting & Validation Best Practices: https://toolsprotech.com/blog/json-formatting-validation-best-practices
+- Website Privacy Policy & AdSense Checklist: https://toolsprotech.com/blog/website-privacy-policy-adsense-checklist
+- Understanding HTTP Cache-Control & ETag: https://toolsprotech.com/blog/http-cache-control-etag-guide
+- How DNS Propagation, Anycast & TTL Work: https://toolsprotech.com/blog/dns-propagation-anycast-ttl-explained
+
+## Notes on Execution & Privacy
+- Image, PDF, text, password, encoding, formatting, calculator, and generator utilities execute client-side in browser memory.
+- Live network lookups (Domain Age Checker, Domain IP Lookup, WordPress Theme & Plugin Detector, My IP Address, Currency Converter) query server/API endpoints strictly on user request.
+- ToolsProTech does not fabricate domain authority scores or store user PDFs, images, or tested passwords.

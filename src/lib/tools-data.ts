@@ -1,20 +1,59 @@
 import { SITE_AUTHOR, SITE_LAST_UPDATED } from "@/lib/constant";
-import type { ToolSEOData } from "./tools-data/types";
+import type { ToolEnrichment, ToolSEOData } from "./tools-data/types";
 import { seoToolsData } from "./tools-data/seo";
 import { calculatorToolsData } from "./tools-data/calculators";
 import { textToolsData } from "./tools-data/text";
 import { mediaToolsData } from "./tools-data/media";
 import { devSecurityLegalToolsData } from "./tools-data/dev-security-legal";
+import { seoSecurityEnrichment } from "./tools-enrichment/seo-security";
+import { calculatorsEnrichment } from "./tools-enrichment/calculators";
+import { textEnrichment } from "./tools-enrichment/text";
+import { imagePdfEnrichment } from "./tools-enrichment/image-pdf";
+import { devGeneratorEnrichment } from "./tools-enrichment/dev-generator";
 
-export type { ToolSEOData, ToolWorkedExample, ToolScreenPreview } from "./tools-data/types";
+export type {
+	ToolSEOData,
+	ToolWorkedExample,
+	ToolScreenPreview,
+	ToolImageAsset,
+	ToolComparisonTable,
+	ToolEdgeCase,
+	ToolDeepSection,
+	ToolRelatedGuide,
+	ToolEnrichment,
+} from "./tools-data/types";
 
-export const toolsData: Record<string, ToolSEOData> = {
+const baseToolsData: Record<string, ToolSEOData> = {
 	...seoToolsData,
 	...calculatorToolsData,
 	...textToolsData,
 	...mediaToolsData,
 	...devSecurityLegalToolsData,
 };
+
+const allEnrichments: Record<string, ToolEnrichment> = {
+	...seoSecurityEnrichment,
+	...calculatorsEnrichment,
+	...textEnrichment,
+	...imagePdfEnrichment,
+	...devGeneratorEnrichment,
+};
+
+function mergeTool(base: ToolSEOData, enrichment?: ToolEnrichment): ToolSEOData {
+	if (!enrichment) return base;
+	return {
+		...base,
+		...enrichment,
+		faqs: enrichment.faqs ?? base.faqs,
+	};
+}
+
+export const toolsData: Record<string, ToolSEOData> = Object.fromEntries(
+	Object.entries(baseToolsData).map(([slug, tool]) => [
+		slug,
+		mergeTool(tool, allEnrichments[slug]),
+	])
+);
 
 export function getToolData(slug: string): ToolSEOData {
 	if (toolsData[slug]) {
@@ -48,9 +87,9 @@ export function getToolData(slug: string): ToolSEOData {
 	return {
 		slug,
 		title: formattedTitle,
-		metaTitle: `${formattedTitle} (Free Online Tool) – ToolsProTech`,
-		metaDescription: `Use the ${formattedTitle.toLowerCase()} online at ToolsProTech with step-by-step instructions, worked example, and tool-specific FAQs.`,
-		keywords: [formattedTitle.toLowerCase(), `free ${formattedTitle.toLowerCase()}`, `${formattedTitle.toLowerCase()} online`, "toolsprotech"],
+		metaTitle: `${formattedTitle} – Free Online Tool | ToolsProTech`,
+		metaDescription: `Use the free ${formattedTitle.toLowerCase()} online at ToolsProTech with step-by-step instructions, worked examples, and practical FAQs.`,
+		keywords: [formattedTitle.toLowerCase()],
 		category: "Developer",
 		quickDefinition: `The ${formattedTitle} utility helps you run everyday web, formatting, or calculation tasks directly from your browser without signing in.`,
 		specificationSummary: `Inputs entered into ${formattedTitle} are processed locally or via the matching API route to return structured output:`,
@@ -63,9 +102,7 @@ export function getToolData(slug: string): ToolSEOData {
 		screenPreview: {
 			caption: `Static interface preview — ${formattedTitle}`,
 			headerTitle: formattedTitle,
-			fields: [
-				{ label: "Input Field", value: "Sample input value" },
-			],
+			fields: [{ label: "Input Field", value: "Sample input value" }],
 			actionLabel: "Run Tool",
 			resultLabel: "Output preview",
 			resultValue: "Formatted output appears below the controls",

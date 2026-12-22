@@ -1,104 +1,105 @@
 import { SITE_EMAIL, SITE_NAME, SITE_OWNER } from "@/lib/constant";
-import { getUnifiedTools, UNIFIED_CATEGORIES, type UnifiedCategory } from "@/lib/tools-catalog";
+import { UNIFIED_CATEGORIES } from "@/lib/tools-catalog";
+import { getCategoryHubPath } from "@/lib/category-hubs";
 import {
-	Shield,
-	TrendingUp,
-	Calculator,
-	Globe,
 	Sparkles,
 	ArrowRight,
-	Type,
-	Image as ImageIcon,
-	FileText,
-	Code2,
-	Wrench,
+	BookOpen,
+	Globe,
+	Layers,
 } from "lucide-react";
 import BrandLogo from "@/components/brand-logo";
 import Link from "next/link";
 import React from "react";
 
-const CATEGORY_ICONS: Record<UnifiedCategory, React.ReactNode> = {
-	SEO: <TrendingUp className="w-4 h-4 text-blue-400" />,
-	Calculator: <Calculator className="w-4 h-4 text-emerald-400" />,
-	Text: <Type className="w-4 h-4 text-sky-400" />,
-	Image: <ImageIcon className="w-4 h-4 text-purple-400" />,
-	PDF: <FileText className="w-4 h-4 text-rose-400" />,
-	Security: <Shield className="w-4 h-4 text-cyan-400" />,
-	Developer: <Code2 className="w-4 h-4 text-indigo-400" />,
-	Generator: <Wrench className="w-4 h-4 text-amber-400" />,
-};
+const FEATURED_FOOTER_GUIDES = [
+	{ slug: "best-free-seo-tools-for-bloggers", label: "Best Free SEO Tools for Bloggers" },
+	{ slug: "how-to-check-domain-authority", label: "How to Check Domain Authority" },
+	{ slug: "how-to-audit-domain-quality-and-dns", label: "Audit Domain Quality & DNS" },
+	{ slug: "how-to-use-a-keyword-density-checker", label: "Keyword Density Checker Guide" },
+	{ slug: "image-optimization-tips-for-websites", label: "Image Optimization Tips" },
+	{ slug: "http-cache-control-etag-guide", label: "HTTP Cache-Control & ETag Guide" },
+];
 
 const Footer = () => {
-	const allTools = getUnifiedTools();
-
 	return (
 		<footer className="bg-gradient-to-b from-slate-900 to-slate-950 text-white py-14 px-4 mt-16 border-t border-slate-800">
 			<div className="container mx-auto max-w-7xl">
-				{/* Top Branding & Fast Directory Link */}
-				<div className="flex flex-col md:flex-row items-start md:items-center justify-between pb-10 mb-10 border-b border-slate-800 gap-6">
-					<div>
-						<Link href="/" className="inline-flex items-center gap-3 mb-2">
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-slate-800">
+					{/* Brand Column */}
+					<div className="lg:col-span-4 space-y-4">
+						<Link href="/" className="inline-flex items-center gap-3">
 							<BrandLogo size="md" />
 							<span className="text-2xl font-black tracking-tight">{SITE_NAME}</span>
 						</Link>
-						<p className="text-sm text-slate-400 max-w-md">
-							A collection of 50 free online utilities for SEO, calculations, text, images, PDFs, security, and web development.
+						<p className="text-sm text-slate-400 leading-relaxed max-w-sm">
+							50 free, browser-first web utilities organized across eight focused hubs—plus practical technical guides with worked examples and transparent documentation.
 						</p>
-						<p className="text-xs text-slate-400 mt-2">
+						<p className="text-xs text-slate-400">
 							Contact:{" "}
 							<a href={`mailto:${SITE_EMAIL}`} className="text-blue-400 hover:text-blue-300 underline">
 								{SITE_EMAIL}
 							</a>
 						</p>
+						<div className="pt-1">
+							<Link
+								href="/tools"
+								className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all shadow-lg shadow-blue-600/25"
+							>
+								<Sparkles className="w-4 h-4" />
+								<span>Browse All 50 Tools</span>
+								<ArrowRight className="w-4 h-4" />
+							</Link>
+						</div>
 					</div>
 
-					<Link
-						href="/tools"
-						className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-all shadow-lg shadow-blue-600/25"
-					>
-						<Sparkles className="w-4 h-4" />
-						<span>Explore All 50 Tools</span>
-						<ArrowRight className="w-4 h-4" />
-					</Link>
-				</div>
+					{/* 8 Category Hubs */}
+					<div className="lg:col-span-3">
+						<h3 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+							<Layers className="w-4 h-4 text-blue-400" />
+							<span>Tool Hubs</span>
+						</h3>
+						<ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-slate-400">
+							{UNIFIED_CATEGORIES.map((category) => (
+								<li key={category}>
+									<Link
+										href={getCategoryHubPath(category)}
+										className="hover:text-blue-400 transition-colors"
+									>
+										{category}
+									</Link>
+								</li>
+							))}
+						</ul>
+					</div>
 
-				{/* Exact 8 Tool Categories + About & Legal */}
-				<div className="grid grid-cols-1 lg:grid-cols-5 gap-8 text-sm">
-					<div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8">
-						{UNIFIED_CATEGORIES.map((category) => {
-							const categoryTools = allTools.filter(
-								(tool) => tool.category === category
-							);
-							return (
-								<div key={category}>
-									<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
-										{CATEGORY_ICONS[category]}
-										<span>{category}</span>
-									</h4>
-									<ul className="space-y-2 text-slate-400">
-										{categoryTools.map((tool) => (
-											<li key={tool.slug}>
-												<Link
-													href={tool.href}
-													className="hover:text-blue-400 transition-colors"
-												>
-													{tool.name}
-												</Link>
-											</li>
-										))}
-									</ul>
-								</div>
-							);
-						})}
+					{/* Featured Technical Guides */}
+					<div className="lg:col-span-3">
+						<h3 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
+							<BookOpen className="w-4 h-4 text-indigo-400" />
+							<span>Featured Guides</span>
+						</h3>
+						<ul className="space-y-2.5 text-sm text-slate-400">
+							{FEATURED_FOOTER_GUIDES.map((guide) => (
+								<li key={guide.slug}>
+									<Link
+										href={`/blog/${guide.slug}`}
+										className="hover:text-indigo-300 transition-colors"
+									>
+										{guide.label}
+									</Link>
+								</li>
+							))}
+						</ul>
 					</div>
 
 					{/* About & Legal */}
-					<div className="lg:col-span-1">
-						<h4 className="font-semibold text-white mb-3 text-base flex items-center gap-2">
+					<div className="lg:col-span-2">
+						<h3 className="font-semibold text-white mb-4 text-sm uppercase tracking-wider flex items-center gap-2">
 							<Globe className="w-4 h-4 text-amber-400" />
 							<span>About &amp; Legal</span>
-						</h4>
-						<ul className="space-y-2 text-slate-400">
+						</h3>
+						<ul className="space-y-2.5 text-sm text-slate-400">
 							<li>
 								<Link href="/about" className="hover:text-amber-400 transition-colors">
 									About Us
@@ -139,20 +140,20 @@ const Footer = () => {
 				</div>
 
 				{/* Bottom Bar */}
-				<div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+				<div className="pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
 					<p suppressHydrationWarning>&copy; 2026 {SITE_NAME}. All rights reserved.</p>
 					<p className="text-slate-400 text-center">Developed by {SITE_OWNER}</p>
-					<div className="flex items-center space-x-6">
-						<Link href="/privacy" className="hover:text-slate-400 transition-colors">
+					<div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+						<Link href="/privacy" className="hover:text-slate-300 transition-colors">
 							Privacy Policy
 						</Link>
-						<Link href="/terms" className="hover:text-slate-400 transition-colors">
+						<Link href="/terms" className="hover:text-slate-300 transition-colors">
 							Terms of Service
 						</Link>
-						<Link href="/disclaimer" className="hover:text-slate-400 transition-colors">
+						<Link href="/disclaimer" className="hover:text-slate-300 transition-colors">
 							Disclaimer
 						</Link>
-						<Link href="/sitemap.xml" className="hover:text-slate-400 transition-colors">
+						<Link href="/sitemap.xml" className="hover:text-slate-300 transition-colors">
 							XML Sitemap
 						</Link>
 					</div>
