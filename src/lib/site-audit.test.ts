@@ -149,6 +149,7 @@ test("all 42 blog posts are unique, dated honestly in 2026, restore domain-autho
 	const maxAllowedDateMs = Date.parse("2026-12-22T23:59:59Z");
 	const minLaunchDateMs = Date.parse("2026-02-01T00:00:00Z");
 	const publishedDates = new Set<string>();
+	const updatedDateCounts = new Map<string, number>();
 	const toolSlugSet = new Set(Object.keys(toolsData));
 
 	for (const post of blogPosts) {
@@ -171,8 +172,26 @@ test("all 42 blog posts are unique, dated honestly in 2026, restore domain-autho
 		);
 		publishedDates.add(post.publishedAt);
 
+		const effectiveDateStr = post.updatedAt || post.publishedAt;
+		const effectiveMs = Date.parse(`${effectiveDateStr} UTC`);
+		assert.ok(!Number.isNaN(effectiveMs), `Invalid updatedAt on ${post.slug}: ${effectiveDateStr}`);
+		assert.ok(effectiveMs >= pubMs, `updatedAt before publishedAt on ${post.slug}: ${effectiveDateStr} < ${post.publishedAt}`);
+		assert.ok(effectiveMs <= maxAllowedDateMs, `Future updatedAt on ${post.slug}: ${effectiveDateStr}`);
+		if (post.updatedAt) {
+			updatedDateCounts.set(post.updatedAt, (updatedDateCounts.get(post.updatedAt) || 0) + 1);
+		}
+
 		const entry = blogEntries.find((item) => item.url.endsWith(`/blog/${post.slug}`));
 		assert.ok(entry, `Missing sitemap blog entry for ${post.slug}`);
+		const sitemapMs =
+			entry.lastModified instanceof Date
+				? entry.lastModified.getTime()
+				: Date.parse(String(entry.lastModified));
+		assert.equal(
+			sitemapMs,
+			effectiveMs,
+			`Sitemap lastmod must match ${post.slug} updatedAt/publishedAt (${effectiveDateStr})`
+		);
 
 		for (const toolRef of post.relatedTools || []) {
 			assert.equal(toolSlugSet.has(toolRef.slug), true, `Broken tool link in ${post.slug}: ${toolRef.slug}`);
@@ -196,6 +215,24 @@ test("all 42 blog posts are unique, dated honestly in 2026, restore domain-autho
 		if (/Article Rewriter/i.test(fullText)) {
 			assert.doesNotMatch(fullText, /Text Originality Analyzer/i);
 		}
+	}
+
+	// Ensure updatedAt dates are honestly spread across Nov/Dec 2026
+	for (const [dateStr, count] of updatedDateCounts.entries()) {
+		assert.ok(count <= 5, `Too many blogs (${count}) share updatedAt date "${dateStr}"`);
+	}
+	for (const recentDay of [
+		"December 17, 2026",
+		"December 18, 2026",
+		"December 19, 2026",
+		"December 20, 2026",
+		"December 21, 2026",
+	]) {
+		const count = updatedDateCounts.get(recentDay) || 0;
+		assert.ok(
+			count >= 2 && count <= 3,
+			`Expected 2-3 blogs updated on ${recentDay}, got ${count}`
+		);
 	}
 });
 

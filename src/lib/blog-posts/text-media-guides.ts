@@ -11,7 +11,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Typing speed is measured in Words Per Minute (WPM), where one standard word equals five characters including spaces. The fastest way to raise real net WPM is to keep accuracy at or above 97% first: every mistyped character costs a backspace correction and breaks muscle memory, so deliberate slow drills outperform frantic speed tests.",
 		category: "Text",
 		publishedAt: "June 24, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 19, 2026",
 		image: {
 			src: "/images/blog/how-to-improve-typing-speed-accuracy.webp",
 			alt: "Dark obsidian glass typing telemetry interface illustrating words-per-minute rhythm curves and home-row accuracy markers",
@@ -109,7 +109,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Effective social captions pair one clear hook in the first two lines, concrete value in the body, and a single natural call to action—backed by three to eight topic-specific hashtags rather than thirty generic tags. Focused hashtags help platforms classify your post accurately without triggering spam fatigue.",
 		category: "Text",
 		publishedAt: "July 2, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 20, 2026",
 		image: {
 			src: "/images/blog/social-caption-hashtag-workflow-guide.webp",
 			alt: "Sleek obsidian glass social card layout showing hook line spacing, structured caption blocks, and concise niche hashtag chips",
@@ -208,7 +208,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"A text diff compares an original and modified document line by line to highlight insertions, deletions, and unchanged context. Use Side-by-Side diff when editing prose drafts or JSON configs visually, and Unified diff when reviewing compact patches or copying change logs into documentation.",
 		category: "Text",
 		publishedAt: "July 22, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 22, 2026",
 		image: {
 			src: "/images/blog/diff-checking-drafts-configs-guide.webp",
 			alt: "Minimalist glass dual-pane comparison interface highlighting crisp emerald insertions and muted coral deletions across aligned text lines",
@@ -301,7 +301,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Lexical diversity measures how varied a draft's vocabulary is, commonly calculated with Type-Token Ratio (TTR = unique words ÷ total words). Used alongside repeated phrase counts, it reveals tired filler loops in drafts so editors can replace vague repetition with precise verbs, clearer examples, and tighter sentences.",
 		category: "Text",
 		publishedAt: "July 29, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 24, 2026",
 		image: {
 			src: "/images/blog/lexical-diversity-clear-writing-guide.webp",
 			alt: "Refined dark glass editorial telemetry card displaying Type-Token Ratio gauges and phrase repetition balance indicators",
@@ -393,7 +393,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Use Sentence case or Title Case for readable headings, kebab-case for URL slugs and CSS classes, camelCase for JavaScript variables and JSON keys, PascalCase for components and classes, snake_case for Python and SQL columns, and UPPER_SNAKE_CASE for immutable constants.",
 		category: "Text",
 		publishedAt: "August 5, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 26, 2026",
 		image: {
 			src: "/images/blog/case-conventions-code-prose-reference.webp",
 			alt: "Architectural glass token grid showing clean examples of camelCase, snake_case, kebab-case, and Title Case formatting rules",
@@ -490,7 +490,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Use WebP for most modern website photos, blog headers, and transparent UI graphics because it typically cuts file size 25%–35% smaller than JPEG and dramatically smaller than PNG. Keep JPEG only when strict legacy compatibility is needed, and reserve PNG for lossless working masters or razor-sharp technical screenshots.",
 		category: "Image",
 		publishedAt: "August 12, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 17, 2026",
 		image: {
 			src: "/images/blog/webp-vs-png-vs-jpeg-core-web-vitals.webp",
 			alt: "Precision optical glass comparison panels illustrating WebP, PNG, and JPEG payload trade-offs on Core Web Vitals speed bars",
@@ -585,7 +585,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Most oversized PDFs are inflated by embedded 300–600 DPI raster images, duplicate font subsets, or uncompacted object streams. To shrink a PDF safely without blurring selectable text, optimize object streams and split out unnecessary pages first, and only downsample photos gently when strict portal limits require it.",
 		category: "PDF",
 		publishedAt: "August 19, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 17, 2026",
 		image: {
 			src: "/images/blog/how-to-reduce-pdf-file-size-safely.webp",
 			alt: "Layered frosted glass PDF sheets condensing smoothly inside a dark obsidian cobalt compression chamber preserving crisp vector lines",
@@ -679,7 +679,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"A clean modern website only needs a crisp small tab icon (16×16 and 32×32 PNG or ICO), a 180×180 Apple Touch icon for iOS home screens, and 192×192 plus 512×512 PNG icons referenced in your web app manifest. Adding an optional clean SVG icon keeps tabs razor sharp at every display density.",
 		category: "Image",
 		publishedAt: "August 26, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 28, 2026",
 		image: {
 			src: "/images/blog/favicon-sizes-manifest-icons-guide.webp",
 			alt: "Precision glass icon sizing matrix showing 16x16, 32x32, 180x180, and 512x512 app icon frames on dark obsidian grid",
@@ -773,7 +773,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"WCAG Level AA requires a luminance contrast ratio of at least 4.5:1 for normal body text, 3:1 for large headings (24px+ regular or 18.66px+ bold), and 3:1 for essential UI boundaries such as form inputs and focus indicators. Level AAA raises body text contrast to 7:1 for maximum legibility.",
 		category: "Image",
 		publishedAt: "September 2, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 29, 2026",
 		image: {
 			src: "/images/blog/wcag-color-contrast-ui-guide.webp",
 			alt: "Dark architectural glass palette swatches displaying crisp WCAG AA 4.5:1 and AAA 7:1 contrast ratio telemetry badges",
@@ -863,7 +863,7 @@ export const textMediaBlogPosts: RawBlogPost[] = [
 			"Client-side PDF tools load libraries such as pdf-lib directly inside your browser tab so merging, splitting, and compacting happen entirely inside your device's RAM. Unlike remote server converters, your contracts, bank statements, and academic scans never cross the network or sit on a third-party disk.",
 		category: "PDF",
 		publishedAt: "September 16, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 13, 2026",
 		image: {
 			src: "/images/blog/client-side-pdf-privacy-guide.webp",
 			alt: "Translucent obsidian shield enclosing a local browser memory frame with PDF documents sealed inside device boundaries",

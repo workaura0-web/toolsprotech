@@ -226,7 +226,7 @@ export const seoBlogPosts: RawBlogPost[] = [
 			"An XML sitemap speeds up URL discovery only when every listed <loc> is a clean, canonical HTTP 200 page with accurate <lastmod> dates and strong internal links. Fix 'Discovered – currently not indexed' statuses by removing thin or redirected URLs, adding category hub links, and serving full server-rendered HTML instead of empty JS shells.",
 		category: "SEO",
 		publishedAt: "March 11, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 20, 2026",
 		image: {
 			src: "/images/blog/xml-sitemap-indexing-errors-guide.webp",
 			alt: "XML Sitemaps and Indexing Errors guide header showing glowing blue node layers on dark slate",
@@ -318,7 +318,7 @@ export const seoBlogPosts: RawBlogPost[] = [
 			"Strong HTML title tags stay between 50 and 60 characters with the exact query intent near the front, paired with a unique 140–160 character meta description explaining what the reader gets. Skip meta keywords entirely, match your visible H1 heading, and align Open Graph tags to prevent awkward chat previews.",
 		category: "SEO",
 		publishedAt: "March 18, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 20, 2026",
 		image: {
 			src: "/images/blog/meta-titles-descriptions-ctr-guide.webp",
 			alt: "Meta Titles and CTR Optimization guide header with glowing blue layered glass cards",
@@ -410,7 +410,7 @@ export const seoBlogPosts: RawBlogPost[] = [
 			"The cleanest URL slugs are short, lowercase, descriptive, and hyphen-separated (for example, /tools/robots-generator). Transliterate accented characters to ASCII, omit unsafe punctuation and fleeting dates, and never alter already-indexed URLs without configuring a permanent HTTP 301 redirect from old path to new.",
 		category: "SEO",
 		publishedAt: "March 25, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 9, 2026",
 		image: {
 			src: "/images/blog/seo-friendly-url-slugs-guide.webp",
 			alt: "SEO-Friendly URL Slugs guide header with glowing blue path bars on obsidian background",
@@ -504,7 +504,7 @@ export const seoBlogPosts: RawBlogPost[] = [
 			"A <link rel=\"canonical\"> tag tells search engines which single URL version is authoritative whenever duplicate or parameterized URLs display identical content. Enforce one host (https://non-www or https://www), put self-referencing canonicals in initial SSR HTML on every indexable page, and align sitemap URLs exactly.",
 		category: "SEO",
 		publishedAt: "April 14, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 11, 2026",
 		image: {
 			src: "/images/blog/canonical-tags-duplicate-content-fix.webp",
 			alt: "Canonical Tags and Duplicate URLs guide header showing consolidated blue optical rings",
@@ -597,7 +597,7 @@ export const seoBlogPosts: RawBlogPost[] = [
 			"Any public HTML scanner can read /wp-content/themes/ paths, frontend plugin script URLs, and exposed generator tags on an unhardened WordPress site. Reduce unnecessary exposure by removing unused plugins, stripping version generator tags, enforcing updates, enabling HTTPS and WAF rules, and verifying your public footprint regularly.",
 		category: "SEO",
 		publishedAt: "April 21, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 8, 2026",
 		image: {
 			src: "/images/blog/wordpress-security-footprint-hardening.webp",
 			alt: "WordPress Footprint Hardening guide header showing layered cobalt security shield plates",

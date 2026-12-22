@@ -11,7 +11,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Password entropy measures unpredictability in bits: roughly L × log₂(pool size) for truly random characters. Because predictable substitutions like 'pass1' or 'P@ssw0rd' slash real entropy dramatically, length wins: a 16-character random password or 5-word random passphrase provides far stronger resistance than any short mixed string.",
 		category: "Security",
 		publishedAt: "September 23, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 19, 2026",
 		image: {
 			src: "/images/blog/password-entropy-passphrases-guide.webp",
 			alt: "Translucent crystal padlock illuminated by cobalt entropy bit streams illustrating high-entropy length versus short weak patterns",
@@ -104,7 +104,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"To spot a phishing URL safely without opening it, read the hostname from the first single slash back toward the left: the registrable domain sits immediately before the slash (for example, 'evil-site.net' in 'paypal.com.login.evil-site.net/verify'). Watch for raw IP addresses, lookalike letters, excessive subdomains, and urgent credential keywords.",
 		category: "Security",
 		publishedAt: "September 30, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 14, 2026",
 		image: {
 			src: "/images/blog/how-to-spot-phishing-urls-safely.webp",
 			alt: "Obsidian security lens dissecting a suspicious URL anatomy into protocol, subdomain trap, real host domain, and query path",
@@ -198,7 +198,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Math.random() is a fast pseudo-random number generator (PRNG) designed for animations and simulations—its internal state is predictable and never suitable for security. For passwords, session tokens, API keys, or UUIDs, always use the Web Crypto API's crypto.getRandomValues() or crypto.randomUUID(), backed by OS-level cryptographic entropy.",
 		category: "Security",
 		publishedAt: "October 7, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 1, 2026",
 		image: {
 			src: "/images/blog/web-crypto-api-vs-math-random.webp",
 			alt: "Contrasting glass panels showing deterministic wave pattern of Math.random beside true cryptographic entropy noise from Web Crypto API",
@@ -297,7 +297,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Your public IP address is the globally routable address assigned by your ISP or VPN gateway that websites see on incoming connections, whereas your private LAN IP (like 192.168.1.24) exists only behind your home router's NAT. An Autonomous System Number (ASN) identifies the network operator advertising that IP block.",
 		category: "Security",
 		publishedAt: "October 14, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 2, 2026",
 		image: {
 			src: "/images/blog/public-ip-vpn-asn-explained.webp",
 			alt: "Translucent obsidian network diagram mapping private LAN NAT devices through ISP gateway and ASN backbone to public IPv4/IPv6 nodes",
@@ -389,7 +389,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Valid JSON (RFC 8259) strictly requires double-quoted keys and strings, forbids trailing commas, forbids comments, and supports only strings, numbers, booleans, null, arrays, and objects. Pretty-print responses with 2-space indentation during debugging, and minify strictly for network transfer alongside gzip or brotli.",
 		category: "Developer",
 		publishedAt: "October 21, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 18, 2026",
 		image: {
 			src: "/images/blog/json-formatting-validation-best-practices.webp",
 			alt: "Sleek obsidian IDE glass pane formatting nested cobalt and emerald JSON braces beside syntax check indicators",
@@ -484,7 +484,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Base64 is a reversible text encoding—not encryption. It maps every three binary bytes (24 bits) into four printable ASCII characters so images, emails, or tokens travel safely through text-only channels, expanding payload size by roughly 33%. Anyone can decode Base64 instantly with zero password or key.",
 		category: "Developer",
 		publishedAt: "October 28, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 4, 2026",
 		image: {
 			src: "/images/blog/base64-encoding-vs-encryption-guide.webp",
 			alt: "Glass encoding bridge converting binary 8-bit blocks into four printable Base64 ASCII tiles with a transparent open-lock indicator",
@@ -575,7 +575,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Use sequential integer IDs for compact internal single-database tables where row order and minimal index size matter most. Use UUID v4 when services need collision-safe IDs generated independently without database coordination or when hiding sequential row counts from public URLs. Time-ordered UUID v7 bridges both advantages for newer systems.",
 		category: "Developer",
 		publishedAt: "November 4, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 6, 2026",
 		image: {
 			src: "/images/blog/uuid-v4-vs-sequential-database-ids.webp",
 			alt: "Architectural glass database rack comparing sequential integer index nodes with distributed 128-bit UUID v4 key clusters",
@@ -668,7 +668,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Use encodeURIComponent() for individual query parameter keys or values because it safely escapes reserved delimiters like '&', '=', '/', '?', and '#'. Use encodeURI() only when encoding a full URL string whose structural protocol, slashes, and query delimiters must remain intact.",
 		category: "Developer",
 		publishedAt: "November 11, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 7, 2026",
 		image: {
 			src: "/images/blog/url-percent-encoding-rfc-3986-guide.webp",
 			alt: "Obsidian developer glass diagram breaking down reserved RFC 3986 URI delimiters into clean UTF-8 percent-encoded hex pairs",
@@ -761,7 +761,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"Before applying for advertising networks such as Google AdSense, a website's Privacy Policy should clearly state what data is collected, disclose third-party ad cookies (including DART/personalized ads), link directly to user opt-out controls, list real monitored contact details, and match live site behavior with honest last-updated dates.",
 		category: "Generator",
 		publishedAt: "November 18, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 19, 2026",
 		image: {
 			src: "/images/blog/website-privacy-policy-adsense-checklist.webp",
 			alt: "Translucent obsidian compliance checklist pane showing clear cookie disclosures, opt-out links, and real contact details",
@@ -854,7 +854,7 @@ export const securityDevGenBlogPosts: RawBlogPost[] = [
 			"A static QR code embeds your exact URL, Wi-Fi login, or plain text directly inside the matrix pattern so it works forever without third-party servers or subscriptions—though it cannot be edited after printing. A dynamic QR code encodes a short redirect URL you can repoint later, usually relying on a managed redirect service.",
 		category: "Generator",
 		publishedAt: "November 25, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 20, 2026",
 		image: {
 			src: "/images/blog/static-vs-dynamic-qr-codes-guide.webp",
 			alt: "Precision cobalt obsidian QR code blueprint illustrating quiet-zone margin, finder patterns, and error correction tolerance",

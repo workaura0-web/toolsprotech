@@ -11,7 +11,7 @@ export const calculatorBlogPosts: RawBlogPost[] = [
 			"An Equated Monthly Installment (EMI) keeps your total monthly loan payment identical while shifting its internal split over time: early payments go mostly toward interest on the large balance, and later payments steadily retire principal. Longer tenures shrink monthly bills while sharply increasing total interest paid across the life of the loan.",
 		category: "Calculator",
 		publishedAt: "April 29, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 18, 2026",
 		image: {
 			src: "/images/blog/how-loan-emi-amortization-works.webp",
 			alt: "Smooth emerald-to-sapphire translucent glass columns ascending on a dark obsidian plinth symbolizing loan amortization",
@@ -101,7 +101,7 @@ export const calculatorBlogPosts: RawBlogPost[] = [
 			"Publisher display earnings combine ad-eligible page views, click-through rate (CTR), and cost per click (CPC). Page RPM normalizes revenue per 1,000 views using (Earnings ÷ Page Views) × 1,000. Use conservative, balanced, and optimistic scenarios rather than single-number averages because advertiser bids fluctuate by niche, device, season, and visitor region.",
 		category: "Calculator",
 		publishedAt: "May 6, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "December 19, 2026",
 		image: {
 			src: "/images/blog/adsense-rpm-ctr-cpc-earnings-guide.webp",
 			alt: "AdSense RPM CTR CPC guide header displaying emerald and cobalt projection columns",
@@ -192,7 +192,7 @@ export const calculatorBlogPosts: RawBlogPost[] = [
 			"Percentage change tracks growth or drop from a starting baseline ((New − Old) ÷ Old × 100), while percentage difference compares two peer values using their average. To reverse a discount or sales tax, divide by (1 − discount) or (1 + tax)—never add the percentage back onto the changed total.",
 		category: "Calculator",
 		publishedAt: "May 13, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 17, 2026",
 		image: {
 			src: "/images/blog/everyday-percentage-formulas-worked-examples.webp",
 			alt: "Percentage Formulas guide header with crisp emerald and cyan geometric ratio rings",
@@ -283,7 +283,7 @@ export const calculatorBlogPosts: RawBlogPost[] = [
 			"Body Mass Index (BMI) divides weight by height squared (kg/m² or (lb/in²) × 703) as a fast population screening metric—not a direct body-fat measurement or medical diagnosis. Athletes, older adults, and growing youth require additional context such as waist circumference, strength, and guidance from a licensed healthcare clinician.",
 		category: "Calculator",
 		publishedAt: "June 2, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 15, 2026",
 		image: {
 			src: "/images/blog/understanding-bmi-limits-health-metrics.webp",
 			alt: "Understanding BMI Limits guide header featuring smooth emerald wave arc on dark slate",
@@ -377,7 +377,7 @@ export const calculatorBlogPosts: RawBlogPost[] = [
 			"Weighted GPA multiplies each course's grade points by its credit hours, sums total quality points, and divides by attempted credits. Converting percentages or 10-point CGPA to a 4.0 scale provides a helpful planning estimate only—official university admissions evaluate raw transcripts using their own internal equivalency formulas.",
 		category: "Calculator",
 		publishedAt: "June 9, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 14, 2026",
 		image: {
 			src: "/images/blog/how-gpa-scales-conversion-works.webp",
 			alt: "GPA Scales and Conversions guide header showing stacked emerald academic grade layers",
@@ -470,7 +470,7 @@ export const calculatorBlogPosts: RawBlogPost[] = [
 			"Accurate unit conversion routes every input through exact international SI base constants—such as 1 inch = 2.54 cm, 1 mile = 1.609344 km, and 1 lb = 0.45359237 kg—preventing cumulative rounding drift. Remember that squared/cubed units scale by squared/cubed factors, and temperature requires both scaling and offset shifts.",
 		category: "Calculator",
 		publishedAt: "June 16, 2026",
-		updatedAt: "December 21, 2026",
+		updatedAt: "November 12, 2026",
 		image: {
 			src: "/images/blog/metric-imperial-conversion-reference.webp",
 			alt: "Metric vs Imperial Reference guide header showing clean cobalt and emerald measurement bars",
