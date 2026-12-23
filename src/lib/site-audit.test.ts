@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { toolsData } from "./tools-data";
-import { blogPosts, countBlogWords, CURRENT_BLOG_SLUGS } from "./blog-posts";
+import { blogPosts, countBlogWords, CURRENT_BLOG_SLUGS, getRelatedBlogPosts } from "./blog-posts";
 import { buildRobotsTxt } from "./robots-txt";
 import { generateSlug } from "./slug-generator";
 import { transformUrlText } from "./url-encoder";
@@ -133,8 +133,31 @@ test("all 42 blog posts are unique, dated honestly in 2026, restore domain-autho
 		);
 	}
 
-	const independentPosts = blogPosts.filter((p) => !p.relatedTools || p.relatedTools.length === 0);
-	assert.ok(independentPosts.length >= 3, "Must include >= 3 independent non-funnel blog articles");
+	// All 42 blog posts must have Tools Referenced, FAQs, and exactly 3 distinct related articles
+	for (const post of blogPosts) {
+		assert.ok(
+			post.relatedTools && post.relatedTools.length >= 1,
+			`Blog post ${post.slug} is missing relatedTools`
+		);
+		assert.ok(
+			post.faqs && post.faqs.length >= 2,
+			`Blog post ${post.slug} is missing FAQs`
+		);
+		const related = getRelatedBlogPosts(post, 3);
+		assert.equal(related.length, 3, `Blog post ${post.slug} should return 3 related articles`);
+		assert.equal(new Set(related.map((r) => r.slug)).size, 3, `Duplicate related posts on ${post.slug}`);
+		assert.ok(related.every((r) => r.slug !== post.slug), `Self-link in related posts on ${post.slug}`);
+	}
+
+	// Verify newest-first ordering by updatedAt || publishedAt
+	for (let i = 1; i < blogPosts.length; i += 1) {
+		const prevTs = Date.parse(`${blogPosts[i - 1].updatedAt || blogPosts[i - 1].publishedAt} UTC`);
+		const currTs = Date.parse(`${blogPosts[i].updatedAt || blogPosts[i].publishedAt} UTC`);
+		assert.ok(
+			prevTs >= currTs,
+			`Blog order out of sequence at index ${i}: ${blogPosts[i - 1].slug} (${prevTs}) before ${blogPosts[i].slug} (${currTs})`
+		);
+	}
 
 	const originalEight = new Set([
 		"best-free-seo-tools-for-bloggers",

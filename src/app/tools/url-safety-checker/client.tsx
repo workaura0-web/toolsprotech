@@ -17,7 +17,7 @@ import {
 	Shield,
 	AlertTriangle,
 	CheckCircle,
-	ExternalLink,
+	Info,
 	Globe,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -72,8 +72,18 @@ export default function URLSafetyChecker() {
 		}
 	};
 
-	const safeHref =
-		result && /^https?:\/\//i.test(result.url) ? result.url : undefined;
+	const getStatusLabel = (status: string) => {
+		switch (status) {
+			case "safe":
+				return "LOW RISK (LOCAL CHECKS)";
+			case "suspicious":
+				return "CAUTION (LOCAL CHECKS)";
+			case "dangerous":
+				return "HIGH RISK";
+			default:
+				return "UNKNOWN";
+		}
+	};
 
 	return (
 		<div className='container mx-auto px-4 py-8'>
@@ -175,10 +185,10 @@ export default function URLSafetyChecker() {
 													: "destructive"
 											}
 											className='mb-2'>
-											{result.status.toUpperCase()}
+											{getStatusLabel(result.status)}
 										</Badge>
 										<p className='text-sm text-muted-foreground'>
-											Safety Score
+											Local Heuristic Score (no live blacklist lookup)
 										</p>
 									</div>
 
@@ -225,14 +235,11 @@ export default function URLSafetyChecker() {
 													</>
 												)}
 											</div>
-											<div className='flex items-center gap-2'>
-												{result.checks
-													.notBlacklisted ? (
-													<CheckCircle className='h-4 w-4 text-green-600' />
-												) : (
-													<AlertTriangle className='h-4 w-4 text-red-600' />
-												)}
-												<span>Not Blacklisted</span>
+											<div className='flex items-center gap-2 text-slate-600'>
+												<Info className='h-4 w-4 text-blue-600 flex-shrink-0' />
+												<span>
+													Local checks only — no live blacklist or reputation lookup
+												</span>
 											</div>
 										</div>
 									</div>
@@ -260,17 +267,6 @@ export default function URLSafetyChecker() {
 									)}
 
 									<div className='flex gap-2'>
-										{result.status === "safe" && safeHref && (
-											<Button asChild className='flex-1'>
-												<a
-													href={safeHref}
-													target='_blank'
-													rel='noopener noreferrer'>
-													<ExternalLink className='h-4 w-4 mr-2' />
-													Visit Safely
-												</a>
-											</Button>
-										)}
 										<Button
 											type='button'
 											onClick={() => setResult(null)}

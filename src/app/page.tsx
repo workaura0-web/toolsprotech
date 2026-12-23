@@ -80,9 +80,7 @@ const homeFaqs = [
 ];
 
 export default function HomePage() {
-	const featuredGuides = [...blogPosts]
-		.sort((a, b) => Date.parse(`${b.updatedAt || b.publishedAt} UTC`) - Date.parse(`${a.updatedAt || a.publishedAt} UTC`))
-		.slice(0, 4);
+	const featuredGuides = blogPosts.slice(0, 4);
 
 	const faqSchema = {
 		"@context": "https://schema.org",
@@ -275,11 +273,16 @@ export default function HomePage() {
 											</p>
 										</div>
 									</div>
-									<div className='mx-5 mb-5 mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs text-slate-500'>
-										<span>{post.updatedAt || post.publishedAt}</span>
-										<span className='font-medium text-blue-600 group-hover:translate-x-0.5 transition-transform'>
-											Read &rarr;
-										</span>
+									<div className='mx-5 mb-5 mt-4 pt-3 border-t border-slate-200/70 space-y-1 text-xs text-slate-500'>
+										<div className='text-slate-600'>Published {post.publishedAt}</div>
+										<div className='flex items-center justify-between gap-2'>
+											<span className='font-semibold text-blue-700'>
+												{post.updatedAt ? `Updated ${post.updatedAt}` : `Published ${post.publishedAt}`}
+											</span>
+											<span className='shrink-0 font-medium text-blue-600 group-hover:translate-x-0.5 transition-transform'>
+												Read &rarr;
+											</span>
+										</div>
 									</div>
 								</Link>
 							))}

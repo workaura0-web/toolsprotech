@@ -23,7 +23,10 @@ import { toast } from "sonner";
 import {
 	formatHslString,
 	formatRgbString,
+	getContrastRatio,
+	getWcagCompliance,
 	hexToHslValues,
+	isValidHexInput,
 	normalizeHexColor,
 } from "@/lib/color-utils";
 
@@ -139,8 +142,32 @@ export default function ColorPaletteGenerator() {
 		createHarmonyPalette("#3B82F6", "complementary", 5)
 	);
 
+	const safeBaseHex = normalizeHexColor(baseColor);
+	const baseVsWhite = getWcagCompliance(getContrastRatio(safeBaseHex, "#FFFFFF"));
+	const baseVsBlack = getWcagCompliance(getContrastRatio(safeBaseHex, "#000000"));
+
+	const handleBaseColorChange = (nextColor: string) => {
+		setBaseColor(nextColor);
+		if (isValidHexInput(nextColor)) {
+			const count = Number.parseInt(colorCount, 10) || 5;
+			setPalette(createHarmonyPalette(nextColor, paletteType, count));
+		}
+	};
+
+	const handleHarmonyChange = (nextHarmony: string) => {
+		setPaletteType(nextHarmony);
+		const count = Number.parseInt(colorCount, 10) || 5;
+		setPalette(createHarmonyPalette(baseColor, nextHarmony, count));
+	};
+
+	const handleColorCountChange = (nextCount: string) => {
+		setColorCount(nextCount);
+		const count = Number.parseInt(nextCount, 10) || 5;
+		setPalette(createHarmonyPalette(baseColor, paletteType, count));
+	};
+
 	const generatePalette = () => {
-		const count = Number.parseInt(colorCount);
+		const count = Number.parseInt(colorCount, 10) || 5;
 		const colors = createHarmonyPalette(baseColor, paletteType, count);
 		setPalette(colors);
 		toast.success("Palette Generated", {
@@ -212,24 +239,96 @@ export default function ColorPaletteGenerator() {
 						</CardHeader>
 						<CardContent className='space-y-6'>
 							<div className='space-y-2'>
-								<Label>Base Color</Label>
+								<Label htmlFor='base-color-hex'>Base Color</Label>
 								<div className='flex gap-2'>
 									<Input
 										type='color'
-										value={baseColor}
+										aria-label='Pick base color'
+										value={safeBaseHex}
 										onChange={(e) =>
-											setBaseColor(e.target.value)
+											handleBaseColorChange(e.target.value)
 										}
 										className='w-16 h-10 p-1 border rounded'
 									/>
 									<Input
+										id='base-color-hex'
 										value={baseColor}
 										onChange={(e) =>
-											setBaseColor(e.target.value)
+											handleBaseColorChange(e.target.value)
 										}
 										placeholder='#3B82F6'
-										className='flex-1'
+										className='flex-1 font-mono'
 									/>
+								</div>
+							</div>
+
+							{/* Live Base Color WCAG Contrast Panel */}
+							<div
+								className='rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3'
+								data-testid='base-contrast-panel'>
+								<div className='flex items-center justify-between'>
+									<h3 className='text-sm font-semibold text-slate-900'>
+										Base Color WCAG 2.1 Contrast
+									</h3>
+									<span className='font-mono text-xs font-semibold text-slate-600'>
+										{safeBaseHex}
+									</span>
+								</div>
+								<div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+									{[
+										{ label: "vs White (#FFFFFF)", bg: "#FFFFFF", text: safeBaseHex, wcag: baseVsWhite },
+										{ label: "vs Black (#000000)", bg: "#000000", text: safeBaseHex, wcag: baseVsBlack },
+									].map((item) => (
+										<div
+											key={item.label}
+											className='rounded-lg border border-slate-200 bg-white p-3 space-y-2'>
+											<div
+												className='rounded-md px-2.5 py-2 text-center text-xs font-semibold border border-slate-200/70'
+												style={{ backgroundColor: item.bg, color: item.text }}>
+												Sample Text Aa
+											</div>
+											<div className='flex items-center justify-between text-xs'>
+												<span className='text-slate-600 font-medium'>{item.label}</span>
+												<span className='font-mono font-bold text-slate-900'>
+													{item.wcag.ratioFormatted}
+												</span>
+											</div>
+											<div className='grid grid-cols-2 gap-1.5 text-[11px] font-semibold'>
+												<span
+													className={`rounded px-1.5 py-0.5 text-center ${
+														item.wcag.normalAA
+															? "bg-emerald-100 text-emerald-800"
+															: "bg-red-100 text-red-700"
+													}`}>
+													AA {item.wcag.normalAA ? "Pass" : "Fail"}
+												</span>
+												<span
+													className={`rounded px-1.5 py-0.5 text-center ${
+														item.wcag.normalAAA
+															? "bg-emerald-100 text-emerald-800"
+															: "bg-red-100 text-red-700"
+													}`}>
+													AAA {item.wcag.normalAAA ? "Pass" : "Fail"}
+												</span>
+												<span
+													className={`rounded px-1.5 py-0.5 text-center ${
+														item.wcag.largeAA
+															? "bg-emerald-100 text-emerald-800"
+															: "bg-red-100 text-red-700"
+													}`}>
+													AA Lg {item.wcag.largeAA ? "Pass" : "Fail"}
+												</span>
+												<span
+													className={`rounded px-1.5 py-0.5 text-center ${
+														item.wcag.largeAAA
+															? "bg-emerald-100 text-emerald-800"
+															: "bg-red-100 text-red-700"
+													}`}>
+													AAA Lg {item.wcag.largeAAA ? "Pass" : "Fail"}
+												</span>
+											</div>
+										</div>
+									))}
 								</div>
 							</div>
 
@@ -237,7 +336,7 @@ export default function ColorPaletteGenerator() {
 								<Label>Color Harmony</Label>
 								<Select
 									value={paletteType}
-									onValueChange={setPaletteType}>
+									onValueChange={handleHarmonyChange}>
 									<SelectTrigger>
 										<SelectValue />
 									</SelectTrigger>
@@ -268,7 +367,7 @@ export default function ColorPaletteGenerator() {
 								<Label>Number of Colors</Label>
 								<Select
 									value={colorCount}
-									onValueChange={setColorCount}>
+									onValueChange={handleColorCountChange}>
 									<SelectTrigger>
 										<SelectValue />
 									</SelectTrigger>
@@ -336,9 +435,11 @@ export default function ColorPaletteGenerator() {
 								<>
 									<div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
 										{palette.map((color, index) => {
-											const hex = color.toUpperCase();
-											const rgb = formatRgbString(color);
-											const hsl = formatHslString(color);
+											const hex = normalizeHexColor(color);
+											const rgb = formatRgbString(hex);
+											const hsl = formatHslString(hex);
+											const vsWhite = getWcagCompliance(getContrastRatio(hex, "#FFFFFF"));
+											const vsBlack = getWcagCompliance(getContrastRatio(hex, "#000000"));
 											return (
 												<div
 													key={index}
@@ -366,18 +467,68 @@ export default function ColorPaletteGenerator() {
 															Copy HEX
 														</span>
 													</div>
-													<div className='p-3 space-y-1 text-xs font-mono text-slate-700 bg-white'>
-														<div className='flex items-center justify-between'>
-															<span className='font-sans font-semibold text-slate-500'>HEX</span>
-															<span className='font-semibold text-slate-900'>{hex}</span>
+													<div className='p-3 space-y-2 text-xs font-mono text-slate-700 bg-white'>
+														<div className='space-y-1'>
+															<div className='flex items-center justify-between'>
+																<span className='font-sans font-semibold text-slate-500'>HEX</span>
+																<span className='font-semibold text-slate-900'>{hex}</span>
+															</div>
+															<div className='flex items-center justify-between'>
+																<span className='font-sans font-semibold text-slate-500'>RGB</span>
+																<span>{rgb}</span>
+															</div>
+															<div className='flex items-center justify-between'>
+																<span className='font-sans font-semibold text-slate-500'>HSL</span>
+																<span>{hsl}</span>
+															</div>
 														</div>
-														<div className='flex items-center justify-between'>
-															<span className='font-sans font-semibold text-slate-500'>RGB</span>
-															<span>{rgb}</span>
-														</div>
-														<div className='flex items-center justify-between'>
-															<span className='font-sans font-semibold text-slate-500'>HSL</span>
-															<span>{hsl}</span>
+														<div className='border-t border-slate-100 pt-2 space-y-1.5 font-sans text-[11px]'>
+															<div className='flex items-center justify-between gap-1'>
+																<span className='text-slate-600'>
+																	vs White <strong className='font-mono text-slate-900'>{vsWhite.ratioFormatted}</strong>
+																</span>
+																<span className='inline-flex gap-1 font-semibold'>
+																	<span
+																		className={`rounded px-1.5 py-0.5 ${
+																			vsWhite.normalAA
+																				? "bg-emerald-100 text-emerald-800"
+																				: "bg-red-100 text-red-700"
+																		}`}>
+																		AA {vsWhite.normalAA ? "✓" : "✕"}
+																	</span>
+																	<span
+																		className={`rounded px-1.5 py-0.5 ${
+																			vsWhite.normalAAA
+																				? "bg-emerald-100 text-emerald-800"
+																				: "bg-red-100 text-red-700"
+																		}`}>
+																		AAA {vsWhite.normalAAA ? "✓" : "✕"}
+																	</span>
+																</span>
+															</div>
+															<div className='flex items-center justify-between gap-1'>
+																<span className='text-slate-600'>
+																	vs Black <strong className='font-mono text-slate-900'>{vsBlack.ratioFormatted}</strong>
+																</span>
+																<span className='inline-flex gap-1 font-semibold'>
+																	<span
+																		className={`rounded px-1.5 py-0.5 ${
+																			vsBlack.normalAA
+																				? "bg-emerald-100 text-emerald-800"
+																				: "bg-red-100 text-red-700"
+																		}`}>
+																		AA {vsBlack.normalAA ? "✓" : "✕"}
+																	</span>
+																	<span
+																		className={`rounded px-1.5 py-0.5 ${
+																			vsBlack.normalAAA
+																				? "bg-emerald-100 text-emerald-800"
+																				: "bg-red-100 text-red-700"
+																		}`}>
+																		AAA {vsBlack.normalAAA ? "✓" : "✕"}
+																	</span>
+																</span>
+															</div>
 														</div>
 													</div>
 												</div>

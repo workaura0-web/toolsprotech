@@ -76,3 +76,56 @@ export function formatHslString(hex: string): string {
 	const [h, s, l] = hexToHslValues(hex);
 	return `hsl(${Math.round(h)}, ${Math.round(s)}%, ${Math.round(l)}%)`;
 }
+
+export interface WcagCompliance {
+	ratio: number;
+	ratioFormatted: string;
+	normalAA: boolean;
+	normalAAA: boolean;
+	largeAA: boolean;
+	largeAAA: boolean;
+}
+
+function srgbChannelToLinear(channel: number): number {
+	const s = channel / 255;
+	return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+}
+
+/**
+ * WCAG 2.1 relative luminance for an sRGB hex color (0.0 black .. 1.0 white).
+ */
+export function getRelativeLuminance(hex: string): number {
+	const { r, g, b } = hexToRgb(hex);
+	const R = srgbChannelToLinear(r);
+	const G = srgbChannelToLinear(g);
+	const B = srgbChannelToLinear(b);
+	return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+}
+
+/**
+ * WCAG 2.1 contrast ratio between two hex colors (1.0 .. 21.0).
+ */
+export function getContrastRatio(hexA: string, hexB: string): number {
+	const l1 = getRelativeLuminance(hexA);
+	const l2 = getRelativeLuminance(hexB);
+	const lighter = Math.max(l1, l2);
+	const darker = Math.min(l1, l2);
+	return (lighter + 0.05) / (darker + 0.05);
+}
+
+export function getWcagCompliance(ratio: number): WcagCompliance {
+	return {
+		ratio,
+		ratioFormatted: `${ratio.toFixed(2)}:1`,
+		normalAA: ratio >= 4.5,
+		normalAAA: ratio >= 7.0,
+		largeAA: ratio >= 3.0,
+		largeAAA: ratio >= 4.5,
+	};
+}
+
+export function isValidHexInput(hex: string): boolean {
+	const cleaned = hex.trim().replace(/^#/, "");
+	return /^[0-9a-fA-F]{3}$/.test(cleaned) || /^[0-9a-fA-F]{6}$/.test(cleaned);
+}
+

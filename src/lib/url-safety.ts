@@ -6,7 +6,6 @@ export interface SafetyResult {
 		https: boolean;
 		validDomain: boolean;
 		noSuspiciousKeywords: boolean;
-		notBlacklisted: boolean;
 		validTLD: boolean;
 		noPhishing: boolean;
 	};
@@ -87,8 +86,6 @@ const SHORTENERS = [
 	"short.link",
 ];
 
-const BLACKLIST = ["malicious-site.com", "phishing-example.net"];
-
 export function isIpHostname(hostname: string): boolean {
 	const cleaned = hostname.replace(/^\[|\]$/g, "");
 	const ipv4Regex = /^(?:\d{1,3}\.){3}\d{1,3}$/;
@@ -143,18 +140,16 @@ export function analyzeUrlSafety(rawInput: string): SafetyResult {
 		https: urlObj.protocol === "https:",
 		validDomain: isValidDomainName(hostname),
 		noSuspiciousKeywords: matchedKeywords.length === 0,
-		notBlacklisted: !BLACKLIST.includes(hostname.toLowerCase()),
 		validTLD: isIPHost ? true : Boolean(tld && COMMON_TLDS.includes(tld)),
 		noPhishing: !isPhishingPattern(urlObj.toString(), hostname),
 	};
 
 	let score = 0;
-	if (checks.https) score += 20;
-	if (checks.validDomain) score += 15;
-	if (checks.noSuspiciousKeywords) score += 15;
-	if (checks.notBlacklisted) score += 25;
-	if (checks.validTLD) score += 10;
-	if (checks.noPhishing) score += 15;
+	if (checks.https) score += 25;
+	if (checks.validDomain) score += 20;
+	if (checks.noSuspiciousKeywords) score += 20;
+	if (checks.validTLD) score += 15;
+	if (checks.noPhishing) score += 20;
 
 	const status: SafetyResult["status"] =
 		score >= 80 ? "safe" : score >= 60 ? "suspicious" : "dangerous";
@@ -173,9 +168,6 @@ export function analyzeUrlSafety(rawInput: string): SafetyResult {
 			`URL contains suspicious keywords (${matchedKeywords.join(", ")})`
 		);
 	}
-	if (!checks.notBlacklisted) {
-		warnings.push("Domain is on security blacklists");
-	}
 	if (!isIPHost && !checks.validTLD) {
 		warnings.push("Unusual or suspicious top-level domain");
 	}
@@ -193,9 +185,9 @@ export function analyzeUrlSafety(rawInput: string): SafetyResult {
 	if (isShortened) {
 		recommendations.push("Expand shortened URLs before clicking");
 	}
-	if (!checks.notBlacklisted) {
-		recommendations.push("Avoid this website - it's flagged as malicious");
-	}
+	recommendations.push(
+		"This tool performs local syntax checks only — no live blacklist lookup is performed"
+	);
 	recommendations.push(
 		"Verify the website's legitimacy before entering personal information"
 	);

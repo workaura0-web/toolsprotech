@@ -118,11 +118,19 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
 										<p className='mt-3 text-sm leading-6 text-slate-600'>{post.description}</p>
 									</div>
 								</div>
-								<div className='mx-6 mb-6 mt-5 space-y-1 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500'>
-									<div>By {post.author}</div>
+								<div className='mx-6 mb-6 mt-5 space-y-1.5 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500'>
 									<div className='flex items-center justify-between'>
-										<span>{post.updatedAt ? `Updated ${post.updatedAt}` : post.publishedAt}</span>
+										<span>By {post.author}</span>
 										<span>{post.readTime}</span>
+									</div>
+									<div className='flex flex-wrap items-center gap-x-2 gap-y-0.5 text-slate-600'>
+										<span>Published {post.publishedAt}</span>
+										{post.updatedAt && (
+											<>
+												<span className='text-slate-300' aria-hidden='true'>•</span>
+												<span className='font-semibold text-blue-700'>Updated {post.updatedAt}</span>
+											</>
+										)}
 									</div>
 								</div>
 							</article>

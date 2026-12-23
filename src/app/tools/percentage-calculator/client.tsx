@@ -6,27 +6,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Calculator, Percent } from "lucide-react"
-
-function computePercentOf(percentStr: string, numberStr: string): string {
-  const percent = Number.parseFloat(percentStr)
-  const number = Number.parseFloat(numberStr)
-  if (Number.isNaN(percent) || Number.isNaN(number)) return ""
-  return ((percent / 100) * number).toFixed(2)
-}
-
-function computeWhatPercent(partStr: string, wholeStr: string): string {
-  const part = Number.parseFloat(partStr)
-  const whole = Number.parseFloat(wholeStr)
-  if (Number.isNaN(part) || Number.isNaN(whole) || whole === 0) return ""
-  return ((part / whole) * 100).toFixed(2)
-}
-
-function computePercentChange(originalStr: string, newStr: string): string {
-  const original = Number.parseFloat(originalStr)
-  const newValue = Number.parseFloat(newStr)
-  if (Number.isNaN(original) || Number.isNaN(newValue) || original === 0) return ""
-  return (((newValue - original) / original) * 100).toFixed(2)
-}
+import {
+  computePercentChange,
+  computePercentDifference,
+  computePercentOf,
+  computeWhatPercent,
+} from "@/lib/percentage"
 
 export default function PercentageCalculator() {
   const [calculations, setCalculations] = useState({
@@ -35,7 +20,9 @@ export default function PercentageCalculator() {
     // X is what percent of Y?
     whatPercent: { part: "50", whole: "200", result: "25.00" },
     // What is the percentage increase/decrease?
-    percentChange: { original: "100", new: "120", result: "20.00" },
+    percentChange: { original: "80", new: "100", result: "25.00" },
+    // What is the percentage difference between A and B?
+    percentDifference: { valueA: "80", valueB: "100", result: "22.22" },
   })
 
   const calculatePercentOf = () => {
@@ -68,18 +55,28 @@ export default function PercentageCalculator() {
     }))
   }
 
+  const calculatePercentDifference = () => {
+    setCalculations((prev) => ({
+      ...prev,
+      percentDifference: {
+        ...prev.percentDifference,
+        result: computePercentDifference(prev.percentDifference.valueA, prev.percentDifference.valueB),
+      },
+    }))
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-8 px-4">
-      <div className="container mx-auto max-w-4xl">
+      <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
             <Percent className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl font-bold mb-2 text-gray-800">Percentage Calculator</h1>
-          <p className="text-gray-600">Calculate percentages, percentage changes, and more</p>
+          <p className="text-gray-600">Solve four everyday percentage problems: percent of, share, change, and difference</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* What is X% of Y? */}
           <Card className="shadow-xl border-0">
             <CardHeader>
@@ -269,9 +266,78 @@ export default function PercentageCalculator() {
                       Number.parseFloat(calculations.percentChange.result) >= 0 ? "text-green-800" : "text-red-800"
                     }`}
                   >
-                    {Math.abs(Number.parseFloat(calculations.percentChange.result))}%
+                    {Math.abs(Number.parseFloat(calculations.percentChange.result)).toFixed(2)}%
                   </p>
                 </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Percentage Difference */}
+          <Card className="shadow-xl border-0">
+            <CardHeader>
+              <CardTitle className="text-lg">Percentage Difference</CardTitle>
+              <CardDescription>Compare two values relative to their average</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="pct-diff-a">Value A</Label>
+                <Input
+                  id="pct-diff-a"
+                  type="number"
+                  placeholder="80"
+                  value={calculations.percentDifference.valueA}
+                  onChange={(e) => {
+                    const valueA = e.target.value
+                    setCalculations((prev) => ({
+                      ...prev,
+                      percentDifference: {
+                        ...prev.percentDifference,
+                        valueA,
+                        result: computePercentDifference(valueA, prev.percentDifference.valueB),
+                      },
+                    }))
+                  }}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="pct-diff-b">Value B</Label>
+                <Input
+                  id="pct-diff-b"
+                  type="number"
+                  placeholder="100"
+                  value={calculations.percentDifference.valueB}
+                  onChange={(e) => {
+                    const valueB = e.target.value
+                    setCalculations((prev) => ({
+                      ...prev,
+                      percentDifference: {
+                        ...prev.percentDifference,
+                        valueB,
+                        result: computePercentDifference(prev.percentDifference.valueA, valueB),
+                      },
+                    }))
+                  }}
+                />
+              </div>
+              <Button type="button" onClick={calculatePercentDifference} className="w-full">
+                <Calculator className="w-4 h-4 mr-2" />
+                Calculate
+              </Button>
+              {calculations.percentDifference.result ? (
+                <div className="bg-purple-50 p-4 rounded-lg text-center">
+                  <p className="text-sm text-purple-600">Difference</p>
+                  <p className="text-2xl font-bold text-purple-800">{calculations.percentDifference.result}%</p>
+                </div>
+              ) : (
+                calculations.percentDifference.valueA !== "" &&
+                calculations.percentDifference.valueB !== "" && (
+                  <div className="bg-amber-50 p-4 rounded-lg text-center">
+                    <p className="text-xs text-amber-800">
+                      Cannot divide by zero when the average of Value A and Value B is 0.
+                    </p>
+                  </div>
+                )
               )}
             </CardContent>
           </Card>

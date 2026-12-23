@@ -33,6 +33,7 @@ export default function QRGenerator() {
 	const [wifiPass, setWifiPass] = useState("");
 	const [wifiSec, setWifiSec] = useState("WPA");
 	const [qrDataUrl, setQrDataUrl] = useState<string>("");
+	const [qrSvg, setQrSvg] = useState<string>("");
 	const [loading, setLoading] = useState(false);
 
 	const getQRValue = () => {
@@ -59,17 +60,23 @@ export default function QRGenerator() {
 		}
 		setLoading(true);
 		try {
-			const dataUrl = await QRCode.toDataURL(value, {
-				width: parseInt(qrSize),
+			const width = parseInt(qrSize, 10) || 256;
+			const options = {
+				width,
 				margin: 2,
 				color: {
 					dark: qrColor,
 					light: bgColor,
 				},
-			});
+			};
+			const [dataUrl, svgString] = await Promise.all([
+				QRCode.toDataURL(value, options),
+				QRCode.toString(value, { ...options, type: "svg" }),
+			]);
 			setQrDataUrl(dataUrl);
+			setQrSvg(svgString);
 			toast.success("QR Code Generated");
-		} catch (err) {
+		} catch {
 			toast.error("Failed to generate QR code");
 		} finally {
 			setLoading(false);
@@ -86,6 +93,21 @@ export default function QRGenerator() {
 		a.download = "qr-code.png";
 		a.click();
 		toast.success("Downloaded QR code as PNG");
+	};
+
+	const downloadSVG = () => {
+		if (!qrSvg) {
+			toast.error("No SVG QR code to download");
+			return;
+		}
+		const blob = new Blob([qrSvg], { type: "image/svg+xml;charset=utf-8" });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement("a");
+		a.href = url;
+		a.download = "qr-code.svg";
+		a.click();
+		URL.revokeObjectURL(url);
+		toast.success("Downloaded QR code as SVG");
 	};
 
 	const copyQRLink = async () => {
@@ -383,14 +405,27 @@ export default function QRGenerator() {
 							{/* Action Buttons */}
 							{qrDataUrl && (
 								<div className='space-y-3'>
+									<div className='grid grid-cols-1 sm:grid-cols-2 gap-3'>
+										<Button
+											type='button'
+											onClick={downloadQR}
+											className='w-full bg-transparent'
+											variant='outline'>
+											<Download className='w-4 h-4 mr-2' />
+											Download PNG
+										</Button>
+										<Button
+											type='button'
+											onClick={downloadSVG}
+											disabled={!qrSvg}
+											className='w-full bg-transparent'
+											variant='outline'>
+											<Download className='w-4 h-4 mr-2' />
+											Download SVG
+										</Button>
+									</div>
 									<Button
-										onClick={downloadQR}
-										className='w-full bg-transparent'
-										variant='outline'>
-										<Download className='w-4 h-4 mr-2' />
-										Download PNG
-									</Button>
-									<Button
+										type='button'
 										onClick={copyQRLink}
 										className='w-full bg-transparent'
 										variant='outline'>

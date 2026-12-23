@@ -88,6 +88,20 @@ const rawBlogPosts: RawBlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "Do small blogs need paid SEO suites to fix indexing problems?",
+        answer: "No. Checking robots.txt directives, XML sitemaps, meta title/description lengths, DNS resolution, and image sizes with focused free tools catches most foundational crawl and snippet issues.",
+      },
+      {
+        question: "Should every URL in my XML sitemap use priority 1.0?",
+        answer: "No. Setting every URL to 1.0 removes relative hierarchy signals. List only canonical HTTP 200 pages you want indexed and keep lastmod dates tied to genuine updates.",
+      },
+      {
+        question: "How often should bloggers re-check technical fundamentals?",
+        answer: "Run a quick pass before publishing new articles and review your top ten traffic pages quarterly—or immediately after switching hosting providers, themes, or permalink rules.",
+      },
+    ],
   },
   {
     slug: "how-to-audit-domain-quality-and-dns",
@@ -164,6 +178,20 @@ const rawBlogPosts: RawBlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "Is domain age alone enough to guarantee high search rankings?",
+        answer: "No. Continuous registration history is helpful context, but crawlability, reliable DNS, HTTPS setup, original content depth, and genuine topical references carry far more weight.",
+      },
+      {
+        question: "Why should I lower DNS TTL before switching hosting providers?",
+        answer: "Lowering TTL to 300 seconds a day before cutover lets cached ISP resolvers expire old IPs quickly, reducing split traffic between old and new servers during migration.",
+      },
+      {
+        question: "Why does Domain IP Lookup sometimes show a CDN edge IP instead of my origin server?",
+        answer: "When a domain sits behind a reverse proxy or CDN such as Cloudflare, public DNS A records intentionally point to Anycast edge IPs to protect and accelerate the origin host.",
+      },
+    ],
   },
   {
     slug: "how-to-use-a-keyword-density-checker",
@@ -230,6 +258,20 @@ const rawBlogPosts: RawBlogPost[] = [
           "Remember too that density targets shift with article length and topic structure. A short comparison glossary naturally mentions core nouns more frequently than a long narrative case study, while multi-part tutorials benefit from breaking subtopics under clear H2 headings instead of forcing the main phrase into every transition sentence.",
           "Writing for human clarity first while checking density only as a final editorial polish produces guides that satisfy both careful readers and modern search evaluation—without sacrificing natural voice.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a strict keyword density percentage required to rank?",
+        answer: "No. Modern search engines evaluate topical depth and readability rather than fixed quotas. Use density strictly as a warning gauge to catch accidental omission or stiff repetition.",
+      },
+      {
+        question: "Why should common English stop words be excluded during analysis?",
+        answer: "Words like 'the', 'and', 'for', and 'that' make up 35%–45% of normal prose. Filtering them surfaces the actual subject nouns and multi-word phrases readers see.",
+      },
+      {
+        question: "What does a phrase density above 3% usually signal?",
+        answer: "In most drafts, a single multi-word phrase above 3% indicates repetitive wording in adjacent paragraphs. Read the draft aloud and swap stiff repeats for natural pronouns or clearer terms.",
       },
     ],
   },
@@ -300,6 +342,20 @@ const rawBlogPosts: RawBlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "Should I resize dimensions or compress quality first?",
+        answer: "Always resize pixel dimensions first to match your layout container, pick the right format (WebP, JPEG, or PNG), and tune compression quality last for the smallest clean payload.",
+      },
+      {
+        question: "When should I choose WebP over PNG or JPEG?",
+        answer: "WebP supports both lossy photos and lossless alpha transparency, routinely delivering smaller files than JPEG or PNG for modern web banners, cards, and UI graphics.",
+      },
+      {
+        question: "Do ToolsProTech image converters upload my files to a server?",
+        answer: "No. Resizing, compression, favicon generation, and format conversion run locally inside your browser using HTML5 Canvas so private images stay on your device.",
+      },
+    ],
   },
   {
     slug: "top-free-website-tools-for-students",
@@ -368,6 +424,20 @@ const rawBlogPosts: RawBlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        question: "Do students need accounts or software installs to use these tools?",
+        answer: "No. Word counting, GPA calculations, percentage math, text comparisons, and PDF merging/splitting run directly in any modern browser on laptops, Chromebooks, or phones.",
+      },
+      {
+        question: "How does weighted GPA differ from a simple grade average?",
+        answer: "A weighted GPA multiplies each course grade point by its credit hours so a 4-credit lab affects your cumulative average twice as much as a 2-credit seminar.",
+      },
+      {
+        question: "Are PDF files uploaded when I merge or split coursework locally?",
+        answer: "No. ToolsProTech PDF utilities process files in browser memory via pdf-lib without transmitting assignments or scans to remote servers.",
+      },
+    ],
   },
   {
     slug: "http-cache-control-etag-guide",
@@ -426,6 +496,26 @@ const rawBlogPosts: RawBlogPost[] = [
         ],
       },
     ],
+    relatedTools: [
+      { name: "Robots.txt Generator", slug: "robots-generator" },
+      { name: "XML Sitemap Generator", slug: "sitemap-generator" },
+      { name: "Domain IP Lookup", slug: "domain-ip-lookup" },
+      { name: "PNG to WebP Converter", slug: "png-to-webp" },
+    ],
+    faqs: [
+      {
+        question: "What is the difference between Cache-Control: no-cache and no-store?",
+        answer: "no-store forbids storing a response anywhere, while no-cache allows local storage but requires revalidation with the server (often returning a tiny HTTP 304) before reuse.",
+      },
+      {
+        question: "When is max-age=31536000, immutable safe to use?",
+        answer: "Only on content-hashed static files whose filenames change whenever bytes change (such as JS, CSS, or font bundles). Never set immutable one-year caching on HTML routes.",
+      },
+      {
+        question: "What should never use stale-while-revalidate?",
+        answer: "Avoid stale-while-revalidate on authenticated account data, checkout totals, live inventory counts, or session checks where returning outdated state could mislead users.",
+      },
+    ],
   },
   {
     slug: "dns-propagation-anycast-ttl-explained",
@@ -480,6 +570,26 @@ const rawBlogPosts: RawBlogPost[] = [
           "Always audit CNAME chains and apex rules carefully too: standard DNS specifications disallow placing a CNAME record directly on a root apex domain alongside MX and NS records, so modern DNS providers either emulate it with ALIAS/ANAME flattening or use direct A/AAAA targets. Keeping clean NS delegation, accurate MX priorities, disciplined TTL preparation before infrastructure moves, and plain visibility into CDN Anycast edges turns mysterious network outages into predictable ten-minute checks.",
           "Finally, whenever transferring registrars or switching DNS providers, pay close attention to DNSSEC Delegation Signer (DS) records and email authentication TXT entries such as SPF and DKIM. Leaving an old registrar DS key active after pointing nameservers to a provider that has not signed the new zone causes validating recursive resolvers to return SERVFAIL for every visitor—breaking the entire domain abruptly even when authoritative A records look healthy. Inspecting both DS state and TXT formatting before and after every change prevents silent authentication and resolution failures.",
         ],
+      },
+    ],
+    relatedTools: [
+      { name: "Domain IP Lookup", slug: "domain-ip-lookup" },
+      { name: "Domain Age Checker", slug: "domain-age-checker" },
+      { name: "My IP Address", slug: "my-ip-address" },
+      { name: "URL Safety Checker", slug: "url-safety-checker" },
+    ],
+    faqs: [
+      {
+        question: "Do authoritative DNS servers push updates worldwide when I edit a record?",
+        answer: "No. DNS is pull-based. Perceived propagation delay happens while independent ISP recursive resolvers wait for previously cached TTL timers to expire.",
+      },
+      {
+        question: "Why can a brand-new subdomain stay invisible after adding its A record?",
+        answer: "If you queried the subdomain before creating its record, resolvers may have cached an NXDOMAIN negative response governed by the zone SOA minimum TTL.",
+      },
+      {
+        question: "How does Anycast routing improve DNS and CDN reliability?",
+        answer: "Anycast advertises one shared IP prefix from many global edge locations over BGP, steering visitors to the nearest healthy PoP and rerouting automatically during outages.",
       },
     ],
   },
@@ -538,6 +648,26 @@ const rawBlogPosts: RawBlogPost[] = [
         ],
       },
     ],
+    relatedTools: [
+      { name: "Color Palette Generator", slug: "color-generator" },
+      { name: "Meta Tag Generator", slug: "meta-tag-generator" },
+      { name: "Word Counter", slug: "word-counter" },
+      { name: "Image Resizer", slug: "image-resizer" },
+    ],
+    faqs: [
+      {
+        question: "What contrast ratio does WCAG Level AA require for body text?",
+        answer: "Normal body text under 18pt (24px) regular or 14pt (18.66px) bold needs at least 4.5:1 contrast against its background; large text and active UI boundaries need 3:1.",
+      },
+      {
+        question: "Why shouldn't placeholders replace visible form labels?",
+        answer: "Placeholders disappear as soon as a user types, often fail contrast checks, and weaken screen-reader clarity. Always pair inputs with visible label elements linked via htmlFor and id.",
+      },
+      {
+        question: "What is the most comfortable line length for long-form articles?",
+        answer: "Keeping body copy between roughly 55 and 75 characters per line (around 34rem to 44rem at 16px–18px) with 1.5–1.7 line-height prevents eye fatigue across wide displays.",
+      },
+    ],
   },
 ];
 
@@ -564,10 +694,81 @@ export const blogPosts: BlogPost[] = allRawBlogPosts
       readTime: `${minutes} min read`,
     };
   })
-  .sort((a, b) => parsePublishedTimestamp(b.publishedAt) - parsePublishedTimestamp(a.publishedAt));
+  .sort(
+    (a, b) =>
+      parsePublishedTimestamp(b.updatedAt || b.publishedAt) -
+        parsePublishedTimestamp(a.updatedAt || a.publishedAt) ||
+      parsePublishedTimestamp(b.publishedAt) - parsePublishedTimestamp(a.publishedAt) ||
+      a.slug.localeCompare(b.slug)
+  );
 
 export const CURRENT_BLOG_SLUGS = new Set(blogPosts.map((post) => post.slug));
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
+
+/**
+ * Returns exactly `count` distinct related blog posts (when enough posts exist),
+ * prioritizing same-category posts first, then explicit relatedPostSlugs,
+ * then topically neighboring / newest posts as deterministic fallbacks.
+ */
+export function getRelatedBlogPosts(post: BlogPost, count = 3): BlogPost[] {
+  const result: BlogPost[] = [];
+  const seen = new Set<string>([post.slug]);
+
+  const pushIfValid = (candidate: BlogPost | undefined) => {
+    if (!candidate || seen.has(candidate.slug) || result.length >= count) return;
+    seen.add(candidate.slug);
+    result.push(candidate);
+  };
+
+  // 1. Same category first (already sorted newest-first via blogPosts)
+  for (const candidate of blogPosts) {
+    if (candidate.category === post.category) {
+      pushIfValid(candidate);
+    }
+  }
+
+  // 2. Explicit curated relatedPostSlugs
+  for (const relSlug of post.relatedPostSlugs ?? []) {
+    pushIfValid(getBlogPostBySlug(relSlug));
+  }
+
+  // 3. Deterministic topical neighbors for single-post / small categories
+  const categoryFallbacks: Record<string, string[]> = {
+    "Web Design": [
+      "wcag-color-contrast-ui-guide",
+      "favicon-sizes-manifest-icons-guide",
+      "webp-vs-png-vs-jpeg-core-web-vitals",
+    ],
+    Networking: [
+      "public-ip-vpn-asn-explained",
+      "how-to-audit-domain-quality-and-dns",
+      "http-cache-control-etag-guide",
+    ],
+    "Web Performance": [
+      "webp-vs-png-vs-jpeg-core-web-vitals",
+      "image-optimization-tips-for-websites",
+      "dns-propagation-anycast-ttl-explained",
+    ],
+    Productivity: [
+      "how-to-use-a-keyword-density-checker",
+      "image-optimization-tips-for-websites",
+      "accessible-typography-contrast-forms",
+    ],
+    PDF: ["image-optimization-tips-for-websites"],
+  };
+
+  for (const fbSlug of categoryFallbacks[post.category] ?? []) {
+    pushIfValid(getBlogPostBySlug(fbSlug));
+  }
+
+  // 4. Final fallback: newest remaining posts
+  for (const candidate of blogPosts) {
+    pushIfValid(candidate);
+  }
+
+  return result.slice(0, count);
+}
+
